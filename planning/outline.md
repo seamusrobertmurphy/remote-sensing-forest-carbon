@@ -102,3 +102,15 @@ Covers. The uncertainty metrics of chapters 1 to 7 compared between the Creek Fi
 Cases. Both.
 
 Exists. A full draft, 4,808 words, and the uncertainty ebook.
+
+## 9. Safeguards
+
+Do the credits protect the rights and livelihoods of forest communities?
+
+Covers. Social and environmental safeguards, and why they matter to the durability of the credits. Social rights, economic inequality, access to forest goods and social hierarchies.
+
+Standards. Verra's Climate, Community and Biodiversity Standards and its consolidated REDD methodology, VM0048. The Cancun safeguards of the United Nations Framework Convention on Climate Change. The safeguards of ART TREES. FAO guidance on free, prior and informed consent.
+
+Cases. To be decided.
+
+Exists. A placeholder, open for a co-author with expertise in social safeguards.

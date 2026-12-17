@@ -1,0 +1,13 @@
+---
+title: "Safeguards"
+---
+
+::: callout-note
+### Placeholder
+
+This chapter is open for a co-author with expertise in social safeguards.
+:::
+
+Carbon credits last only as long as the people who live with the forest support the project. This chapter will set the evidence of the earlier chapters against the social and environmental safeguards that carbon programmes require. Its topics will include social rights, economic inequality, access to forest goods and social hierarchies within project communities.
+
+The standards to be covered include Verra's Climate, Community and Biodiversity Standards and its consolidated REDD methodology, VM0048. They also include the Cancun safeguards of the United Nations Framework Convention on Climate Change, the safeguards of ART TREES, and FAO guidance on free, prior and informed consent.
