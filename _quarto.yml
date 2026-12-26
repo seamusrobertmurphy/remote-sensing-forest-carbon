@@ -11,8 +11,9 @@ project:
     - 07-risk/markdowns/07-risk.qmd
     - 08-uncertainty/markdowns/08-uncertainty.qmd
     - 09-safeguards/markdowns/09-safeguards.qmd
-    - 08-uncertainty/markdowns/primers.qmd
-    - references/references.qmd
+    - A1-primers/markdowns/A1-primers.qmd
+    - A2-automation/markdowns/A2-automation.qmd
+    - archive/references/references.qmd
 
 book:
   title: "Remote Sensing for Forest Carbon Accounting"
@@ -32,11 +33,12 @@ book:
     - 08-uncertainty/markdowns/08-uncertainty.qmd
     - 09-safeguards/markdowns/09-safeguards.qmd
   appendices:
-    - 08-uncertainty/markdowns/primers.qmd
-    - references/references.qmd
+    - A1-primers/markdowns/A1-primers.qmd
+    - A2-automation/markdowns/A2-automation.qmd
+    - archive/references/references.qmd
 
-bibliography: references/references.bib
-csl: references/apa.csl
+bibliography: archive/references/references.bib
+csl: archive/references/apa.csl
 
 number-sections: true
 
@@ -53,12 +55,12 @@ format:
     toc-depth: 3
     theme:
       - default
-      - style/styles.scss
+      - archive/style/styles.scss
     code-overflow: wrap
     df-print: kable
   docx:
     toc: true
-    reference-doc: style/reference.docx
+    reference-doc: archive/style/reference.docx
     highlight-style: github
     df-print: kable
 

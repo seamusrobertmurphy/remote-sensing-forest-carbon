@@ -15,8 +15,10 @@ The full book is the Word file in this folder, `Remote-Sensing-for-Forest-Carbon
 5. `05-emissions`. Image time series, baseline and emissions modelling, and emission factors, including organic soils, wetlands, fire and non-CO2 gases.
 6. `06-additionality`. Net present value, pricing and feasibility, with a comparative property analysis. Not yet written.
 7. `07-risk`. Disturbance, risk indexes, reversals and buffer pool designs.
-8. `08-uncertainty`. The uncertainty of each earlier chapter compared between the two case studies. Appendix A, on statistics, is kept in this folder.
+8. `08-uncertainty`. The uncertainty of each earlier chapter compared between the two case studies.
 9. `09-safeguards`. A placeholder for social and environmental safeguards, open for a co-author.
+
+The two appendices have their own folders. `A1-primers` holds Appendix A, on statistics, and `A2-automation` holds Appendix B, on reproducibility and version control.
 
 ## Chapter Folders
 
@@ -33,9 +35,12 @@ Co-authors edit a chapter's Word file with Track Changes on, and return a copy n
 
 ## Other Folders
 
-1. `references/` holds the reference list page, `references.qmd`, the citation library, `references.bib`, and the citation style, `apa.csl`.
-2. `style/` holds the Word template, `reference.docx`, and the website style, `styles.scss`, that every render uses.
-3. `planning/` holds working papers outside the book. These are the nine-chapter outline, `outline.md`, and a summary of the case study data, `case-studies.qmd`. Its `archive/` holds the nineteen-chapter contents of September 2026 and an earlier preface.
+Everything outside the chapters and appendices sits in `archive/`.
+
+1. `archive/references/` holds the reference list page, `references.qmd`, the citation library, `references.bib`, and the citation style, `apa.csl`.
+2. `archive/style/` holds the Word template, `reference.docx`, and the website style, `styles.scss`, that every render uses.
+3. `archive/planning/` holds working papers outside the book. These are the nine-chapter outline, `outline.md`, and a summary of the case study data, `case-studies.qmd`. Its `archive/` holds the nineteen-chapter contents of September 2026 and an earlier preface.
+4. `archive/training-rspatial/` holds the files of the earlier repository that this one lacked, at their original paths. Its `chapters/` holds that repository's chapter files as they stood before the two were merged.
 
 ## Top Folder
 
@@ -53,7 +58,7 @@ The book is a Quarto book. `quarto render` alone builds it as a website in `_boo
 
 ## Earlier Work
 
-The earlier nineteen-chapter version of this book is archived as release `archive-2026-12-10` of [training-rspatial](https://github.com/seamusrobertmurphy/training-rspatial/releases/tag/archive-2026-12-10). Material is brought across from it chapter by chapter.
+The earlier nineteen-chapter version of this book is archived as release `archive-2026-12-10` of [training-rspatial](https://github.com/seamusrobertmurphy/training-rspatial/releases/tag/archive-2026-12-10). Material is brought across from it chapter by chapter. Its files that this repository lacked sit in `archive/training-rspatial/`.
 
 ## Licence
 
