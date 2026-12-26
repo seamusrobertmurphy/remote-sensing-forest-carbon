@@ -1,0 +1,1269 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>4&nbsp; Biomass – Remote Sensing for Forest Carbon Accounting</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<link href="../../05-emissions/markdowns/05-emissions.html" rel="next">
+<link href="../../03-classification/markdowns/03-classification.html" rel="prev">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-860b378cd528976845243fd3bd9e112f.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../04-biomass/markdowns/04-biomass.html"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Biomass</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../../">Remote Sensing for Forest Carbon Accounting</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../01-area/markdowns/01-area.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Area</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../02-field-measurement/markdowns/02-field-measurement.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Field Measurement</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../03-classification/markdowns/03-classification.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Classification</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../04-biomass/markdowns/04-biomass.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Biomass</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../05-emissions/markdowns/05-emissions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Emissions</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../06-additionality/markdowns/06-additionality.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Additionality</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../07-risk/markdowns/07-risk.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Risk</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../08-uncertainty/markdowns/08-uncertainty.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Uncertainty</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../09-safeguards/markdowns/09-safeguards.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Safeguards</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../A1-primers/markdowns/A1-primers.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Statistical Primers</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../A2-automation/markdowns/A2-automation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Reproducibility and Version Control</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../archive/references/references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#allometry" id="toc-allometry" class="nav-link active" data-scroll-target="#allometry"><span class="header-section-number">4.1</span> Allometry</a>
+  <ul class="collapse">
+  <li><a href="#indirect-measurement" id="toc-indirect-measurement" class="nav-link" data-scroll-target="#indirect-measurement"><span class="header-section-number">4.1.1</span> Indirect Measurement</a></li>
+  <li><a href="#equation-form" id="toc-equation-form" class="nav-link" data-scroll-target="#equation-form"><span class="header-section-number">4.1.2</span> Equation Form</a></li>
+  <li><a href="#equation-selection" id="toc-equation-selection" class="nav-link" data-scroll-target="#equation-selection"><span class="header-section-number">4.1.3</span> Equation Selection</a></li>
+  <li><a href="#selection-cost" id="toc-selection-cost" class="nav-link" data-scroll-target="#selection-cost"><span class="header-section-number">4.1.4</span> Selection Cost</a></li>
+  <li><a href="#extrapolation-risk" id="toc-extrapolation-risk" class="nav-link" data-scroll-target="#extrapolation-risk"><span class="header-section-number">4.1.5</span> Extrapolation Risk</a></li>
+  <li><a href="#generic-equations" id="toc-generic-equations" class="nav-link" data-scroll-target="#generic-equations"><span class="header-section-number">4.1.6</span> Generic Equations</a></li>
+  <li><a href="#stand-aggregation" id="toc-stand-aggregation" class="nav-link" data-scroll-target="#stand-aggregation"><span class="header-section-number">4.1.7</span> Stand Aggregation</a></li>
+  <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises"><span class="header-section-number">4.1.8</span> Exercises</a></li>
+  </ul></li>
+  <li><a href="#calibration-and-validation" id="toc-calibration-and-validation" class="nav-link" data-scroll-target="#calibration-and-validation"><span class="header-section-number">4.2</span> Calibration and Validation</a>
+  <ul class="collapse">
+  <li><a href="#study-data" id="toc-study-data" class="nav-link" data-scroll-target="#study-data"><span class="header-section-number">4.2.1</span> Study Data</a></li>
+  <li><a href="#in-sample-error" id="toc-in-sample-error" class="nav-link" data-scroll-target="#in-sample-error"><span class="header-section-number">4.2.2</span> In-Sample Error</a></li>
+  <li><a href="#spatial-cross-validation" id="toc-spatial-cross-validation" class="nav-link" data-scroll-target="#spatial-cross-validation"><span class="header-section-number">4.2.3</span> Spatial Cross-Validation</a></li>
+  <li><a href="#area-of-applicability" id="toc-area-of-applicability" class="nav-link" data-scroll-target="#area-of-applicability"><span class="header-section-number">4.2.4</span> Area of Applicability</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Biomass</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="allometry" class="level2" data-number="4.1">
+<h2 data-number="4.1" class="anchored" data-anchor-id="allometry"><span class="header-section-number">4.1</span> Allometry</h2>
+<section id="indirect-measurement" class="level3" data-number="4.1.1">
+<h3 data-number="4.1.1" class="anchored" data-anchor-id="indirect-measurement"><span class="header-section-number">4.1.1</span> Indirect Measurement</h3>
+<p>Every carbon number in this book rests on a step that is easy to miss. Nobody weighs a standing tree. Field crews measure diameter, sometimes height, and a statistical model converts those measurements into biomass. That model is an allometric equation, and it was fitted somewhere else, on other trees, by someone who cut them down and weighed them.</p>
+<p>This is the largest single source of error in most forest carbon estimates, and it is the one least visible in a project report, because the equation appears as a line of code rather than a measurement with an error bar. A verifier who checks the field data and the arithmetic but never asks where the equation came from has checked the easy part.</p>
+<p>The chapter is about that choice: what an allometric equation is, how to select one, what it costs to select badly, and how to carry the resulting uncertainty forward.</p>
+</section>
+<section id="equation-form" class="level3" data-number="4.1.2">
+<h3 data-number="4.1.2" class="anchored" data-anchor-id="equation-form"><span class="header-section-number">4.1.2</span> Equation Form</h3>
+<p>Tree biomass scales with diameter as a power law. A tree twice as wide is far more than twice as heavy, because mass grows roughly with the square of diameter for cross-sectional area and again with height. The canonical form is</p>
+<p><span class="math display">\[AGB = a \, D^{\,b}\]</span></p>
+<p>with <span class="math inline">\(D\)</span> the diameter at breast height and <span class="math inline">\(b\)</span> typically between 2.3 and 2.6. Taking logarithms makes it linear and, more importantly, stabilises the variance, because absolute scatter grows with tree size while proportional scatter stays roughly constant:</p>
+<p><span class="math display">\[\ln(AGB) = \ln(a) + b\,\ln(D) + \varepsilon\]</span></p>
+<p>Fitting on that scale is standard practice, but it introduces a trap. Exponentiating a prediction from log space returns the median rather than the mean of the distribution, which systematically underestimates biomass. The correction is a multiplicative factor <span class="math inline">\(\exp(\hat{\sigma}^2/2)\)</span> <span class="citation" data-cites="baskerville1972">(<a href="../../archive/references/references.html#ref-baskerville1972" role="doc-biblioref">Baskerville, 1972</a>)</span>, and it is used throughout this book. The uncertainty chapter shows what it does to the error statistics.</p>
+</section>
+<section id="equation-selection" class="level3" data-number="4.1.3">
+<h3 data-number="4.1.3" class="anchored" data-anchor-id="equation-selection"><span class="header-section-number">4.1.3</span> Equation Selection</h3>
+<p>There are thousands of published equations. Choosing among them is the analyst’s judgement, and the metadata that governs the choice is more informative than the coefficients. The <code>eq_tab_acer</code> table holds published equations for maples, with the fields a careful selection actually needs:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>eq <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"../data/eq_tab_acer.csv"</span>)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">equations =</span> <span class="fu">nrow</span>(eq), <span class="at">taxa =</span> <span class="fu">length</span>(<span class="fu">unique</span>(eq<span class="sc">$</span>equation_taxa)))</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; equations      taxa </span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;        24         9</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="fu">table</span>(eq<span class="sc">$</span>allometry_specificity)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   Genus Species </span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;       1      23</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="fu">head</span>(eq[, <span class="fu">c</span>(<span class="st">"equation_taxa"</span>, <span class="st">"equation_allometry"</span>,</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>                         <span class="st">"dbh_min_cm"</span>, <span class="st">"dbh_max_cm"</span>, <span class="st">"sample_size"</span>)], <span class="dv">5</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 18%">
+<col style="width: 51%">
+<col style="width: 9%">
+<col style="width: 9%">
+<col style="width: 10%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">equation_taxa</th>
+<th style="text-align: left;">equation_allometry</th>
+<th style="text-align: right;">dbh_min_cm</th>
+<th style="text-align: right;">dbh_max_cm</th>
+<th style="text-align: right;">sample_size</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Acer saccharum</td>
+<td style="text-align: left;">exp(-2.192-0.011<em>dbh+2.67</em>(log(dbh)))</td>
+<td style="text-align: right;">2.80</td>
+<td style="text-align: right;">69.50</td>
+<td style="text-align: right;">18</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Acer rubrum</td>
+<td style="text-align: left;">2.02338*(dbh<sup>2)</sup>1.27612</td>
+<td style="text-align: right;">12.95</td>
+<td style="text-align: right;">27.18</td>
+<td style="text-align: right;">18</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Acer rubrum</td>
+<td style="text-align: left;">5.2879*(dbh<sup>2)</sup>1.07581</td>
+<td style="text-align: right;">30.48</td>
+<td style="text-align: right;">42.67</td>
+<td style="text-align: right;">12</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Acer pseudoplatanus</td>
+<td style="text-align: left;">exp(-5.644074+(2.5189<em>(log(pi</em>dbh))))</td>
+<td style="text-align: right;">11.50</td>
+<td style="text-align: right;">96.50</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Acer mandshuricum</td>
+<td style="text-align: left;">0.0335<em>(dbh)<sup>1.606+0.0026*(dbh)</sup>3.323+0.1222</em>(dbh)^2.310</td>
+<td style="text-align: right;">7.80</td>
+<td style="text-align: right;">35.90</td>
+<td style="text-align: right;">10</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>Four questions decide it. Does the equation match the taxon, at species or at least genus level? Was it fitted in a comparable environment, since the same species allocates biomass differently in a dense stand than an open one? How many trees was it fitted on? And, most neglected, over what diameter range?</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(eq<span class="sc">$</span>sample_size)</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;    Min. 1st Qu.  Median    Mean 3rd Qu.    Max.     NAs </span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;    9.00   10.25   13.00   25.95   35.50  150.00       2</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>The median equation here was fitted on thirteen trees. That is not unusual and not a scandal, because destructive harvest is expensive and slow, but it should calibrate how much confidence a single published equation deserves.</p>
+</section>
+<section id="selection-cost" class="level3" data-number="4.1.4">
+<h3 data-number="4.1.4" class="anchored" data-anchor-id="selection-cost"><span class="header-section-number">4.1.4</span> Selection Cost</h3>
+<p>The abstract argument becomes concrete when you apply several defensible equations to the same trees. The <code>scbi_quercus</code> file holds 84 oak stems with aboveground biomass computed five ways: a species-specific equation, a genus-level one, the pantropical models of <span class="citation" data-cites="chave2014">Chave et al. (<a href="../../archive/references/references.html#ref-chave2014" role="doc-biblioref">2014</a>)</span> and its 2005 predecessor, and an older generic equation.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>q <span class="ot">&lt;-</span> <span class="fu">read.csv2</span>(<span class="st">"../data/scbi_quercus.csv"</span>)</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (v <span class="cf">in</span> <span class="fu">grep</span>(<span class="st">"^agb"</span>, <span class="fu">names</span>(q), <span class="at">value =</span> <span class="cn">TRUE</span>)) q[[v]] <span class="ot">&lt;-</span> <span class="fu">as.numeric</span>(q[[v]])</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>totals <span class="ot">&lt;-</span> <span class="fu">colSums</span>(q[, <span class="fu">grep</span>(<span class="st">"^agb"</span>, <span class="fu">names</span>(q))]) <span class="sc">/</span> <span class="dv">1000</span>     <span class="co"># tonnes</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(totals, <span class="dv">2</span>)</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   agb_species     agb_genus agb_chave2014 agb_chave2005 agb_brown1997 </span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;         75.15         81.25         20.50         97.38         65.23</span></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">c</span>(<span class="at">ratio =</span> <span class="fu">max</span>(totals) <span class="sc">/</span> <span class="fu">min</span>(totals),</span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>        <span class="at">spread_pct =</span> <span class="dv">100</span> <span class="sc">*</span> (<span class="fu">max</span>(totals) <span class="sc">-</span> <span class="fu">min</span>(totals)) <span class="sc">/</span> <span class="fu">min</span>(totals)), <span class="dv">2</span>)</span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;      ratio spread_pct </span></span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;       4.75     374.96</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>The same 84 trees, measured once, weigh between 20 and 97 tonnes depending on which published equation you apply. The largest estimate is 4.75 times the smallest. No field error, no measurement problem, no disagreement about the data: the entire spread is equation choice.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>carbon_ha <span class="ot">&lt;-</span> totals <span class="sc">*</span> <span class="fl">0.47</span> <span class="sc">/</span> <span class="fl">25.6</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(carbon_ha, <span class="dv">2</span>)</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   agb_species     agb_genus agb_chave2014 agb_chave2005 agb_brown1997 </span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;          1.38          1.49          0.38          1.79          1.20</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Expressed as carbon density, the choice moves the answer from 0.38 to 1.79 MgC per hectare. If that were a crediting claim, four fifths of it would be a modelling decision.</p>
+<p>Not all five are equally defensible, and that is the point rather than an objection. The pantropical equations were fitted on tropical moist forest and applied here to a temperate oak stand, which is precisely the kind of extension that looks harmless in code and is indefensible in review. Knowing that requires reading the equation’s provenance, not its coefficients.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(q<span class="sc">$</span>dbh, q<span class="sc">$</span>agb_species, <span class="at">log =</span> <span class="st">"xy"</span>, <span class="at">pch =</span> <span class="dv">19</span>, <span class="at">cex =</span> <span class="fl">0.6</span>, <span class="at">col =</span> <span class="st">"#2f5d4e"</span>,</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">"DBH (cm)"</span>, <span class="at">ylab =</span> <span class="st">"AGB (kg)"</span>, <span class="at">main =</span> <span class="st">"Five equations, 84 oaks"</span>)</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="fu">points</span>(q<span class="sc">$</span>dbh, q<span class="sc">$</span>agb_chave2014, <span class="at">pch =</span> <span class="dv">19</span>, <span class="at">cex =</span> <span class="fl">0.6</span>, <span class="at">col =</span> <span class="st">"#b5342e"</span>)</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="fu">points</span>(q<span class="sc">$</span>dbh, q<span class="sc">$</span>agb_brown1997, <span class="at">pch =</span> <span class="dv">19</span>, <span class="at">cex =</span> <span class="fl">0.6</span>, <span class="at">col =</span> <span class="st">"#4a7fb5"</span>)</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="fu">legend</span>(<span class="st">"topleft"</span>, <span class="fu">c</span>(<span class="st">"species-specific"</span>, <span class="st">"Chave 2014"</span>, <span class="st">"Brown 1997"</span>),</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>       <span class="at">col =</span> <span class="fu">c</span>(<span class="st">"#2f5d4e"</span>, <span class="st">"#b5342e"</span>, <span class="st">"#4a7fb5"</span>), <span class="at">pch =</span> <span class="dv">19</span>, <span class="at">bty =</span> <span class="st">"n"</span>, <span class="at">cex =</span> <span class="fl">0.8</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="04-biomass_files/figure-html/unnamed-chunk-6-1.png" class="img-fluid figure-img" width="2100"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>On log axes the equations are near-parallel lines separated by a constant factor. The divergence is not a subtle disagreement about form; it is a straightforward difference in level that persists across every tree in the stand and therefore does not average out.</p>
+</section>
+<section id="extrapolation-risk" class="level3" data-number="4.1.5">
+<h3 data-number="4.1.5" class="anchored" data-anchor-id="extrapolation-risk"><span class="header-section-number">4.1.5</span> Extrapolation Risk</h3>
+<p>An equation is only evidence over the diameters it was fitted on. Outside that range it is an extrapolated power law, and power laws extrapolate badly. Check the maple equations against the maples actually in the plot:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>stems <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"../data/scbi_stem1.csv"</span>)</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>acer  <span class="ot">&lt;-</span> stems[stems<span class="sc">$</span>genus <span class="sc">==</span> <span class="st">"Acer"</span> <span class="sc">&amp;</span> <span class="sc">!</span><span class="fu">is.na</span>(stems<span class="sc">$</span>dbh), ]</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">stems =</span> <span class="fu">nrow</span>(acer), <span class="at">min_dbh =</span> <span class="fu">min</span>(acer<span class="sc">$</span>dbh), <span class="at">max_dbh =</span> <span class="fu">max</span>(acer<span class="sc">$</span>dbh))</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   stems min_dbh max_dbh </span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   438.0     0.9    70.0</span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>has_range <span class="ot">&lt;-</span> <span class="sc">!</span><span class="fu">is.na</span>(eq<span class="sc">$</span>dbh_min_cm) <span class="sc">&amp;</span> <span class="sc">!</span><span class="fu">is.na</span>(eq<span class="sc">$</span>dbh_max_cm)</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>in_range  <span class="ot">&lt;-</span> <span class="fu">sapply</span>(<span class="fu">which</span>(has_range), <span class="cf">function</span>(i)</span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>  <span class="dv">100</span> <span class="sc">*</span> <span class="fu">mean</span>(acer<span class="sc">$</span>dbh <span class="sc">&gt;=</span> eq<span class="sc">$</span>dbh_min_cm[i] <span class="sc">&amp;</span> acer<span class="sc">$</span>dbh <span class="sc">&lt;=</span> eq<span class="sc">$</span>dbh_max_cm[i]))</span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">summary</span>(in_range), <span class="dv">1</span>)</span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. </span></span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;     5.0    28.5    61.4    54.3    78.2    99.3</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>The median published equation is calibrated over a range that contains about 61 per cent of the stems it would be applied to, and the weakest of them covers five. That is already poor, and the next calculation shows it is worse than it looks, because stems are not what matters. Weight each stem by its approximate biomass and ask what share of the <em>carbon</em> sits inside the calibration range:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>w <span class="ot">&lt;-</span> <span class="fu">exp</span>(<span class="sc">-</span><span class="fl">2.48</span> <span class="sc">+</span> <span class="fl">2.4835</span> <span class="sc">*</span> <span class="fu">log</span>(acer<span class="sc">$</span>dbh))          <span class="co"># approximate stem biomass</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>in_range_c <span class="ot">&lt;-</span> <span class="fu">sapply</span>(<span class="fu">which</span>(has_range), <span class="cf">function</span>(i) {</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>  ins <span class="ot">&lt;-</span> acer<span class="sc">$</span>dbh <span class="sc">&gt;=</span> eq<span class="sc">$</span>dbh_min_cm[i] <span class="sc">&amp;</span> acer<span class="sc">$</span>dbh <span class="sc">&lt;=</span> eq<span class="sc">$</span>dbh_max_cm[i]</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>  <span class="dv">100</span> <span class="sc">*</span> <span class="fu">sum</span>(w[ins]) <span class="sc">/</span> <span class="fu">sum</span>(w)</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>})</span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">summary</span>(in_range_c), <span class="dv">1</span>)</span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. </span></span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;     0.0    13.8    43.5    42.8    69.8    95.4</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>The median falls from 61 per cent of stems to 44 per cent of biomass, the weakest quarter of the equations cover under 14 per cent of it, and the worst covers none at all. The reason is structural rather than accidental. Destructive sampling is dominated by small trees because large ones are expensive to fell and rare in the sample, so equations are best supported exactly where the carbon is not. Almost every biomass estimate ever made is an extrapolation over the trees that carry most of its mass.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>big <span class="ot">&lt;-</span> <span class="fu">max</span>(acer<span class="sc">$</span>dbh)</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">largest_stem_cm =</span> <span class="fu">round</span>(big, <span class="dv">1</span>),</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">equations_valid_that_high =</span> <span class="fu">sum</span>(eq<span class="sc">$</span>dbh_max_cm <span class="sc">&gt;=</span> big, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">of_total =</span> <span class="fu">sum</span>(has_range))</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;           largest_stem_cm equations_valid_that_high                  of_total </span></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;                        70                         1                        23</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>One equation out of twenty-three remains valid at the largest maple in the plot, a stem of 70 centimetres. A project that reports a single point estimate from a single equation is concealing that.</p>
+</section>
+<section id="generic-equations" class="level3" data-number="4.1.6">
+<h3 data-number="4.1.6" class="anchored" data-anchor-id="generic-equations"><span class="header-section-number">4.1.6</span> Generic Equations</h3>
+<p>When no local equation exists, the usual recourse is a generic model with wood density as a covariate, on the reasoning that density carries much of the between-species variation in mass per unit volume. The <code>scbi_quercus</code> file includes the density used:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>q<span class="sc">$</span>WD <span class="ot">&lt;-</span> <span class="fu">as.numeric</span>(q<span class="sc">$</span>WD)</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="fu">unique</span>(q[, <span class="fu">c</span>(<span class="st">"species"</span>, <span class="st">"WD"</span>)]), <span class="at">row.names =</span> <span class="cn">FALSE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">species</th>
+<th style="text-align: right;">WD</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">alba</td>
+<td style="text-align: right;">0.6300</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">michauxii</td>
+<td style="text-align: right;">0.6515</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">prinus</td>
+<td style="text-align: right;">0.5700</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">rubra</td>
+<td style="text-align: right;">0.5600</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">velutina</td>
+<td style="text-align: right;">0.5600</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>Five oak species carry four distinct density values, spanning 0.56 to 0.65, a range of about sixteen per cent. Since biomass is roughly proportional to density in these models, getting the species wrong costs less than getting the equation wrong, which is the argument for generic models: they trade one kind of error for another, being applicable far more widely and less accurate anywhere in particular. Note too that the densities are themselves look-ups from a reference database rather than measurements from these trees, so the covariate that is supposed to absorb between-species variation carries its own error.</p>
+</section>
+<section id="stand-aggregation" class="level3" data-number="4.1.7">
+<h3 data-number="4.1.7" class="anchored" data-anchor-id="stand-aggregation"><span class="header-section-number">4.1.7</span> Stand Aggregation</h3>
+<p>Scaling is arithmetic, and the arithmetic is where units go wrong. Biomass per stem sums to biomass per plot, divides by plot area for density, and multiplies by the carbon fraction to become carbon:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>agb_kg   <span class="ot">&lt;-</span> <span class="fu">exp</span>(<span class="sc">-</span><span class="fl">2.48</span> <span class="sc">+</span> <span class="fl">2.4835</span> <span class="sc">*</span> <span class="fu">log</span>(stems<span class="sc">$</span>dbh[<span class="sc">!</span><span class="fu">is.na</span>(stems<span class="sc">$</span>dbh)]))</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>plot_ha  <span class="ot">&lt;-</span> <span class="fl">25.6</span></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>carbon_density <span class="ot">&lt;-</span> <span class="fu">sum</span>(agb_kg) <span class="sc">/</span> <span class="dv">1000</span> <span class="sc">*</span> <span class="fl">0.47</span> <span class="sc">/</span> plot_ha</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">c</span>(<span class="at">stems =</span> <span class="fu">length</span>(agb_kg),</span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>        <span class="at">agb_t =</span> <span class="fu">sum</span>(agb_kg) <span class="sc">/</span> <span class="dv">1000</span>,</span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>        <span class="at">MgC_per_ha =</span> carbon_density), <span class="dv">2</span>)</span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;      stems      agb_t MgC_per_ha </span></span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   38517.00    6108.46     112.15</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>The carbon fraction of 0.47 is itself a default with its own uncertainty, and it multiplies everything above it. The uncertainty chapter propagates that.</p>
+<section id="registry-requirements" class="level5 unnumbered unlisted verification">
+<h5 class="unnumbered unlisted anchored" data-anchor-id="registry-requirements">Registry Requirements</h5>
+<p>Standards do not usually mandate a particular equation. They constrain how you justify one and what you must report about it, which is a more demanding requirement than it first appears.</p>
+<p>Expect to have to document, for each equation used: the source publication, the taxa and geography it was fitted on, its sample size, its diameter range, and an argument that the project’s trees fall inside that range. Where they do not, the extrapolation must be acknowledged and its effect on uncertainty carried through.</p>
+<p>The uncertainty attached to the equation then enters the deduction arithmetic set out at the end of the uncertainty chapter. Under ART-TREES the allometric contribution feeds the half-width of the 90 per cent interval; under ACR’s Improved Forest Management methodology it is one component of the total uncertainty combined in Equation 22 and compared against the ten per cent precision requirement. In both cases the practical consequence is the same, and it is the argument this chapter has been making with numbers: a better-matched equation is worth more than a larger field campaign, because it reduces a term that no amount of extra plot measurement will touch.</p>
+</section>
+</section>
+<section id="exercises" class="level3" data-number="4.1.8">
+<h3 data-number="4.1.8" class="anchored" data-anchor-id="exercises"><span class="header-section-number">4.1.8</span> Exercises</h3>
+<ol type="1">
+<li>Using <code>eq_tab_acer</code>, list the equations fitted on more than 30 trees. How many are there, and does the larger sample come at the cost of a narrower diameter range?</li>
+<li>Apply the species-specific and genus-level columns of <code>scbi_quercus</code> to compute total stand carbon each way. Express the difference as a percentage, and state which you would defend to a verifier and why.</li>
+<li>Recompute the biomass-weighted coverage above using a weight of <span class="math inline">\(D^2\)</span> instead of the allometric weight. Does the conclusion about where the carbon sits change, and what does that tell you about how sensitive the argument is to the weighting?</li>
+<li>Take the largest maple in the plot and compute its biomass under the three equations that remain valid at that diameter and under three that do not. How large is the spread, and how does it compare with the spread across the whole stand?</li>
+<li><em>(Applied.)</em> A project has no species-specific equation for its dominant species. Write the paragraph you would put in a monitoring report justifying a generic equation, naming the specific uncertainty it introduces and how you would quantify it.</li>
+</ol>
+</section>
+</section>
+<section id="calibration-and-validation" class="level2" data-number="4.2">
+<h2 data-number="4.2" class="anchored" data-anchor-id="calibration-and-validation"><span class="header-section-number">4.2</span> Calibration and Validation</h2>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Scope
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Drafted 20 September 2026 on two public pairings of field plots with airborne laser scanning, the Smithsonian Conservation Biology Institute census under United States Geological Survey lidar, and the Quebec permanent sample plot network under the province’s open lidar. Both are committed to this repository and need no network. Every number in the prose is computed by a chunk on this page. The chapter begins where the plot design chapter ended, with a plot network already designed and measured, and it ends at a fitted model and the evidence that the model is worth trusting. Converting a diameter into mass belongs to the allometry chapter and the error budget belongs to the chapter after it.</p>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ranger)</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(blockCV)</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(CAST)</span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(sf)</span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(terra)</span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2026</span>)</span>
+<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a>scbi <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"../data/scbi_lidar_plots.csv"</span>)</span>
+<span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a>chm <span class="ot">&lt;-</span> <span class="fu">rast</span>(<span class="st">"../data/scbi_chm_2020.tif"</span>)</span>
+<span id="cb12-12"><a href="#cb12-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-13"><a href="#cb12-13" aria-hidden="true" tabindex="-1"></a>predictors <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"h_mean"</span>, <span class="st">"h_max"</span>, <span class="st">"h_p95"</span>, <span class="st">"h_sd"</span>, <span class="st">"cover"</span>)</span>
+<span id="cb12-14"><a href="#cb12-14" aria-hidden="true" tabindex="-1"></a>form <span class="ot">&lt;-</span> <span class="fu">as.formula</span>(<span class="fu">paste</span>(<span class="st">"ba_ha ~"</span>, <span class="fu">paste</span>(predictors, <span class="at">collapse =</span> <span class="st">" + "</span>)))</span>
+<span id="cb12-15"><a href="#cb12-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-16"><a href="#cb12-16" aria-hidden="true" tabindex="-1"></a>rmse <span class="ot">&lt;-</span> <span class="cf">function</span>(observed, predicted) <span class="fu">sqrt</span>(<span class="fu">mean</span>((observed <span class="sc">-</span> predicted)<span class="sc">^</span><span class="dv">2</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<section id="study-data" class="level3" data-number="4.2.1">
+<h3 data-number="4.2.1" class="anchored" data-anchor-id="study-data"><span class="header-section-number">4.2.1</span> Study Data</h3>
+<p>The Smithsonian Conservation Biology Institute plot in Front Royal, Virginia, carries the census the plot design chapter sampled, and the United States Geological Survey flew lidar over the same ground for the VA_NShenandoah_1_2020 project. The flight ran on 9 and 10 December 2020, which the point cloud records in its own timestamps, and the forest is deciduous, so the laser met bare branches rather than leaves. The census nearest that flight was measured in 2018.</p>
+<p>Each of the census’s own 20 by 20 metre quadrats is a field plot here, because that is the support the crew worked at and the support the plot design chapter handed forward. For every quadrat the chapter has the basal area of the stems standing in it and five metrics summarising the laser returns above it.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>n_quadrats <span class="ot">&lt;-</span> <span class="fu">nrow</span>(scbi)</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>ba_mean <span class="ot">&lt;-</span> <span class="fu">mean</span>(scbi<span class="sc">$</span>ba_ha)</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>ba_sd <span class="ot">&lt;-</span> <span class="fu">sd</span>(scbi<span class="sc">$</span>ba_ha)</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>ba_cv <span class="ot">&lt;-</span> <span class="dv">100</span> <span class="sc">*</span> ba_sd <span class="sc">/</span> ba_mean</span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>h_range <span class="ot">&lt;-</span> <span class="fu">range</span>(scbi<span class="sc">$</span>h_p95)</span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>r_p95 <span class="ot">&lt;-</span> <span class="fu">cor</span>(scbi<span class="sc">$</span>ba_ha, scbi<span class="sc">$</span>h_p95)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>The 640 quadrats held a mean basal area of 34.4 square metres per hectare with a standard deviation of 14.3, a coefficient of variation of 41.7 per cent. The 95th percentile of canopy height ran from 22 to 44.8 metres. Its correlation with basal area was 0.16.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(scbi, <span class="fu">aes</span>(h_p95, ba_ha)) <span class="sc">+</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">alpha =</span> <span class="fl">0.4</span>, <span class="at">size =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">"lm"</span>, <span class="at">se =</span> <span class="cn">FALSE</span>, <span class="at">colour =</span> <span class="st">"firebrick"</span>) <span class="sc">+</span></span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"95th percentile of canopy height (m)"</span>,</span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>       <span class="at">y =</span> <span class="fu">expression</span>(<span class="st">"Basal area ("</span> <span class="sc">*</span> m<span class="sc">^</span><span class="dv">2</span> <span class="sc">*</span> <span class="st">" "</span> <span class="sc">*</span> ha<span class="sc">^-</span><span class="dv">1</span> <span class="sc">*</span> <span class="st">")"</span>)) <span class="sc">+</span></span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>(<span class="at">base_size =</span> <span class="dv">11</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="04-biomass_files/figure-html/scbi-scatter-1.png" class="img-fluid figure-img" width="2100"></p>
+<figcaption>Basal area against the 95th percentile of canopy height on 640 census quadrats at the Smithsonian plot, with the fitted line.</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="in-sample-error" class="level3" data-number="4.2.2">
+<h3 data-number="4.2.2" class="anchored" data-anchor-id="in-sample-error"><span class="header-section-number">4.2.2</span> In-Sample Error</h3>
+<p>A model fitted on every quadrat and then asked to predict those same quadrats reports the error it made on ground it has already seen.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>rf_all <span class="ot">&lt;-</span> <span class="fu">ranger</span>(form, <span class="at">data =</span> scbi, <span class="at">num.trees =</span> <span class="dv">500</span>, <span class="at">seed =</span> <span class="dv">2026</span>)</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>in_sample <span class="ot">&lt;-</span> <span class="fu">rmse</span>(scbi<span class="sc">$</span>ba_ha, <span class="fu">predict</span>(rf_all, scbi)<span class="sc">$</span>predictions)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>folds <span class="ot">&lt;-</span> <span class="fu">sample</span>(<span class="fu">rep</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">10</span>, <span class="at">length.out =</span> <span class="fu">nrow</span>(scbi)))</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>pred_rf <span class="ot">&lt;-</span> <span class="fu">numeric</span>(<span class="fu">nrow</span>(scbi))</span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>pred_lm <span class="ot">&lt;-</span> <span class="fu">numeric</span>(<span class="fu">nrow</span>(scbi))</span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (k <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">10</span>) {</span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>  train <span class="ot">&lt;-</span> scbi[folds <span class="sc">!=</span> k, ]</span>
+<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a>  test <span class="ot">&lt;-</span> scbi[folds <span class="sc">==</span> k, ]</span>
+<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a>  pred_rf[folds <span class="sc">==</span> k] <span class="ot">&lt;-</span> <span class="fu">predict</span>(<span class="fu">ranger</span>(form, train, <span class="at">num.trees =</span> <span class="dv">500</span>,</span>
+<span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a>                                        <span class="at">seed =</span> <span class="dv">2026</span>), test)<span class="sc">$</span>predictions</span>
+<span id="cb16-10"><a href="#cb16-10" aria-hidden="true" tabindex="-1"></a>  pred_lm[folds <span class="sc">==</span> k] <span class="ot">&lt;-</span> <span class="fu">predict</span>(<span class="fu">lm</span>(form, train), test)</span>
+<span id="cb16-11"><a href="#cb16-11" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb16-12"><a href="#cb16-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-13"><a href="#cb16-13" aria-hidden="true" tabindex="-1"></a>rmse_rf <span class="ot">&lt;-</span> <span class="fu">rmse</span>(scbi<span class="sc">$</span>ba_ha, pred_rf)</span>
+<span id="cb16-14"><a href="#cb16-14" aria-hidden="true" tabindex="-1"></a>rmse_lm <span class="ot">&lt;-</span> <span class="fu">rmse</span>(scbi<span class="sc">$</span>ba_ha, pred_lm)</span>
+<span id="cb16-15"><a href="#cb16-15" aria-hidden="true" tabindex="-1"></a>r2_rf <span class="ot">&lt;-</span> <span class="dv">1</span> <span class="sc">-</span> rmse_rf<span class="sc">^</span><span class="dv">2</span> <span class="sc">/</span> <span class="fu">var</span>(scbi<span class="sc">$</span>ba_ha)</span>
+<span id="cb16-16"><a href="#cb16-16" aria-hidden="true" tabindex="-1"></a>r2_lm <span class="ot">&lt;-</span> <span class="dv">1</span> <span class="sc">-</span> rmse_lm<span class="sc">^</span><span class="dv">2</span> <span class="sc">/</span> <span class="fu">var</span>(scbi<span class="sc">$</span>ba_ha)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>The random forest scored on its own training data reported a root mean square error of 6.56 square metres per hectare. Held out of the fitting in ten random folds, the same model reported 14.69, so the in-sample figure flattered it by a factor of 2.2. The linear model reported 14.21 against a standard deviation of 14.34, which is what predicting the mean of the plots would have cost, so the explained variance was 0.017 for the linear model and -0.05 for the random forest.</p>
+<p>Neither model has any skill, and the reason is in the flight date rather than in the fitting. A December flight over a deciduous forest measures branches, so canopy cover ran from 0.42 to 0.99 where a closed summer canopy would sit near one, and a height metric taken through leafless crowns carries little of the stem packing that basal area counts.</p>
+<p>The gap between 6.56 and 14.69 is the one a reader is most likely to reproduce by accident, because the commonest way to produce it is a single argument. Several widely used prediction functions take new data through an argument named <code>newdata</code>, and passing it as <code>data</code> instead leaves the argument unread, so the function returns the fitted values and the reported test error is a training error wearing the name of a test.</p>
+</section>
+<section id="spatial-cross-validation" class="level3" data-number="4.2.3">
+<h3 data-number="4.2.3" class="anchored" data-anchor-id="spatial-cross-validation"><span class="header-section-number">4.2.3</span> Spatial Cross-Validation</h3>
+<p>Random folds scatter the held-out quadrats through the plot, so almost every test quadrat has a neighbour in the training set twenty metres away. Blocked folds hold out whole patches of ground instead, and nearest neighbour distance matching chooses folds so that the distances from test quadrat to training data resemble the distances a real prediction would face.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>scbi_sf <span class="ot">&lt;-</span> <span class="fu">st_as_sf</span>(scbi, <span class="at">coords =</span> <span class="fu">c</span>(<span class="st">"x"</span>, <span class="st">"y"</span>), <span class="at">crs =</span> <span class="dv">32617</span>, <span class="at">remove =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>blocks <span class="ot">&lt;-</span> <span class="fu">cv_spatial</span>(<span class="at">x =</span> scbi_sf, <span class="at">size =</span> <span class="dv">100</span>, <span class="at">k =</span> <span class="dv">10</span>, <span class="at">selection =</span> <span class="st">"random"</span>,</span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>                     <span class="at">iteration =</span> <span class="dv">20</span>, <span class="at">progress =</span> <span class="cn">FALSE</span>, <span class="at">report =</span> <span class="cn">FALSE</span>,</span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>                     <span class="at">plot =</span> <span class="cn">FALSE</span>, <span class="at">seed =</span> <span class="dv">2026</span>)</span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a>cv_predict <span class="ot">&lt;-</span> <span class="cf">function</span>(fold_id) {</span>
+<span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a>  pred <span class="ot">&lt;-</span> <span class="fu">numeric</span>(<span class="fu">nrow</span>(scbi))</span>
+<span id="cb17-9"><a href="#cb17-9" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> (k <span class="cf">in</span> <span class="fu">sort</span>(<span class="fu">unique</span>(fold_id))) {</span>
+<span id="cb17-10"><a href="#cb17-10" aria-hidden="true" tabindex="-1"></a>    train <span class="ot">&lt;-</span> scbi[fold_id <span class="sc">!=</span> k, ]</span>
+<span id="cb17-11"><a href="#cb17-11" aria-hidden="true" tabindex="-1"></a>    test_rows <span class="ot">&lt;-</span> fold_id <span class="sc">==</span> k</span>
+<span id="cb17-12"><a href="#cb17-12" aria-hidden="true" tabindex="-1"></a>    pred[test_rows] <span class="ot">&lt;-</span> <span class="fu">predict</span>(<span class="fu">ranger</span>(form, train, <span class="at">num.trees =</span> <span class="dv">500</span>,</span>
+<span id="cb17-13"><a href="#cb17-13" aria-hidden="true" tabindex="-1"></a>                                      <span class="at">seed =</span> <span class="dv">2026</span>), scbi[test_rows, ])<span class="sc">$</span>predictions</span>
+<span id="cb17-14"><a href="#cb17-14" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb17-15"><a href="#cb17-15" aria-hidden="true" tabindex="-1"></a>  pred</span>
+<span id="cb17-16"><a href="#cb17-16" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb17-17"><a href="#cb17-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-18"><a href="#cb17-18" aria-hidden="true" tabindex="-1"></a>block_id <span class="ot">&lt;-</span> blocks<span class="sc">$</span>folds_ids</span>
+<span id="cb17-19"><a href="#cb17-19" aria-hidden="true" tabindex="-1"></a>rmse_block <span class="ot">&lt;-</span> <span class="fu">rmse</span>(scbi<span class="sc">$</span>ba_ha, <span class="fu">cv_predict</span>(block_id))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Blocked folds returned a root mean square error of 14.68 square metres per hectare against the 14.69 the random folds returned, a difference of -0.1 per cent. The gap is small here, and that is the expected result rather than a reassuring one, because a model with no skill has no borrowed neighbourhood information to lose. The blocked estimate is the honest one in both cases, and the next section shows what the two disagree by when a model does have something to lose.</p>
+</section>
+<section id="area-of-applicability" class="level3" data-number="4.2.4">
+<h3 data-number="4.2.4" class="anchored" data-anchor-id="area-of-applicability"><span class="header-section-number">4.2.4</span> Area of Applicability</h3>
+<p>A fitted model will return a number for every cell it is handed, including cells whose predictors sit outside anything it was trained on. The area of applicability marks the ground where the model’s cross-validated error still describes what it is doing, by measuring how far each cell sits from the training data in the space of the predictors, weighted by how much the model leans on each one.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>metrics <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fu">aggregate</span>(chm, <span class="dv">20</span>, mean, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>             <span class="fu">aggregate</span>(chm, <span class="dv">20</span>, max, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>             <span class="fu">aggregate</span>(chm, <span class="dv">20</span>, <span class="cf">function</span>(x, ...) <span class="fu">quantile</span>(x, <span class="fl">0.95</span>, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)),</span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>             <span class="fu">aggregate</span>(chm, <span class="dv">20</span>, sd, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a>             <span class="fu">aggregate</span>(chm <span class="sc">&gt;</span> <span class="dv">2</span>, <span class="dv">20</span>, mean, <span class="at">na.rm =</span> <span class="cn">TRUE</span>))</span>
+<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(metrics) <span class="ot">&lt;-</span> predictors</span>
+<span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-8"><a href="#cb18-8" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(caret)</span>
+<span id="cb18-9"><a href="#cb18-9" aria-hidden="true" tabindex="-1"></a>clustered <span class="ot">&lt;-</span> scbi[scbi<span class="sc">$</span>qx <span class="sc">&lt;</span> <span class="dv">160</span> <span class="sc">&amp;</span> scbi<span class="sc">$</span>qy <span class="sc">&lt;</span> <span class="dv">240</span>, ]</span>
+<span id="cb18-10"><a href="#cb18-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-11"><a href="#cb18-11" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2026</span>)</span>
+<span id="cb18-12"><a href="#cb18-12" aria-hidden="true" tabindex="-1"></a>fit_corner <span class="ot">&lt;-</span> <span class="fu">train</span>(clustered[, predictors], clustered<span class="sc">$</span>ba_ha, <span class="at">method =</span> <span class="st">"rf"</span>,</span>
+<span id="cb18-13"><a href="#cb18-13" aria-hidden="true" tabindex="-1"></a>                    <span class="at">importance =</span> <span class="cn">TRUE</span>, <span class="at">ntree =</span> <span class="dv">200</span>,</span>
+<span id="cb18-14"><a href="#cb18-14" aria-hidden="true" tabindex="-1"></a>                    <span class="at">trControl =</span> <span class="fu">trainControl</span>(<span class="at">method =</span> <span class="st">"cv"</span>, <span class="at">number =</span> <span class="dv">5</span>))</span>
+<span id="cb18-15"><a href="#cb18-15" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2026</span>)</span>
+<span id="cb18-16"><a href="#cb18-16" aria-hidden="true" tabindex="-1"></a>fit_all <span class="ot">&lt;-</span> <span class="fu">train</span>(scbi[, predictors], scbi<span class="sc">$</span>ba_ha, <span class="at">method =</span> <span class="st">"rf"</span>,</span>
+<span id="cb18-17"><a href="#cb18-17" aria-hidden="true" tabindex="-1"></a>                 <span class="at">importance =</span> <span class="cn">TRUE</span>, <span class="at">ntree =</span> <span class="dv">200</span>,</span>
+<span id="cb18-18"><a href="#cb18-18" aria-hidden="true" tabindex="-1"></a>                 <span class="at">trControl =</span> <span class="fu">trainControl</span>(<span class="at">method =</span> <span class="st">"cv"</span>, <span class="at">number =</span> <span class="dv">5</span>))</span>
+<span id="cb18-19"><a href="#cb18-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-20"><a href="#cb18-20" aria-hidden="true" tabindex="-1"></a>aoa_corner <span class="ot">&lt;-</span> <span class="fu">aoa</span>(metrics, fit_corner, <span class="at">verbose =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb18-21"><a href="#cb18-21" aria-hidden="true" tabindex="-1"></a>aoa_all <span class="ot">&lt;-</span> <span class="fu">aoa</span>(metrics, fit_all, <span class="at">verbose =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb18-22"><a href="#cb18-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-23"><a href="#cb18-23" aria-hidden="true" tabindex="-1"></a>inside <span class="ot">&lt;-</span> <span class="cf">function</span>(x) <span class="dv">100</span> <span class="sc">*</span> <span class="fu">global</span>(x<span class="sc">$</span>AOA, <span class="st">"mean"</span>, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)[[<span class="dv">1</span>]]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Building the five metrics as layers rather than as columns uses <code>c()</code> on the aggregated rasters and names them afterwards, because naming them inside the call returns a list of rasters rather than one raster with five layers, and the difference only surfaces later when something asks how many layers there are.</p>
+<p>Trained on the 96 quadrats in one corner of the plot, the model covered 54.6 per cent of the same plot. Trained on all 640, it covered 96.1 per cent. The predictors here are five summaries of one canopy over 25 hectares of continuous forest, which is about as uniform as a prediction problem gets, and 45.4 per cent of it still sat outside the reach of a model fitted in one corner of it.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Statistical Agreement
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Skip this box and the chapter still works. It applies the accuracy test a crediting standard would run against these validation plots.</p>
+<p>The American Carbon Registry’s Framework for Remotely Sensed Quantification of Forest Carbon, version 1.0 of 27 March 2026, declares a predictive model to be in statistical agreement with its validation plots when two conditions hold at once. Equation 4 puts the root mean square error over the mean density and requires the result to be less than 20 per cent. Equation 5 turns the same root mean square error into a 90 per cent confidence interval by dividing by the square root of the plot count and multiplying by 1.645, and Equation 6 puts that over the mean density and requires 10 per cent or less.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>unc_rmse <span class="ot">&lt;-</span> <span class="dv">100</span> <span class="sc">*</span> rmse_block <span class="sc">/</span> ba_mean</span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>ci_pct <span class="ot">&lt;-</span> <span class="dv">100</span> <span class="sc">*</span> (rmse_block <span class="sc">/</span> <span class="fu">sqrt</span>(n_quadrats)) <span class="sc">*</span> <span class="fl">1.645</span> <span class="sc">/</span> ba_mean</span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>n_seq <span class="ot">&lt;-</span> <span class="dv">2</span><span class="sc">:</span><span class="dv">60</span></span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a>forced <span class="ot">&lt;-</span> <span class="fu">min</span>(n_seq[<span class="dv">20</span> <span class="sc">*</span> <span class="fl">1.645</span> <span class="sc">/</span> <span class="fu">sqrt</span>(n_seq) <span class="sc">&lt;=</span> <span class="dv">10</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Measured on the blocked cross-validation, the first test returned 42.7 per cent against a limit of 20, so the model fails. The second returned 2.78 per cent against a limit of 10, so it passes comfortably, and it passes for a reason that has nothing to do with the model. Dividing by the square root of the plot count means that any model sitting just inside the first test satisfies the second as soon as there are 11 validation plots, since 20 per cent times 1.645 over the square root of 11 is 9.92 per cent. Above that count the two tests are not two tests. The first does all the work and the second records how many plots were installed.</p>
+</div>
+</div>
+
+
+<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" data-line-spacing="2" role="list" style="display: none">
+<div id="ref-baskerville1972" class="csl-entry" role="listitem">
+Baskerville, G. L. (1972). Use of logarithmic regression in the estimation of plant biomass. <em>Canadian Journal of Forest Research</em>, <em>2</em>(1), 49–53. <a href="https://doi.org/10.1139/x72-009">https://doi.org/10.1139/x72-009</a>
+</div>
+<div id="ref-chave2014" class="csl-entry" role="listitem">
+Chave, J., Réjou-Méchain, M., Búrquez, A., Chidumayo, E., Colgan, M. S., Delitti, W. B. C., Duque, A., Eid, T., Fearnside, P. M., Goodman, R. C., Henry, M., Martínez-Yrízar, A., Mugasha, W. A., Muller-Landau, H. C., Mencuccini, M., Nelson, B. W., Ngomanda, A., Nogueira, E. M., Ortiz-Malavassi, E., … Vieilledent, G. (2014). Improved allometric models to estimate the aboveground biomass of tropical trees. <em>Global Change Biology</em>, <em>20</em>(10), 3177–3190. <a href="https://doi.org/10.1111/gcb.12629">https://doi.org/10.1111/gcb.12629</a>
+</div>
+</div>
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../../03-classification/markdowns/03-classification.html" class="pagination-link" aria-label="Classification">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Classification</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../../05-emissions/markdowns/05-emissions.html" class="pagination-link" aria-label="Emissions">
+        <span class="nav-page-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Emissions</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

@@ -1,0 +1,2193 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>2&nbsp; Field Measurement – Remote Sensing for Forest Carbon Accounting</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<link href="../../03-classification/markdowns/03-classification.html" rel="next">
+<link href="../../01-area/markdowns/01-area.html" rel="prev">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-860b378cd528976845243fd3bd9e112f.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../02-field-measurement/markdowns/02-field-measurement.html"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Field Measurement</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../../">Remote Sensing for Forest Carbon Accounting</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../01-area/markdowns/01-area.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Area</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../02-field-measurement/markdowns/02-field-measurement.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Field Measurement</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../03-classification/markdowns/03-classification.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Classification</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../04-biomass/markdowns/04-biomass.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Biomass</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../05-emissions/markdowns/05-emissions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Emissions</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../06-additionality/markdowns/06-additionality.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Additionality</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../07-risk/markdowns/07-risk.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Risk</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../08-uncertainty/markdowns/08-uncertainty.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Uncertainty</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../09-safeguards/markdowns/09-safeguards.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Safeguards</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../A1-primers/markdowns/A1-primers.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Statistical Primers</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../A2-automation/markdowns/A2-automation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Reproducibility and Version Control</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../archive/references/references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#plot-design" id="toc-plot-design" class="nav-link active" data-scroll-target="#plot-design"><span class="header-section-number">2.1</span> Plot Design</a>
+  <ul class="collapse">
+  <li><a href="#study-data" id="toc-study-data" class="nav-link" data-scroll-target="#study-data"><span class="header-section-number">2.1.1</span> Study Data</a></li>
+  <li><a href="#stem-distribution" id="toc-stem-distribution" class="nav-link" data-scroll-target="#stem-distribution"><span class="header-section-number">2.1.2</span> Stem Distribution</a></li>
+  <li><a href="#sampling-frame" id="toc-sampling-frame" class="nav-link" data-scroll-target="#sampling-frame"><span class="header-section-number">2.1.3</span> Sampling Frame</a></li>
+  <li><a href="#estimator-performance" id="toc-estimator-performance" class="nav-link" data-scroll-target="#estimator-performance"><span class="header-section-number">2.1.4</span> Estimator Performance</a></li>
+  <li><a href="#sample-size" id="toc-sample-size" class="nav-link" data-scroll-target="#sample-size"><span class="header-section-number">2.1.5</span> Sample Size</a></li>
+  <li><a href="#systematic-sampling" id="toc-systematic-sampling" class="nav-link" data-scroll-target="#systematic-sampling"><span class="header-section-number">2.1.6</span> Systematic Sampling</a></li>
+  <li><a href="#stratification" id="toc-stratification" class="nav-link" data-scroll-target="#stratification"><span class="header-section-number">2.1.7</span> Stratification</a></li>
+  <li><a href="#plot-relocation" id="toc-plot-relocation" class="nav-link" data-scroll-target="#plot-relocation"><span class="header-section-number">2.1.8</span> Plot Relocation</a></li>
+  <li><a href="#plot-dimensions" id="toc-plot-dimensions" class="nav-link" data-scroll-target="#plot-dimensions"><span class="header-section-number">2.1.9</span> Plot Dimensions</a></li>
+  <li><a href="#sampling-bias" id="toc-sampling-bias" class="nav-link" data-scroll-target="#sampling-bias"><span class="header-section-number">2.1.10</span> Sampling Bias</a></li>
+  <li><a href="#sample-power" id="toc-sample-power" class="nav-link" data-scroll-target="#sample-power"><span class="header-section-number">2.1.11</span> Sample Power</a></li>
+  <li><a href="#conclusions" id="toc-conclusions" class="nav-link" data-scroll-target="#conclusions"><span class="header-section-number">2.1.12</span> Conclusions</a></li>
+  <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises"><span class="header-section-number">2.1.13</span> Exercises</a></li>
+  </ul></li>
+  <li><a href="#airborne-laser" id="toc-airborne-laser" class="nav-link" data-scroll-target="#airborne-laser"><span class="header-section-number">2.2</span> Airborne Laser</a>
+  <ul class="collapse">
+  <li><a href="#introduction" id="toc-introduction" class="nav-link" data-scroll-target="#introduction"><span class="header-section-number">2.2.1</span> Introduction</a></li>
+  <li><a href="#vertical-accuracy" id="toc-vertical-accuracy" class="nav-link" data-scroll-target="#vertical-accuracy"><span class="header-section-number">2.2.2</span> Vertical Accuracy</a></li>
+  <li><a href="#point-clouds" id="toc-point-clouds" class="nav-link" data-scroll-target="#point-clouds"><span class="header-section-number">2.2.3</span> Point Clouds</a></li>
+  <li><a href="#ground-classification" id="toc-ground-classification" class="nav-link" data-scroll-target="#ground-classification"><span class="header-section-number">2.2.4</span> Ground Classification</a></li>
+  <li><a href="#height-normalisation" id="toc-height-normalisation" class="nav-link" data-scroll-target="#height-normalisation"><span class="header-section-number">2.2.5</span> Height Normalisation</a></li>
+  <li><a href="#canopy-height-models" id="toc-canopy-height-models" class="nav-link" data-scroll-target="#canopy-height-models"><span class="header-section-number">2.2.6</span> Canopy Height Models</a></li>
+  <li><a href="#window-size" id="toc-window-size" class="nav-link" data-scroll-target="#window-size"><span class="header-section-number">2.2.7</span> Window Size</a></li>
+  <li><a href="#height-metrics" id="toc-height-metrics" class="nav-link" data-scroll-target="#height-metrics"><span class="header-section-number">2.2.8</span> Height Metrics</a></li>
+  <li><a href="#area-based-inventory" id="toc-area-based-inventory" class="nav-link" data-scroll-target="#area-based-inventory"><span class="header-section-number">2.2.9</span> Area-Based Inventory</a></li>
+  <li><a href="#conclusions-1" id="toc-conclusions-1" class="nav-link" data-scroll-target="#conclusions-1"><span class="header-section-number">2.2.10</span> Conclusions</a></li>
+  <li><a href="#exercises-1" id="toc-exercises-1" class="nav-link" data-scroll-target="#exercises-1"><span class="header-section-number">2.2.11</span> Exercises</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Field Measurement</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="plot-design" class="level2" data-number="2.1">
+<h2 data-number="2.1" class="anchored" data-anchor-id="plot-design"><span class="header-section-number">2.1</span> Plot Design</h2>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Scope
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Drafted 8 September 2026 on the Smithsonian Conservation Biology Institute ForestGEO census, which is committed to this repository and needs no network. Every number in the prose below is computed by a chunk on this page. The chapter ends where the field measurement ends. Converting a diameter into mass belongs to the allometry chapter, scaling a plot mean to a landscape belongs to the chapter after it, and fitting a remotely sensed predictor to these plots belongs to the calibration chapter.</p>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(spatstat.geom)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2026</span>)</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>stems <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"../data/scbi_stems.csv"</span>)</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>stems<span class="sc">$</span>ba <span class="ot">&lt;-</span> pi <span class="sc">*</span> (stems<span class="sc">$</span>dbh <span class="sc">/</span> <span class="dv">200</span>)<span class="sc">^</span><span class="dv">2</span>   <span class="co"># basal area in square metres, dbh in cm</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>W <span class="ot">&lt;-</span> <span class="dv">400</span>      <span class="co"># plot width in metres, along the census grid</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>H <span class="ot">&lt;-</span> <span class="dv">640</span>      <span class="co"># plot height in metres</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>census_ha <span class="ot">&lt;-</span> W <span class="sc">*</span> H <span class="sc">/</span> <span class="fl">1e4</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<section id="study-data" class="level3" data-number="2.1.1">
+<h3 data-number="2.1.1" class="anchored" data-anchor-id="study-data"><span class="header-section-number">2.1.1</span> Study Data</h3>
+<p>The Smithsonian Conservation Biology Institute plot sits in Front Royal, Virginia, and every woody stem inside its 400 by 640 metre rectangle was located and measured in the 2008 census. That is 38,517 stems over 25.6 hectares, each one carrying a surveyed position on the plot grid and a diameter at breast height. A forest inventory exists to estimate quantities that nobody can afford to measure completely, and this is a forest where somebody did, which makes it the one place a sampling design can be marked rather than argued about.</p>
+<p>Every claim in this chapter was therefore checked the same way. A design was written down, plots were placed under it several thousand times, and the estimates those plots produced were compared against the quantity the census already knew. Where a design is described as more precise, the spread of its estimates was measured. Where an interval is described as honest, the fraction of intervals that actually contained the true value was counted. Nothing below rests on a formula that was not also run.</p>
+<p>The chapter proceeds in five steps. It defines what a plot is and what population it is drawn from, since the second is where most designs go wrong. It measures what a sample of forty plots buys and shows that the answer is a distribution rather than a number. It compares three ways of placing those plots against each other on the same ground. It asks what a diameter threshold and a plot size cost in fieldwork and buy in precision. It closes on positional accuracy, where the measured result contradicts the reason most projects give for wanting it.</p>
+</section>
+<section id="stem-distribution" class="level3" data-number="2.1.2">
+<h3 data-number="2.1.2" class="anchored" data-anchor-id="stem-distribution"><span class="header-section-number">2.1.2</span> Stem Distribution</h3>
+<p>An inventory does not measure every stem it can see, because a protocol sets a minimum diameter and the crew ignores anything below it. The consequence of that threshold is visible in the census and it is larger than most crews expect.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>big <span class="ot">&lt;-</span> stems[stems<span class="sc">$</span>dbh <span class="sc">&gt;=</span> <span class="dv">10</span>, ]</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>pop <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">Population       =</span> <span class="fu">c</span>(<span class="st">"every stem, 1 cm and above"</span>, <span class="st">"stems 10 cm and above"</span>),</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">Stems            =</span> <span class="fu">c</span>(<span class="fu">nrow</span>(stems), <span class="fu">nrow</span>(big)),</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>  <span class="st">`</span><span class="at">Stems per ha</span><span class="st">`</span>   <span class="ot">=</span> <span class="fu">round</span>(<span class="fu">c</span>(<span class="fu">nrow</span>(stems), <span class="fu">nrow</span>(big)) <span class="sc">/</span> census_ha),</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>  <span class="st">`</span><span class="at">Basal area m2/ha</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">round</span>(<span class="fu">c</span>(<span class="fu">sum</span>(stems<span class="sc">$</span>ba), <span class="fu">sum</span>(big<span class="sc">$</span>ba)) <span class="sc">/</span> census_ha, <span class="dv">2</span>),</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">check.names =</span> <span class="cn">FALSE</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(pop)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Population</th>
+<th style="text-align: right;">Stems</th>
+<th style="text-align: right;">Stems per ha</th>
+<th style="text-align: right;">Basal area m2/ha</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">every stem, 1 cm and above</td>
+<td style="text-align: right;">38517</td>
+<td style="text-align: right;">1505</td>
+<td style="text-align: right;">34.09</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">stems 10 cm and above</td>
+<td style="text-align: right;">8515</td>
+<td style="text-align: right;">333</td>
+<td style="text-align: right;">32.90</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>small_stems <span class="ot">&lt;-</span> <span class="dv">100</span> <span class="sc">*</span> <span class="fu">sum</span>(stems<span class="sc">$</span>dbh <span class="sc">&lt;</span> <span class="dv">10</span>) <span class="sc">/</span> <span class="fu">nrow</span>(stems)</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>small_ba    <span class="ot">&lt;-</span> <span class="dv">100</span> <span class="sc">*</span> <span class="fu">sum</span>(stems<span class="sc">$</span>ba[stems<span class="sc">$</span>dbh <span class="sc">&lt;</span> <span class="dv">10</span>]) <span class="sc">/</span> <span class="fu">sum</span>(stems<span class="sc">$</span>ba)</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>lindera_n   <span class="ot">&lt;-</span> <span class="dv">100</span> <span class="sc">*</span> <span class="fu">sum</span>(stems<span class="sc">$</span>genus <span class="sc">==</span> <span class="st">"Lindera"</span>) <span class="sc">/</span> <span class="fu">nrow</span>(stems)</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>lindera_ba  <span class="ot">&lt;-</span> <span class="dv">100</span> <span class="sc">*</span> <span class="fu">sum</span>(stems<span class="sc">$</span>ba[stems<span class="sc">$</span>genus <span class="sc">==</span> <span class="st">"Lindera"</span>]) <span class="sc">/</span> <span class="fu">sum</span>(stems<span class="sc">$</span>ba)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Stems under 10 centimetres were 77.9 per cent of everything standing in the plot and carried 3.5 per cent of its basal area. Spicebush, <em>Lindera benzoin</em> (L.) Blume, an understorey shrub, was 36.0 per cent of the stems on its own and 0.4 per cent of the basal area. A crew that measures to 1 centimetre spends most of its day on wood that will not appear in the answer, which is why the rest of this chapter works on the 8,515 stems of 10 centimetres and above, and why the cost of that decision is measured later rather than assumed.</p>
+<p>Basal area was used as the response throughout, being the cross-sectional area of the stems at breast height summed over a unit of ground. It was chosen because it is measured rather than modelled, so the sampling behaviour below is the sampling behaviour of the design and not of an allometric equation. The equation enters in the next chapter and it enters carrying its own error.</p>
+</section>
+<section id="sampling-frame" class="level3" data-number="2.1.3">
+<h3 data-number="2.1.3" class="anchored" data-anchor-id="sampling-frame"><span class="header-section-number">2.1.3</span> Sampling Frame</h3>
+<p>A fixed-area plot is a circle of stated size centred on a located point, and every stem whose centre falls inside it is measured. The plots used here were 400 square metres, which is a radius of 11.28 metres and a common size in temperate carbon inventory work.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>r_plot   <span class="ot">&lt;-</span> <span class="fu">sqrt</span>(<span class="dv">400</span> <span class="sc">/</span> pi)</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>plot_ha  <span class="ot">&lt;-</span> <span class="dv">400</span> <span class="sc">/</span> <span class="fl">1e4</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>xrange   <span class="ot">&lt;-</span> <span class="fu">c</span>(r_plot, W <span class="sc">-</span> r_plot)</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>yrange   <span class="ot">&lt;-</span> <span class="fu">c</span>(r_plot, H <span class="sc">-</span> r_plot)</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>frame_ha <span class="ot">&lt;-</span> <span class="fu">diff</span>(xrange) <span class="sc">*</span> <span class="fu">diff</span>(yrange) <span class="sc">/</span> <span class="fl">1e4</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>P <span class="ot">&lt;-</span> <span class="fu">ppp</span>(big<span class="sc">$</span>gx, big<span class="sc">$</span>gy, <span class="at">window =</span> <span class="fu">owin</span>(<span class="fu">c</span>(<span class="dv">0</span>, W), <span class="fu">c</span>(<span class="dv">0</span>, H)),</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>         <span class="at">marks =</span> big<span class="sc">$</span>ba, <span class="at">checkdup =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a><span class="co"># basal area per hectare on plots centred at (cx, cy)</span></span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>plot_ba <span class="ot">&lt;-</span> <span class="cf">function</span>(cx, cy) {</span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>  Q  <span class="ot">&lt;-</span> <span class="fu">ppp</span>(cx, cy, <span class="at">window =</span> <span class="fu">owin</span>(<span class="fu">c</span>(<span class="dv">0</span>, W), <span class="fu">c</span>(<span class="dv">0</span>, H)), <span class="at">checkdup =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>  cp <span class="ot">&lt;-</span> <span class="fu">crosspairs</span>(P, Q, <span class="at">rmax =</span> r_plot, <span class="at">what =</span> <span class="st">"indices"</span>)</span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>  v  <span class="ot">&lt;-</span> <span class="fu">numeric</span>(<span class="fu">length</span>(cx))</span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>  s  <span class="ot">&lt;-</span> <span class="fu">tapply</span>(<span class="fu">marks</span>(P)[cp<span class="sc">$</span>i], cp<span class="sc">$</span>j, sum)</span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a>  v[<span class="fu">as.integer</span>(<span class="fu">names</span>(s))] <span class="ot">&lt;-</span> s</span>
+<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a>  v <span class="sc">/</span> plot_ha</span>
+<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a>stems_per_plot <span class="ot">&lt;-</span> <span class="fu">nrow</span>(big) <span class="sc">/</span> census_ha <span class="sc">*</span> plot_ha</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>At 333 stems per hectare of 10 centimetres and above, a 400 square metre plot held about 13 trees, so one plot was roughly a quarter of an hour of a two-person crew’s time once the centre had been found.</p>
+<p>Plot centres were restricted to the interior of the census rectangle, at least one plot radius from its edge, so that no plot was clipped by the boundary. That restriction is not a technicality and it is the chapter’s first debt to the book’s spine. Restricting the centres shrank the sampling frame from 25.60 hectares to 23.30, and the mean the sample estimates is therefore the mean of that interior, not the mean of the whole census.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>gx <span class="ot">&lt;-</span> <span class="fu">seq</span>(xrange[<span class="dv">1</span>], xrange[<span class="dv">2</span>], <span class="at">length.out =</span> <span class="dv">220</span>)</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>gy <span class="ot">&lt;-</span> <span class="fu">seq</span>(yrange[<span class="dv">1</span>], yrange[<span class="dv">2</span>], <span class="at">length.out =</span> <span class="dv">340</span>)</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>grid_v <span class="ot">&lt;-</span> <span class="fu">plot_ba</span>(<span class="fu">expand.grid</span>(<span class="at">cx =</span> gx, <span class="at">cy =</span> gy)<span class="sc">$</span>cx,</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>                  <span class="fu">expand.grid</span>(<span class="at">cx =</span> gx, <span class="at">cy =</span> gy)<span class="sc">$</span>cy)</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>target    <span class="ot">&lt;-</span> <span class="fu">mean</span>(grid_v)          <span class="co"># what a randomly placed plot estimates</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>plot_sd   <span class="ot">&lt;-</span> <span class="fu">sd</span>(grid_v)</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>whole     <span class="ot">&lt;-</span> <span class="fu">sum</span>(big<span class="sc">$</span>ba) <span class="sc">/</span> census_ha</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>plot_cv   <span class="ot">&lt;-</span> <span class="dv">100</span> <span class="sc">*</span> plot_sd <span class="sc">/</span> target</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>The two quantities differ. A randomly placed 400 square metre plot inside the buffered frame returned 33.12 square metres per hectare on average, while the census as a whole held 32.90. The gap of 0.23 square metres per hectare is the edge of the plot, which is thinner than its middle and which the design excluded. An estimate of 33.12 is correct for the ground the design sampled and wrong for the ground the project owns, and no amount of extra fieldwork under that design will close the difference.</p>
+<p>Plot to plot, basal area varied a great deal. The standard deviation across all positions in the frame was 12.68 square metres per hectare, a coefficient of variation of 38.3 per cent, and that number is the forest rather than the sample. It does not fall when more plots are installed. What falls is the standard error, which describes the mean of the sample and not the spread of the forest, and which carries a square root in its denominator that governs the economics of every inventory ever commissioned.</p>
+</section>
+<section id="estimator-performance" class="level3" data-number="2.1.4">
+<h3 data-number="2.1.4" class="anchored" data-anchor-id="estimator-performance"><span class="header-section-number">2.1.4</span> Estimator Performance</h3>
+<p>The clearest way to see what a sample buys is to draw it repeatedly on ground whose answer is known. Simple random sampling was run at six sample sizes, two thousand independent draws at each, and for every draw the estimate, its standard error and its 90 per cent confidence interval were recorded.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>srs <span class="ot">&lt;-</span> <span class="cf">function</span>(n, <span class="at">reps =</span> <span class="dv">2000</span>) {</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>  est <span class="ot">&lt;-</span> se <span class="ot">&lt;-</span> <span class="fu">numeric</span>(reps)</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> (i <span class="cf">in</span> <span class="fu">seq_len</span>(reps)) {</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>    cx <span class="ot">&lt;-</span> <span class="fu">runif</span>(n, xrange[<span class="dv">1</span>], xrange[<span class="dv">2</span>])</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>    cy <span class="ot">&lt;-</span> <span class="fu">runif</span>(n, yrange[<span class="dv">1</span>], yrange[<span class="dv">2</span>])</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>    v  <span class="ot">&lt;-</span> <span class="fu">plot_ba</span>(cx, cy)</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>    est[i] <span class="ot">&lt;-</span> <span class="fu">mean</span>(v)</span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>    se[i]  <span class="ot">&lt;-</span> <span class="fu">sd</span>(v) <span class="sc">/</span> <span class="fu">sqrt</span>(n)</span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>  half <span class="ot">&lt;-</span> <span class="fu">qt</span>(<span class="fl">0.95</span>, n <span class="sc">-</span> <span class="dv">1</span>) <span class="sc">*</span> se</span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">data.frame</span>(</span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">n          =</span> n,</span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>    <span class="at">mean       =</span> <span class="fu">mean</span>(est),</span>
+<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a>    <span class="at">bias       =</span> <span class="fu">mean</span>(est) <span class="sc">-</span> target,</span>
+<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a>    <span class="at">sd_est     =</span> <span class="fu">sd</span>(est),</span>
+<span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a>    <span class="at">mean_se    =</span> <span class="fu">mean</span>(se),</span>
+<span id="cb6-17"><a href="#cb6-17" aria-hidden="true" tabindex="-1"></a>    <span class="at">coverage   =</span> <span class="dv">100</span> <span class="sc">*</span> <span class="fu">mean</span>(<span class="fu">abs</span>(est <span class="sc">-</span> target) <span class="sc">&lt;=</span> half),</span>
+<span id="cb6-18"><a href="#cb6-18" aria-hidden="true" tabindex="-1"></a>    <span class="at">rel90      =</span> <span class="fu">median</span>(<span class="dv">100</span> <span class="sc">*</span> half <span class="sc">/</span> est),</span>
+<span id="cb6-19"><a href="#cb6-19" aria-hidden="true" tabindex="-1"></a>    <span class="at">passing    =</span> <span class="dv">100</span> <span class="sc">*</span> <span class="fu">mean</span>(<span class="dv">100</span> <span class="sc">*</span> half <span class="sc">/</span> est <span class="sc">&lt;=</span> <span class="dv">10</span>)</span>
+<span id="cb6-20"><a href="#cb6-20" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb6-21"><a href="#cb6-21" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb6-22"><a href="#cb6-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-23"><a href="#cb6-23" aria-hidden="true" tabindex="-1"></a>R <span class="ot">&lt;-</span> <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(<span class="fu">c</span>(<span class="dv">10</span>, <span class="dv">20</span>, <span class="dv">40</span>, <span class="dv">55</span>, <span class="dv">80</span>, <span class="dv">160</span>), srs))</span>
+<span id="cb6-24"><a href="#cb6-24" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(R, <span class="at">digits =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">3</span>, <span class="dv">3</span>, <span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">1</span>), <span class="at">row.names =</span> <span class="cn">FALSE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: right;">n</th>
+<th style="text-align: right;">mean</th>
+<th style="text-align: right;">bias</th>
+<th style="text-align: right;">sd_est</th>
+<th style="text-align: right;">mean_se</th>
+<th style="text-align: right;">coverage</th>
+<th style="text-align: right;">rel90</th>
+<th style="text-align: right;">passing</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">33.23</td>
+<td style="text-align: right;">0.108</td>
+<td style="text-align: right;">4.048</td>
+<td style="text-align: right;">3.889</td>
+<td style="text-align: right;">89.3</td>
+<td style="text-align: right;">21.27</td>
+<td style="text-align: right;">0.4</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">33.09</td>
+<td style="text-align: right;">-0.038</td>
+<td style="text-align: right;">2.846</td>
+<td style="text-align: right;">2.803</td>
+<td style="text-align: right;">89.6</td>
+<td style="text-align: right;">14.60</td>
+<td style="text-align: right;">2.3</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">40</td>
+<td style="text-align: right;">33.13</td>
+<td style="text-align: right;">0.005</td>
+<td style="text-align: right;">1.960</td>
+<td style="text-align: right;">1.986</td>
+<td style="text-align: right;">90.8</td>
+<td style="text-align: right;">10.11</td>
+<td style="text-align: right;">45.9</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">55</td>
+<td style="text-align: right;">33.10</td>
+<td style="text-align: right;">-0.026</td>
+<td style="text-align: right;">1.650</td>
+<td style="text-align: right;">1.700</td>
+<td style="text-align: right;">91.6</td>
+<td style="text-align: right;">8.60</td>
+<td style="text-align: right;">94.7</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">80</td>
+<td style="text-align: right;">33.08</td>
+<td style="text-align: right;">-0.040</td>
+<td style="text-align: right;">1.425</td>
+<td style="text-align: right;">1.411</td>
+<td style="text-align: right;">89.9</td>
+<td style="text-align: right;">7.10</td>
+<td style="text-align: right;">100.0</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">160</td>
+<td style="text-align: right;">33.10</td>
+<td style="text-align: right;">-0.022</td>
+<td style="text-align: right;">0.994</td>
+<td style="text-align: right;">1.002</td>
+<td style="text-align: right;">90.5</td>
+<td style="text-align: right;">5.01</td>
+<td style="text-align: right;">100.0</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>Three things in that table matter and the third is the chapter’s argument.</p>
+<p>The estimator was unbiased at every sample size, the largest departure from the target across all six being 0.108 square metres per hectare against a target of 33.12. The standard error computed from the sample tracked the actual spread of the estimates closely, and the nominal 90 per cent interval contained the true value between 89.3 and 91.6 per cent of the time. The arithmetic in every inventory textbook does what it claims to do.</p>
+<p>Precision improved with the square root of effort, so that going from 20 plots to 80 plots, four times the fieldwork, halved the standard error from 2.80 to 1.41 square metres per hectare. That relationship is the reason inventory budgets are what they are. Halving an uncertainty costs four times as much, and halving it again costs sixteen.</p>
+</section>
+<section id="sample-size" class="level3" data-number="2.1.5">
+<h3 data-number="2.1.5" class="anchored" data-anchor-id="sample-size"><span class="header-section-number">2.1.5</span> Sample Size</h3>
+<p>Registries do not ask for a standard error, they ask whether an estimate clears a threshold. A common form of that test requires the half-width of the 90 per cent confidence interval to be no more than 10 per cent of the estimate, and a project that fails it is either deducted or sent back to the field.</p>
+<p>The median inventory of 40 plots on this ground reported a half-width of 10.11 per cent, which sits almost exactly on that threshold. The word median is doing all the work in that sentence. Across two thousand draws of the same design on the same forest by the same crew, 46 per cent of them passed and the rest failed, on nothing whatever except which forty positions the random number generator chose.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>Rn <span class="ot">&lt;-</span> <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(<span class="fu">c</span>(<span class="dv">45</span>, <span class="dv">50</span>, <span class="dv">55</span>, <span class="dv">60</span>, <span class="dv">70</span>), srs))</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(Rn[, <span class="fu">c</span>(<span class="st">"n"</span>, <span class="st">"rel90"</span>, <span class="st">"passing"</span>)], <span class="at">digits =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">2</span>, <span class="dv">1</span>),</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>             <span class="at">row.names =</span> <span class="cn">FALSE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: right;">n</th>
+<th style="text-align: right;">rel90</th>
+<th style="text-align: right;">passing</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">45</td>
+<td style="text-align: right;">9.52</td>
+<td style="text-align: right;">68.2</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">50</td>
+<td style="text-align: right;">9.01</td>
+<td style="text-align: right;">85.2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">55</td>
+<td style="text-align: right;">8.57</td>
+<td style="text-align: right;">95.2</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">60</td>
+<td style="text-align: right;">8.21</td>
+<td style="text-align: right;">98.6</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">70</td>
+<td style="text-align: right;">7.57</td>
+<td style="text-align: right;">100.0</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>Reaching the threshold reliably took considerably more fieldwork than reaching it on average. Forty plots passed 46 per cent of the time and 55 plots passed 95 per cent of the time, so buying a 95 per cent chance of clearing the test rather than a coin toss cost 38 per cent more plots. A sample size computed from the standard formula targets the middle of that distribution, which means a project that installs exactly the number the formula returns has designed an inventory that fails about half the time.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Design Requirements
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A design that cannot be re-run cannot be checked, and four things were needed here before any of the numbers above could be reproduced.</p>
+<p>The population, meaning the diameter threshold, the species included and the pools measured. The frame, meaning the ground a plot centre could have landed on, which here was 23.30 hectares and not the 25.60 the project owns. The selection rule, meaning how centres were drawn and whether the draw was random, systematic or stratified, because the variance estimator follows from it. And the plot itself, meaning size, shape and how a stem on the boundary was decided.</p>
+<p>A verifier reading an inventory report that states a mean, a standard error and a plot count, but not the frame, cannot tell whether the estimate applies to the project area. The correct question is not how many plots were installed. It is what population the mean is a mean of.</p>
+</div>
+</div>
+</section>
+<section id="systematic-sampling" class="level3" data-number="2.1.6">
+<h3 data-number="2.1.6" class="anchored" data-anchor-id="systematic-sampling"><span class="header-section-number">2.1.6</span> Systematic Sampling</h3>
+<p>Plots are rarely thrown at a forest at random. A systematic grid with a random start is easier to navigate, spreads the crew evenly, and cannot by accident leave a whole corner of the property unvisited. It was compared here against simple random sampling at the same forty plots on the same ground.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="dv">40</span>; REPS <span class="ot">&lt;-</span> <span class="dv">2000</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>kx <span class="ot">&lt;-</span> <span class="fu">diff</span>(xrange) <span class="sc">/</span> <span class="dv">5</span>; ky <span class="ot">&lt;-</span> <span class="fu">diff</span>(yrange) <span class="sc">/</span> <span class="dv">8</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>est_sys <span class="ot">&lt;-</span> se_sys <span class="ot">&lt;-</span> <span class="fu">numeric</span>(REPS)</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (i <span class="cf">in</span> <span class="fu">seq_len</span>(REPS)) {</span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>  g <span class="ot">&lt;-</span> <span class="fu">expand.grid</span>(<span class="at">cx =</span> xrange[<span class="dv">1</span>] <span class="sc">+</span> <span class="fu">runif</span>(<span class="dv">1</span>, <span class="dv">0</span>, kx) <span class="sc">+</span> kx <span class="sc">*</span> (<span class="dv">0</span><span class="sc">:</span><span class="dv">4</span>),</span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>                   <span class="at">cy =</span> yrange[<span class="dv">1</span>] <span class="sc">+</span> <span class="fu">runif</span>(<span class="dv">1</span>, <span class="dv">0</span>, ky) <span class="sc">+</span> ky <span class="sc">*</span> (<span class="dv">0</span><span class="sc">:</span><span class="dv">7</span>))</span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>  v <span class="ot">&lt;-</span> <span class="fu">plot_ba</span>(g<span class="sc">$</span>cx, g<span class="sc">$</span>cy)</span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>  est_sys[i] <span class="ot">&lt;-</span> <span class="fu">mean</span>(v)</span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>  se_sys[i]  <span class="ot">&lt;-</span> <span class="fu">sd</span>(v) <span class="sc">/</span> <span class="fu">sqrt</span>(n)</span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a>sys <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a>  <span class="at">Design   =</span> <span class="fu">c</span>(<span class="st">"simple random"</span>, <span class="st">"systematic 5 by 8, random start"</span>),</span>
+<span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a>  <span class="at">Bias     =</span> <span class="fu">c</span>(R<span class="sc">$</span>bias[R<span class="sc">$</span>n <span class="sc">==</span> <span class="dv">40</span>], <span class="fu">mean</span>(est_sys) <span class="sc">-</span> target),</span>
+<span id="cb8-16"><a href="#cb8-16" aria-hidden="true" tabindex="-1"></a>  <span class="st">`</span><span class="at">True SD of the estimate</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">c</span>(R<span class="sc">$</span>sd_est[R<span class="sc">$</span>n <span class="sc">==</span> <span class="dv">40</span>], <span class="fu">sd</span>(est_sys)),</span>
+<span id="cb8-17"><a href="#cb8-17" aria-hidden="true" tabindex="-1"></a>  <span class="st">`</span><span class="at">SD the sample reported</span><span class="st">`</span>  <span class="ot">=</span> <span class="fu">c</span>(R<span class="sc">$</span>mean_se[R<span class="sc">$</span>n <span class="sc">==</span> <span class="dv">40</span>], <span class="fu">mean</span>(se_sys)),</span>
+<span id="cb8-18"><a href="#cb8-18" aria-hidden="true" tabindex="-1"></a>  <span class="at">check.names =</span> <span class="cn">FALSE</span></span>
+<span id="cb8-19"><a href="#cb8-19" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb8-20"><a href="#cb8-20" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(sys, <span class="at">digits =</span> <span class="dv">3</span>, <span class="at">row.names =</span> <span class="cn">FALSE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 37%">
+<col style="width: 8%">
+<col style="width: 27%">
+<col style="width: 26%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Design</th>
+<th style="text-align: right;">Bias</th>
+<th style="text-align: right;">True SD of the estimate</th>
+<th style="text-align: right;">SD the sample reported</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">simple random</td>
+<td style="text-align: right;">0.005</td>
+<td style="text-align: right;">1.960</td>
+<td style="text-align: right;">1.986</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">systematic 5 by 8, random start</td>
+<td style="text-align: right;">-0.026</td>
+<td style="text-align: right;">1.733</td>
+<td style="text-align: right;">1.998</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>gain <span class="ot">&lt;-</span> <span class="dv">100</span> <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> <span class="fu">sd</span>(est_sys) <span class="sc">/</span> R<span class="sc">$</span>sd_est[R<span class="sc">$</span>n <span class="sc">==</span> <span class="dv">40</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>The grid was genuinely the better design. Its estimates scattered 12 per cent less widely around the truth than the random ones did, because a regular lattice cannot repeat itself the way an independent draw can and therefore samples the plot’s spatial structure more evenly.</p>
+<p>The grid was not able to say so. The standard error each systematic sample computed for itself was 2.00 square metres per hectare, essentially the same figure the random samples reported, because the formula treats the forty values as independent draws and has no way of knowing they were laid out on a lattice. There is no unbiased variance estimator for a systematic sample of one random start, so the standard practice is to compute the interval as though the sample were random and accept that the result is conservative. The project pays for the extra precision in a better design and receives no credit for it in the reported interval, which is worth knowing before a design is defended to a verifier as more precise.</p>
+</section>
+<section id="stratification" class="level3" data-number="2.1.7">
+<h3 data-number="2.1.7" class="anchored" data-anchor-id="stratification"><span class="header-section-number">2.1.7</span> Stratification</h3>
+<p>Stratification splits the population into groups, samples within each, and combines the group means with weights equal to the group areas. It reduces variance when the strata differ from one another, and it can only be built from something known for every hectare before any plot is installed, which in practice means a map.</p>
+<p>The stratifier used here was a deliberately imperfect map. True basal area was computed on a 20 metre quadrat grid, Gaussian noise was added to it, and the result was cut at its terciles into three strata. Varying the noise varied the quality of the map, which is exactly the variable a project controls when it decides how much to spend on remote sensing before the field season.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>qs <span class="ot">&lt;-</span> <span class="dv">20</span>; nx <span class="ot">&lt;-</span> W <span class="sc">/</span> qs; ny <span class="ot">&lt;-</span> H <span class="sc">/</span> qs</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>qi <span class="ot">&lt;-</span> <span class="fu">pmin</span>(<span class="fu">floor</span>(big<span class="sc">$</span>gx <span class="sc">/</span> qs), nx <span class="sc">-</span> <span class="dv">1</span>)</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>qj <span class="ot">&lt;-</span> <span class="fu">pmin</span>(<span class="fu">floor</span>(big<span class="sc">$</span>gy <span class="sc">/</span> qs), ny <span class="sc">-</span> <span class="dv">1</span>)</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>qba <span class="ot">&lt;-</span> <span class="fu">tapply</span>(big<span class="sc">$</span>ba, <span class="fu">factor</span>(qi <span class="sc">+</span> nx <span class="sc">*</span> qj, <span class="at">levels =</span> <span class="dv">0</span><span class="sc">:</span>(nx <span class="sc">*</span> ny <span class="sc">-</span> <span class="dv">1</span>)), sum)</span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>qba[<span class="fu">is.na</span>(qba)] <span class="ot">&lt;-</span> <span class="dv">0</span></span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>qba <span class="ot">&lt;-</span> <span class="fu">as.numeric</span>(qba) <span class="sc">/</span> (qs<span class="sc">^</span><span class="dv">2</span> <span class="sc">/</span> <span class="fl">1e4</span>)</span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>qcx <span class="ot">&lt;-</span> (<span class="dv">0</span><span class="sc">:</span>(nx <span class="sc">*</span> ny <span class="sc">-</span> <span class="dv">1</span>) <span class="sc">%%</span>  nx) <span class="sc">*</span> qs <span class="sc">+</span> qs <span class="sc">/</span> <span class="dv">2</span></span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>qcy <span class="ot">&lt;-</span> (<span class="dv">0</span><span class="sc">:</span>(nx <span class="sc">*</span> ny <span class="sc">-</span> <span class="dv">1</span>) <span class="sc">%/%</span> nx) <span class="sc">*</span> qs <span class="sc">+</span> qs <span class="sc">/</span> <span class="dv">2</span></span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>keep <span class="ot">&lt;-</span> qcx <span class="sc">&gt;=</span> xrange[<span class="dv">1</span>] <span class="sc">&amp;</span> qcx <span class="sc">&lt;=</span> xrange[<span class="dv">2</span>] <span class="sc">&amp;</span> qcy <span class="sc">&gt;=</span> yrange[<span class="dv">1</span>] <span class="sc">&amp;</span> qcy <span class="sc">&lt;=</span> yrange[<span class="dv">2</span>]</span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a>strat_run <span class="ot">&lt;-</span> <span class="cf">function</span>(rho_quadrat, <span class="at">reps =</span> <span class="dv">1500</span>, <span class="at">per =</span> <span class="dv">13</span>) {</span>
+<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a>  sdn <span class="ot">&lt;-</span> <span class="fu">sd</span>(qba) <span class="sc">*</span> <span class="fu">sqrt</span>(<span class="dv">1</span> <span class="sc">/</span> rho_quadrat<span class="sc">^</span><span class="dv">2</span> <span class="sc">-</span> <span class="dv">1</span>)</span>
+<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a>  est <span class="ot">&lt;-</span> se <span class="ot">&lt;-</span> rr <span class="ot">&lt;-</span> <span class="fu">numeric</span>(reps)</span>
+<span id="cb10-14"><a href="#cb10-14" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> (i <span class="cf">in</span> <span class="fu">seq_len</span>(reps)) {</span>
+<span id="cb10-15"><a href="#cb10-15" aria-hidden="true" tabindex="-1"></a>    proxy <span class="ot">&lt;-</span> qba <span class="sc">+</span> <span class="fu">rnorm</span>(<span class="fu">length</span>(qba), <span class="dv">0</span>, sdn)</span>
+<span id="cb10-16"><a href="#cb10-16" aria-hidden="true" tabindex="-1"></a>    br <span class="ot">&lt;-</span> <span class="fu">quantile</span>(proxy[keep], <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span><span class="sc">/</span><span class="dv">3</span>, <span class="dv">2</span><span class="sc">/</span><span class="dv">3</span>, <span class="dv">1</span>))</span>
+<span id="cb10-17"><a href="#cb10-17" aria-hidden="true" tabindex="-1"></a>    st <span class="ot">&lt;-</span> <span class="fu">cut</span>(proxy, br, <span class="at">include.lowest =</span> <span class="cn">TRUE</span>, <span class="at">labels =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb10-18"><a href="#cb10-18" aria-hidden="true" tabindex="-1"></a>    e <span class="ot">&lt;-</span> <span class="dv">0</span>; v_num <span class="ot">&lt;-</span> <span class="dv">0</span>; allv <span class="ot">&lt;-</span> allp <span class="ot">&lt;-</span> <span class="fu">numeric</span>(<span class="dv">0</span>)</span>
+<span id="cb10-19"><a href="#cb10-19" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> (k <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>) {</span>
+<span id="cb10-20"><a href="#cb10-20" aria-hidden="true" tabindex="-1"></a>      idx <span class="ot">&lt;-</span> <span class="fu">which</span>(keep <span class="sc">&amp;</span> st <span class="sc">==</span> k)</span>
+<span id="cb10-21"><a href="#cb10-21" aria-hidden="true" tabindex="-1"></a>      wk  <span class="ot">&lt;-</span> <span class="fu">length</span>(idx) <span class="sc">/</span> <span class="fu">sum</span>(keep)</span>
+<span id="cb10-22"><a href="#cb10-22" aria-hidden="true" tabindex="-1"></a>      pick <span class="ot">&lt;-</span> <span class="fu">sample</span>(idx, per, <span class="at">replace =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb10-23"><a href="#cb10-23" aria-hidden="true" tabindex="-1"></a>      cx <span class="ot">&lt;-</span> <span class="fu">pmin</span>(<span class="fu">pmax</span>(qcx[pick] <span class="sc">+</span> <span class="fu">runif</span>(per, <span class="sc">-</span>qs<span class="sc">/</span><span class="dv">2</span>, qs<span class="sc">/</span><span class="dv">2</span>), xrange[<span class="dv">1</span>]), xrange[<span class="dv">2</span>])</span>
+<span id="cb10-24"><a href="#cb10-24" aria-hidden="true" tabindex="-1"></a>      cy <span class="ot">&lt;-</span> <span class="fu">pmin</span>(<span class="fu">pmax</span>(qcy[pick] <span class="sc">+</span> <span class="fu">runif</span>(per, <span class="sc">-</span>qs<span class="sc">/</span><span class="dv">2</span>, qs<span class="sc">/</span><span class="dv">2</span>), yrange[<span class="dv">1</span>]), yrange[<span class="dv">2</span>])</span>
+<span id="cb10-25"><a href="#cb10-25" aria-hidden="true" tabindex="-1"></a>      v  <span class="ot">&lt;-</span> <span class="fu">plot_ba</span>(cx, cy)</span>
+<span id="cb10-26"><a href="#cb10-26" aria-hidden="true" tabindex="-1"></a>      e     <span class="ot">&lt;-</span> e <span class="sc">+</span> wk <span class="sc">*</span> <span class="fu">mean</span>(v)</span>
+<span id="cb10-27"><a href="#cb10-27" aria-hidden="true" tabindex="-1"></a>      v_num <span class="ot">&lt;-</span> v_num <span class="sc">+</span> wk<span class="sc">^</span><span class="dv">2</span> <span class="sc">*</span> <span class="fu">var</span>(v) <span class="sc">/</span> per</span>
+<span id="cb10-28"><a href="#cb10-28" aria-hidden="true" tabindex="-1"></a>      allv <span class="ot">&lt;-</span> <span class="fu">c</span>(allv, v); allp <span class="ot">&lt;-</span> <span class="fu">c</span>(allp, proxy[pick])</span>
+<span id="cb10-29"><a href="#cb10-29" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb10-30"><a href="#cb10-30" aria-hidden="true" tabindex="-1"></a>    est[i] <span class="ot">&lt;-</span> e; se[i] <span class="ot">&lt;-</span> <span class="fu">sqrt</span>(v_num); rr[i] <span class="ot">&lt;-</span> <span class="fu">cor</span>(allv, allp)</span>
+<span id="cb10-31"><a href="#cb10-31" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb10-32"><a href="#cb10-32" aria-hidden="true" tabindex="-1"></a>  half <span class="ot">&lt;-</span> <span class="fu">qt</span>(<span class="fl">0.95</span>, <span class="dv">3</span> <span class="sc">*</span> per <span class="sc">-</span> <span class="dv">1</span>) <span class="sc">*</span> se</span>
+<span id="cb10-33"><a href="#cb10-33" aria-hidden="true" tabindex="-1"></a>  <span class="fu">data.frame</span>(<span class="st">`</span><span class="at">Map correlation at plot scale</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">round</span>(<span class="fu">mean</span>(rr), <span class="dv">2</span>),</span>
+<span id="cb10-34"><a href="#cb10-34" aria-hidden="true" tabindex="-1"></a>             <span class="at">Bias =</span> <span class="fu">mean</span>(est) <span class="sc">-</span> target,</span>
+<span id="cb10-35"><a href="#cb10-35" aria-hidden="true" tabindex="-1"></a>             <span class="st">`</span><span class="at">True SD</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">sd</span>(est),</span>
+<span id="cb10-36"><a href="#cb10-36" aria-hidden="true" tabindex="-1"></a>             <span class="at">Coverage =</span> <span class="dv">100</span> <span class="sc">*</span> <span class="fu">mean</span>(<span class="fu">abs</span>(est <span class="sc">-</span> target) <span class="sc">&lt;=</span> half),</span>
+<span id="cb10-37"><a href="#cb10-37" aria-hidden="true" tabindex="-1"></a>             <span class="st">`</span><span class="at">Draws passing</span><span class="st">`</span> <span class="ot">=</span> <span class="dv">100</span> <span class="sc">*</span> <span class="fu">mean</span>(<span class="dv">100</span> <span class="sc">*</span> half <span class="sc">/</span> est <span class="sc">&lt;=</span> <span class="dv">10</span>),</span>
+<span id="cb10-38"><a href="#cb10-38" aria-hidden="true" tabindex="-1"></a>             <span class="at">check.names =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb10-39"><a href="#cb10-39" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb10-40"><a href="#cb10-40" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-41"><a href="#cb10-41" aria-hidden="true" tabindex="-1"></a>S <span class="ot">&lt;-</span> <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(<span class="fu">c</span>(<span class="fl">0.9</span>, <span class="fl">0.7</span>, <span class="fl">0.5</span>), strat_run))</span>
+<span id="cb10-42"><a href="#cb10-42" aria-hidden="true" tabindex="-1"></a>S <span class="ot">&lt;-</span> <span class="fu">cbind</span>(<span class="st">`</span><span class="at">Map correlation at quadrat scale</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">c</span>(<span class="fl">0.9</span>, <span class="fl">0.7</span>, <span class="fl">0.5</span>), S)</span>
+<span id="cb10-43"><a href="#cb10-43" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(S, <span class="at">digits =</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">3</span>, <span class="dv">1</span>, <span class="dv">1</span>), <span class="at">row.names =</span> <span class="cn">FALSE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 30%">
+<col style="width: 6%">
+<col style="width: 8%">
+<col style="width: 9%">
+<col style="width: 14%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: right;">Map correlation at quadrat scale</th>
+<th style="text-align: right;">Map correlation at plot scale</th>
+<th style="text-align: right;">Bias</th>
+<th style="text-align: right;">True SD</th>
+<th style="text-align: right;">Coverage</th>
+<th style="text-align: right;">Draws passing</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">0.9</td>
+<td style="text-align: right;">0.48</td>
+<td style="text-align: right;">0.120</td>
+<td style="text-align: right;">1.774</td>
+<td style="text-align: right;">90.3</td>
+<td style="text-align: right;">80.4</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">0.7</td>
+<td style="text-align: right;">0.37</td>
+<td style="text-align: right;">0.057</td>
+<td style="text-align: right;">1.925</td>
+<td style="text-align: right;">88.6</td>
+<td style="text-align: right;">65.1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">0.26</td>
+<td style="text-align: right;">0.175</td>
+<td style="text-align: right;">1.958</td>
+<td style="text-align: right;">90.2</td>
+<td style="text-align: right;">55.3</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>The payoff was real and it scaled with the quality of the map. With the best stratifier, thirty-nine plots split evenly across three strata passed the 10 per cent test in 80 per cent of draws against 46 per cent for forty randomly placed plots. With the weakest, the pass rate was 55 per cent. Stratification bought between roughly ten and thirty percentage points of pass rate for no extra fieldwork at all, and the entire difference between those two outcomes was the quality of a map made before anyone went to the field.</p>
+<p>The intervals were honest while it happened. Nominal 90 per cent coverage came out between 88.6 and 90.3 per cent, so the narrower interval was narrower because the design was better and not because the estimator was flattering itself.</p>
+<p>One number in that table deserves attention because it is the trap in this method. The map’s correlation with basal area was set at the 20 metre quadrat scale, but a 400 square metre plot placed somewhere inside a 400 square metre quadrat does not see the quadrat’s value, and the correlation that actually governed the variance reduction was measured at 0.48 where the quadrat figure was 0.90. A stratifier validated at one support does not carry that validation to another, which is the same argument the optical chapter made about a reflectance value and the laser chapter made about a height metric. The chapter on calibration returns to it, because a model fitted at plot support and applied at pixel support fails in exactly this way.</p>
+</section>
+<section id="plot-relocation" class="level3" data-number="2.1.8">
+<h3 data-number="2.1.8" class="anchored" data-anchor-id="plot-relocation"><span class="header-section-number">2.1.8</span> Plot Relocation</h3>
+<p>Field crews are told that plot centres must be located accurately, and the reason usually given is that an inaccurate centre moves which trees fall inside the plot. That reason was tested here by displacing every plot centre by a Gaussian error before the plot was measured.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>pos_run <span class="ot">&lt;-</span> <span class="cf">function</span>(sigma, <span class="at">reps =</span> <span class="dv">1500</span>) {</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>  est <span class="ot">&lt;-</span> se <span class="ot">&lt;-</span> <span class="fu">numeric</span>(reps)</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> (i <span class="cf">in</span> <span class="fu">seq_len</span>(reps)) {</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>    cx <span class="ot">&lt;-</span> <span class="fu">runif</span>(n, xrange[<span class="dv">1</span>], xrange[<span class="dv">2</span>]); cy <span class="ot">&lt;-</span> <span class="fu">runif</span>(n, yrange[<span class="dv">1</span>], yrange[<span class="dv">2</span>])</span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>    cx <span class="ot">&lt;-</span> <span class="fu">pmin</span>(<span class="fu">pmax</span>(cx <span class="sc">+</span> <span class="fu">rnorm</span>(n, <span class="dv">0</span>, sigma), xrange[<span class="dv">1</span>]), xrange[<span class="dv">2</span>])</span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>    cy <span class="ot">&lt;-</span> <span class="fu">pmin</span>(<span class="fu">pmax</span>(cy <span class="sc">+</span> <span class="fu">rnorm</span>(n, <span class="dv">0</span>, sigma), yrange[<span class="dv">1</span>]), yrange[<span class="dv">2</span>])</span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>    v <span class="ot">&lt;-</span> <span class="fu">plot_ba</span>(cx, cy); est[i] <span class="ot">&lt;-</span> <span class="fu">mean</span>(v); se[i] <span class="ot">&lt;-</span> <span class="fu">sd</span>(v) <span class="sc">/</span> <span class="fu">sqrt</span>(n)</span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">data.frame</span>(<span class="st">`</span><span class="at">Fix error, m</span><span class="st">`</span> <span class="ot">=</span> sigma, <span class="at">Bias =</span> <span class="fu">mean</span>(est) <span class="sc">-</span> target,</span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a>             <span class="st">`</span><span class="at">SD of the estimate</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">sd</span>(est), <span class="at">check.names =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb11-12"><a href="#cb11-12" aria-hidden="true" tabindex="-1"></a>Pos <span class="ot">&lt;-</span> <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(<span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">5</span>, <span class="dv">10</span>, <span class="dv">20</span>), pos_run))</span>
+<span id="cb11-13"><a href="#cb11-13" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(Pos, <span class="at">digits =</span> <span class="dv">3</span>, <span class="at">row.names =</span> <span class="cn">FALSE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: right;">Fix error, m</th>
+<th style="text-align: right;">Bias</th>
+<th style="text-align: right;">SD of the estimate</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.030</td>
+<td style="text-align: right;">2.035</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">0.000</td>
+<td style="text-align: right;">1.984</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">0.014</td>
+<td style="text-align: right;">2.002</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">-0.077</td>
+<td style="text-align: right;">2.078</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>The reason usually given is wrong, at least for this purpose. Displacing every centre by a standard deviation of 20 metres, nearly twice the plot radius, left the estimate unbiased and moved the spread of the estimates from 2.035 to 2.078 square metres per hectare, a change of 2.1 per cent. The trees inside the plot did indeed change, and it did not matter, because a randomly placed plot that is then moved at random is still a randomly placed plot, and the estimator only ever asked for that.</p>
+<p>Positional accuracy earns its cost somewhere else. A permanent plot exists to be found again, and growth is estimated from the difference between two visits to the same trees, which is a paired comparison whose precision comes entirely from the pairing. Losing the location breaks the pair.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>growth_run <span class="ot">&lt;-</span> <span class="cf">function</span>(sigma, <span class="at">reps =</span> <span class="dv">1500</span>, <span class="at">rate =</span> <span class="fl">0.03</span>) {</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>  ch <span class="ot">&lt;-</span> <span class="fu">numeric</span>(reps)</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> (i <span class="cf">in</span> <span class="fu">seq_len</span>(reps)) {</span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>    cx <span class="ot">&lt;-</span> <span class="fu">runif</span>(n, xrange[<span class="dv">1</span>], xrange[<span class="dv">2</span>]); cy <span class="ot">&lt;-</span> <span class="fu">runif</span>(n, yrange[<span class="dv">1</span>], yrange[<span class="dv">2</span>])</span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>    v1 <span class="ot">&lt;-</span> <span class="fu">plot_ba</span>(cx, cy)</span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>    rx <span class="ot">&lt;-</span> <span class="fu">pmin</span>(<span class="fu">pmax</span>(cx <span class="sc">+</span> <span class="fu">rnorm</span>(n, <span class="dv">0</span>, sigma), xrange[<span class="dv">1</span>]), xrange[<span class="dv">2</span>])</span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>    ry <span class="ot">&lt;-</span> <span class="fu">pmin</span>(<span class="fu">pmax</span>(cy <span class="sc">+</span> <span class="fu">rnorm</span>(n, <span class="dv">0</span>, sigma), yrange[<span class="dv">1</span>]), yrange[<span class="dv">2</span>])</span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a>    v2 <span class="ot">&lt;-</span> <span class="fu">plot_ba</span>(rx, ry) <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">+</span> rate)</span>
+<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a>    ch[i] <span class="ot">&lt;-</span> <span class="fu">mean</span>(v2 <span class="sc">-</span> v1)</span>
+<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">data.frame</span>(<span class="st">`</span><span class="at">Relocation error, m</span><span class="st">`</span> <span class="ot">=</span> sigma,</span>
+<span id="cb12-12"><a href="#cb12-12" aria-hidden="true" tabindex="-1"></a>             <span class="st">`</span><span class="at">Mean change</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">mean</span>(ch), <span class="st">`</span><span class="at">SD of the change</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">sd</span>(ch),</span>
+<span id="cb12-13"><a href="#cb12-13" aria-hidden="true" tabindex="-1"></a>             <span class="st">`</span><span class="at">Signal to noise</span><span class="st">`</span> <span class="ot">=</span> rate <span class="sc">*</span> target <span class="sc">/</span> <span class="fu">sd</span>(ch), <span class="at">check.names =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb12-14"><a href="#cb12-14" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb12-15"><a href="#cb12-15" aria-hidden="true" tabindex="-1"></a>Gr <span class="ot">&lt;-</span> <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(<span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">3</span>, <span class="dv">5</span>, <span class="dv">10</span>), growth_run))</span>
+<span id="cb12-16"><a href="#cb12-16" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(Gr, <span class="at">digits =</span> <span class="dv">3</span>, <span class="at">row.names =</span> <span class="cn">FALSE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: right;">Relocation error, m</th>
+<th style="text-align: right;">Mean change</th>
+<th style="text-align: right;">SD of the change</th>
+<th style="text-align: right;">Signal to noise</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.995</td>
+<td style="text-align: right;">0.060</td>
+<td style="text-align: right;">16.487</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">1.026</td>
+<td style="text-align: right;">1.435</td>
+<td style="text-align: right;">0.693</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">0.934</td>
+<td style="text-align: right;">1.806</td>
+<td style="text-align: right;">0.550</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">0.961</td>
+<td style="text-align: right;">2.312</td>
+<td style="text-align: right;">0.430</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>Growth was imposed rather than observed, every stem gaining 3 per cent of basal area, so that the true change was exactly 0.994 square metres per hectare and the only thing varying between the rows of that table was the crew’s ability to find the plot again. That is the one place in this chapter where a simulated quantity was used and the reason is that no real dataset can hold both a known growth increment and a controlled relocation error.</p>
+<p>A plot relocated perfectly recovered the increment with a standard deviation of 0.060 square metres per hectare, a signal-to-noise ratio of 16.5. A relocation error of three metres, which is an ordinary consumer handheld receiver under canopy, raised that standard deviation to 1.43 and dropped the ratio to 0.69, which is to say the noise became larger than the thing being measured. At ten metres the ratio was 0.43.</p>
+<p>The rule that follows is not the one crews are usually given. For a one-off estimate of a stand mean the fix hardly matters, and money spent on survey-grade positioning would be better spent on more plots. For a permanent plot network measuring change, the fix is the measurement, and a network whose centres cannot be reoccupied to within a metre is not measuring growth however carefully its diameters are read. That is why permanent sample plots are monumented with rebar and witness trees rather than recorded as a coordinate, and the justification is the paired comparison rather than the tree list.</p>
+</section>
+<section id="plot-dimensions" class="level3" data-number="2.1.9">
+<h3 data-number="2.1.9" class="anchored" data-anchor-id="plot-dimensions"><span class="header-section-number">2.1.9</span> Plot Dimensions</h3>
+<p>Two design choices remain and both trade fieldwork against precision. The first is the diameter threshold, already introduced, and the second is the size of the plot itself.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>P_all <span class="ot">&lt;-</span> <span class="fu">ppp</span>(stems<span class="sc">$</span>gx, stems<span class="sc">$</span>gy, <span class="at">window =</span> <span class="fu">owin</span>(<span class="fu">c</span>(<span class="dv">0</span>, W), <span class="fu">c</span>(<span class="dv">0</span>, H)),</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>             <span class="at">marks =</span> stems<span class="sc">$</span>ba, <span class="at">checkdup =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>ba_all <span class="ot">&lt;-</span> <span class="cf">function</span>(cx, cy) {</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>  Q <span class="ot">&lt;-</span> <span class="fu">ppp</span>(cx, cy, <span class="at">window =</span> <span class="fu">owin</span>(<span class="fu">c</span>(<span class="dv">0</span>, W), <span class="fu">c</span>(<span class="dv">0</span>, H)), <span class="at">checkdup =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>  cp <span class="ot">&lt;-</span> <span class="fu">crosspairs</span>(P_all, Q, <span class="at">rmax =</span> r_plot, <span class="at">what =</span> <span class="st">"indices"</span>)</span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>  v <span class="ot">&lt;-</span> <span class="fu">numeric</span>(<span class="fu">length</span>(cx)); s <span class="ot">&lt;-</span> <span class="fu">tapply</span>(<span class="fu">marks</span>(P_all)[cp<span class="sc">$</span>i], cp<span class="sc">$</span>j, sum)</span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>  v[<span class="fu">as.integer</span>(<span class="fu">names</span>(s))] <span class="ot">&lt;-</span> s; v <span class="sc">/</span> plot_ha</span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a>gg <span class="ot">&lt;-</span> <span class="fu">expand.grid</span>(<span class="at">cx =</span> gx, <span class="at">cy =</span> gy)</span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a>v_all <span class="ot">&lt;-</span> <span class="fu">ba_all</span>(gg<span class="sc">$</span>cx, gg<span class="sc">$</span>cy)</span>
+<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a>thr <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb13-13"><a href="#cb13-13" aria-hidden="true" tabindex="-1"></a>  <span class="at">Threshold        =</span> <span class="fu">c</span>(<span class="st">"1 cm"</span>, <span class="st">"10 cm"</span>),</span>
+<span id="cb13-14"><a href="#cb13-14" aria-hidden="true" tabindex="-1"></a>  <span class="st">`</span><span class="at">Stems per plot</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">round</span>(<span class="fu">c</span>(<span class="fu">nrow</span>(stems), <span class="fu">nrow</span>(big)) <span class="sc">/</span> census_ha <span class="sc">*</span> plot_ha, <span class="dv">1</span>),</span>
+<span id="cb13-15"><a href="#cb13-15" aria-hidden="true" tabindex="-1"></a>  <span class="st">`</span><span class="at">Plot CV, %</span><span class="st">`</span>     <span class="ot">=</span> <span class="fu">round</span>(<span class="fu">c</span>(<span class="dv">100</span> <span class="sc">*</span> <span class="fu">sd</span>(v_all) <span class="sc">/</span> <span class="fu">mean</span>(v_all),</span>
+<span id="cb13-16"><a href="#cb13-16" aria-hidden="true" tabindex="-1"></a>                             <span class="dv">100</span> <span class="sc">*</span> plot_sd <span class="sc">/</span> target), <span class="dv">1</span>),</span>
+<span id="cb13-17"><a href="#cb13-17" aria-hidden="true" tabindex="-1"></a>  <span class="at">check.names =</span> <span class="cn">FALSE</span></span>
+<span id="cb13-18"><a href="#cb13-18" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb13-19"><a href="#cb13-19" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(thr)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Threshold</th>
+<th style="text-align: right;">Stems per plot</th>
+<th style="text-align: right;">Plot CV, %</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">1 cm</td>
+<td style="text-align: right;">60.2</td>
+<td style="text-align: right;">36.6</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">10 cm</td>
+<td style="text-align: right;">13.3</td>
+<td style="text-align: right;">38.3</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>Dropping the threshold from 10 centimetres to 1 raised the trees measured on an average plot from 13.3 to 60.2, roughly 4.5 times the fieldwork, and moved the coefficient of variation from 38.3 per cent to 36.6. Roughly 47 extra stems on every plot, which is four fifths of the crew’s measuring time, took 1.7 percentage points off the coefficient of variation, and that is the same argument the chapter makes about plots taken one scale further down. The small stems are worth measuring when regeneration is the question, and they are not worth measuring when standing stock is.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>size_run <span class="ot">&lt;-</span> <span class="cf">function</span>(area_m2, <span class="at">reps =</span> <span class="dv">800</span>) {</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>  rr <span class="ot">&lt;-</span> <span class="fu">sqrt</span>(area_m2 <span class="sc">/</span> pi); a <span class="ot">&lt;-</span> area_m2 <span class="sc">/</span> <span class="fl">1e4</span></span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>  xr2 <span class="ot">&lt;-</span> <span class="fu">c</span>(rr, W <span class="sc">-</span> rr); yr2 <span class="ot">&lt;-</span> <span class="fu">c</span>(rr, H <span class="sc">-</span> rr); nn <span class="ot">&lt;-</span> <span class="fu">round</span>(<span class="dv">16000</span> <span class="sc">/</span> area_m2)</span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>  f <span class="ot">&lt;-</span> <span class="cf">function</span>(cx, cy) {</span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>    Q <span class="ot">&lt;-</span> <span class="fu">ppp</span>(cx, cy, <span class="at">window =</span> <span class="fu">owin</span>(<span class="fu">c</span>(<span class="dv">0</span>, W), <span class="fu">c</span>(<span class="dv">0</span>, H)), <span class="at">checkdup =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>    cp <span class="ot">&lt;-</span> <span class="fu">crosspairs</span>(P, Q, <span class="at">rmax =</span> rr, <span class="at">what =</span> <span class="st">"indices"</span>)</span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>    v <span class="ot">&lt;-</span> <span class="fu">numeric</span>(<span class="fu">length</span>(cx)); s <span class="ot">&lt;-</span> <span class="fu">tapply</span>(<span class="fu">marks</span>(P)[cp<span class="sc">$</span>i], cp<span class="sc">$</span>j, sum)</span>
+<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a>    v[<span class="fu">as.integer</span>(<span class="fu">names</span>(s))] <span class="ot">&lt;-</span> s; v <span class="sc">/</span> a</span>
+<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a>  est <span class="ot">&lt;-</span> se <span class="ot">&lt;-</span> <span class="fu">numeric</span>(reps)</span>
+<span id="cb14-11"><a href="#cb14-11" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> (i <span class="cf">in</span> <span class="fu">seq_len</span>(reps)) {</span>
+<span id="cb14-12"><a href="#cb14-12" aria-hidden="true" tabindex="-1"></a>    cx <span class="ot">&lt;-</span> <span class="fu">runif</span>(nn, xr2[<span class="dv">1</span>], xr2[<span class="dv">2</span>]); cy <span class="ot">&lt;-</span> <span class="fu">runif</span>(nn, yr2[<span class="dv">1</span>], yr2[<span class="dv">2</span>])</span>
+<span id="cb14-13"><a href="#cb14-13" aria-hidden="true" tabindex="-1"></a>    v <span class="ot">&lt;-</span> <span class="fu">f</span>(cx, cy); est[i] <span class="ot">&lt;-</span> <span class="fu">mean</span>(v); se[i] <span class="ot">&lt;-</span> <span class="fu">sd</span>(v) <span class="sc">/</span> <span class="fu">sqrt</span>(nn)</span>
+<span id="cb14-14"><a href="#cb14-14" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb14-15"><a href="#cb14-15" aria-hidden="true" tabindex="-1"></a>  half <span class="ot">&lt;-</span> <span class="fu">qt</span>(<span class="fl">0.95</span>, nn <span class="sc">-</span> <span class="dv">1</span>) <span class="sc">*</span> se</span>
+<span id="cb14-16"><a href="#cb14-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">data.frame</span>(<span class="st">`</span><span class="at">Plot size, m2</span><span class="st">`</span> <span class="ot">=</span> area_m2, <span class="at">Plots =</span> nn,</span>
+<span id="cb14-17"><a href="#cb14-17" aria-hidden="true" tabindex="-1"></a>             <span class="st">`</span><span class="at">SD of the estimate</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">sd</span>(est),</span>
+<span id="cb14-18"><a href="#cb14-18" aria-hidden="true" tabindex="-1"></a>             <span class="st">`</span><span class="at">Draws passing</span><span class="st">`</span> <span class="ot">=</span> <span class="dv">100</span> <span class="sc">*</span> <span class="fu">mean</span>(<span class="dv">100</span> <span class="sc">*</span> half <span class="sc">/</span> est <span class="sc">&lt;=</span> <span class="dv">10</span>),</span>
+<span id="cb14-19"><a href="#cb14-19" aria-hidden="true" tabindex="-1"></a>             <span class="at">check.names =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb14-20"><a href="#cb14-20" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb14-21"><a href="#cb14-21" aria-hidden="true" tabindex="-1"></a>Sz <span class="ot">&lt;-</span> <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(<span class="fu">c</span>(<span class="dv">100</span>, <span class="dv">400</span>, <span class="dv">1000</span>, <span class="dv">2000</span>), size_run))</span>
+<span id="cb14-22"><a href="#cb14-22" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(Sz, <span class="at">digits =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">3</span>, <span class="dv">1</span>), <span class="at">row.names =</span> <span class="cn">FALSE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: right;">Plot size, m2</th>
+<th style="text-align: right;">Plots</th>
+<th style="text-align: right;">SD of the estimate</th>
+<th style="text-align: right;">Draws passing</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">160</td>
+<td style="text-align: right;">2.168</td>
+<td style="text-align: right;">19.2</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">400</td>
+<td style="text-align: right;">40</td>
+<td style="text-align: right;">1.927</td>
+<td style="text-align: right;">44.1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">1000</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">2.098</td>
+<td style="text-align: right;">38.1</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2000</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">2.349</td>
+<td style="text-align: right;">22.6</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>Every row of that table measured 1.6 hectares of ground, so the crew walked further on the first row and measured longer on the last, and the total area inside the tapes was held constant. The 400 square metre plot was the best of the four, passing the test in 44 per cent of draws against 19 for a hundred small ones and 23 for eight large ones. Small plots suffer because a single large tree either falls inside or does not, and at 100 square metres that one decision moves the plot’s value violently. Large plots suffer because eight of them cannot cover the variation in a 23 hectare stand however carefully each is measured.</p>
+<p>The differences in the true standard deviation across the first three rows were small, from 1.93 to 2.17, while the pass rates spanned 19 to 44 per cent. That sensitivity is a property of the threshold rather than of the forest, because a design sitting on a pass or fail boundary converts a small change in precision into a large change in outcome, and every design in this chapter was placed deliberately near that boundary for exactly that reason.</p>
+</section>
+<section id="sampling-bias" class="level3" data-number="2.1.10">
+<h3 data-number="2.1.10" class="anchored" data-anchor-id="sampling-bias"><span class="header-section-number">2.1.10</span> Sampling Bias</h3>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Placeholder
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>This section and the next are worked examples on the Creek Fire data. Field plot data will replace them when the field measurement material is developed.</p>
+</div>
+</div>
+<p>A plot sample is biased when its plots fall in some classes more often than the map says those classes occur. The test compares the plot count in each class against the count the map predicts, with a chi-square goodness-of-fit test. The chunk below drew 60 plots over the Creek Fire burn severity map in two ways. The first draw was random across the window. The second was random within 3 km of the Soaproot Saddle tower, where a crew with limited access would work.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Creek Fire dNBR from Sentinel-2 Level-2A, Microsoft Planetary Computer,</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="co"># https://planetarycomputer.microsoft.com/dataset/sentinel-2-l2a</span></span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="co"># written by the creek-sits chunk of the classification chapter</span></span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>dnbr <span class="ot">&lt;-</span> terra<span class="sc">::</span><span class="fu">rast</span>(<span class="st">"../../03-classification/data/creek_dnbr.tif"</span>) <span class="sc">/</span> <span class="dv">1000</span></span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a><span class="co"># MTBS annual burn severity mosaic 2020, USFS GTAC, through Google Earth Engine,</span></span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a><span class="co"># https://developers.google.com/earth-engine/datasets/catalog/USFS_GTAC_MTBS_annual_burn_severity_mosaics_v1</span></span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a><span class="co"># written by the creek-mtbs chunk of the classification chapter</span></span>
+<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a>sev <span class="ot">&lt;-</span> terra<span class="sc">::</span><span class="fu">rast</span>(<span class="st">"../../03-classification/data/creek_mtbs_2020.tif"</span>)</span>
+<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a>cls <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"Unburned to Low"</span>, <span class="st">"Low"</span>, <span class="st">"Moderate"</span>, <span class="st">"High"</span>)</span>
+<span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a>cells <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">cell =</span> <span class="fu">seq_len</span>(terra<span class="sc">::</span><span class="fu">ncell</span>(sev)),</span>
+<span id="cb15-11"><a href="#cb15-11" aria-hidden="true" tabindex="-1"></a>                    <span class="at">sev  =</span> terra<span class="sc">::</span><span class="fu">values</span>(sev)[, <span class="dv">1</span>],</span>
+<span id="cb15-12"><a href="#cb15-12" aria-hidden="true" tabindex="-1"></a>                    <span class="at">dnbr =</span> terra<span class="sc">::</span><span class="fu">values</span>(terra<span class="sc">::</span><span class="fu">resample</span>(dnbr, sev, <span class="at">method =</span> <span class="st">"average"</span>))[, <span class="dv">1</span>])</span>
+<span id="cb15-13"><a href="#cb15-13" aria-hidden="true" tabindex="-1"></a>cells <span class="ot">&lt;-</span> cells[cells<span class="sc">$</span>sev <span class="sc">%in%</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">4</span> <span class="sc">&amp;</span> <span class="sc">!</span><span class="fu">is.na</span>(cells<span class="sc">$</span>dnbr), ]</span>
+<span id="cb15-14"><a href="#cb15-14" aria-hidden="true" tabindex="-1"></a>cells<span class="sc">$</span>sev <span class="ot">&lt;-</span> <span class="fu">factor</span>(cls[cells<span class="sc">$</span>sev], <span class="at">levels =</span> cls)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>share <span class="ot">&lt;-</span> <span class="fu">prop.table</span>(<span class="fu">table</span>(cells<span class="sc">$</span>sev))</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="co"># NEON Soaproot Saddle tower, https://data.neonscience.org/api/v0/sites/SOAP</span></span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>soap <span class="ot">&lt;-</span> terra<span class="sc">::</span><span class="fu">project</span>(terra<span class="sc">::</span><span class="fu">vect</span>(<span class="fu">cbind</span>(<span class="sc">-</span><span class="fl">119.26219</span>, <span class="fl">37.03337</span>), <span class="at">crs =</span> <span class="st">"EPSG:4326"</span>),</span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>                       terra<span class="sc">::</span><span class="fu">crs</span>(sev))</span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>xy <span class="ot">&lt;-</span> terra<span class="sc">::</span><span class="fu">xyFromCell</span>(sev, cells<span class="sc">$</span>cell)</span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>near <span class="ot">&lt;-</span> <span class="fu">sqrt</span>((xy[, <span class="dv">1</span>] <span class="sc">-</span> terra<span class="sc">::</span><span class="fu">geom</span>(soap)[, <span class="st">"x"</span>])<span class="sc">^</span><span class="dv">2</span> <span class="sc">+</span></span>
+<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a>             (xy[, <span class="dv">2</span>] <span class="sc">-</span> terra<span class="sc">::</span><span class="fu">geom</span>(soap)[, <span class="st">"y"</span>])<span class="sc">^</span><span class="dv">2</span>) <span class="sc">&lt;</span> <span class="dv">3000</span></span>
+<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">42</span>)</span>
+<span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a>draws <span class="ot">&lt;-</span> <span class="fu">list</span>(<span class="at">Random =</span> cells[<span class="fu">sample</span>(<span class="fu">nrow</span>(cells), <span class="dv">60</span>), ],</span>
+<span id="cb16-10"><a href="#cb16-10" aria-hidden="true" tabindex="-1"></a>              <span class="at">Access =</span> cells[near, ][<span class="fu">sample</span>(<span class="fu">sum</span>(near), <span class="dv">60</span>), ])</span>
+<span id="cb16-11"><a href="#cb16-11" aria-hidden="true" tabindex="-1"></a>counts <span class="ot">&lt;-</span> <span class="fu">sapply</span>(draws, <span class="cf">function</span>(s) <span class="fu">table</span>(s<span class="sc">$</span>sev))</span>
+<span id="cb16-12"><a href="#cb16-12" aria-hidden="true" tabindex="-1"></a>chi <span class="ot">&lt;-</span> <span class="fu">lapply</span>(draws, <span class="cf">function</span>(s) <span class="fu">chisq.test</span>(<span class="fu">table</span>(s<span class="sc">$</span>sev), <span class="at">p =</span> share,</span>
+<span id="cb16-13"><a href="#cb16-13" aria-hidden="true" tabindex="-1"></a>                                            <span class="at">simulate.p.value =</span> <span class="cn">TRUE</span>, <span class="at">B =</span> <span class="dv">2000</span>))</span>
+<span id="cb16-14"><a href="#cb16-14" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(counts, <span class="at">caption =</span> <span class="st">"Plots per burn severity class, by draw."</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<caption>Plots per burn severity class, by draw.</caption>
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: right;">Random</th>
+<th style="text-align: right;">Access</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Unburned to Low</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Low</td>
+<td style="text-align: right;">19</td>
+<td style="text-align: right;">11</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Moderate</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">35</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">High</td>
+<td style="text-align: right;">17</td>
+<td style="text-align: right;">9</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>The random draw matched the map, χ² = 0.357, <em>p</em> = 0.948. The access draw did not, χ² = 13.646, <em>p</em> = 0.004, because it put 35 plots in moderate severity against 20 in the random draw. Both <em>p</em> values were simulated from 2,000 replicates, because the expected count in the unburned to low class was below five. The same test applies to the reference points of the classification chapter, before any map is trained on them.</p>
+</section>
+<section id="sample-power" class="level3" data-number="2.1.11">
+<h3 data-number="2.1.11" class="anchored" data-anchor-id="sample-power"><span class="header-section-number">2.1.11</span> Sample Power</h3>
+<p>The number of plots a class needs depends on how much the measured variable varies within it. The sample size for each class was</p>
+<p><span class="math display">\[n = \left(\frac{(z_{\alpha} + z_{\beta})\,\sigma}{D}\right)^2\]</span></p>
+<p>where σ is the standard deviation of the variable within the class and <em>D</em> is the smallest difference worth detecting. Here <em>z</em><sub>α</sub> = 1.645 set 90% confidence and <em>z</em><sub>β</sub> = 0.842 set 80% power. The variable was dNBR, standing in for a field measurement, and <em>D</em> was 10% of each class mean, the precision target of the sample size section above.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>z_a <span class="ot">&lt;-</span> <span class="fu">qnorm</span>(<span class="fl">0.95</span>)   <span class="co"># 90% confidence</span></span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>z_b <span class="ot">&lt;-</span> <span class="fu">qnorm</span>(<span class="fl">0.80</span>)   <span class="co"># 80% power</span></span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>pw <span class="ot">&lt;-</span> <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(<span class="fu">split</span>(cells<span class="sc">$</span>dnbr, cells<span class="sc">$</span>sev), <span class="cf">function</span>(x)</span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">data.frame</span>(<span class="at">mean =</span> <span class="fu">mean</span>(x), <span class="at">sd =</span> <span class="fu">sd</span>(x))))</span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>pw<span class="sc">$</span>D <span class="ot">&lt;-</span> <span class="fl">0.1</span> <span class="sc">*</span> pw<span class="sc">$</span>mean</span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a>pw<span class="sc">$</span>n <span class="ot">&lt;-</span> <span class="fu">ceiling</span>(((z_a <span class="sc">+</span> z_b) <span class="sc">*</span> pw<span class="sc">$</span>sd <span class="sc">/</span> pw<span class="sc">$</span>D)<span class="sc">^</span><span class="dv">2</span>)</span>
+<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(pw, <span class="at">digits =</span> <span class="dv">3</span>, <span class="at">caption =</span> <span class="st">"Plots needed per burn severity class. dNBR, difference in normalised burn ratio; sd, standard deviation; D, detectable difference; n, plots needed."</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<caption>Plots needed per burn severity class. dNBR, difference in normalised burn ratio; sd, standard deviation; D, detectable difference; n, plots needed.</caption>
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: right;">mean</th>
+<th style="text-align: right;">sd</th>
+<th style="text-align: right;">D</th>
+<th style="text-align: right;">n</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Unburned to Low</td>
+<td style="text-align: right;">0.075</td>
+<td style="text-align: right;">0.056</td>
+<td style="text-align: right;">0.008</td>
+<td style="text-align: right;">344</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Low</td>
+<td style="text-align: right;">0.238</td>
+<td style="text-align: right;">0.107</td>
+<td style="text-align: right;">0.024</td>
+<td style="text-align: right;">125</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Moderate</td>
+<td style="text-align: right;">0.493</td>
+<td style="text-align: right;">0.114</td>
+<td style="text-align: right;">0.049</td>
+<td style="text-align: right;">33</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">High</td>
+<td style="text-align: right;">0.734</td>
+<td style="text-align: right;">0.103</td>
+<td style="text-align: right;">0.073</td>
+<td style="text-align: right;">13</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>The unburned to low class needed 344 plots and the high severity class 13. The low end needed the most plots because its mean dNBR was smallest against its spread. The classification chapter found the same low end hardest to separate, so an equal number of plots per class would leave the hardest classes the least covered.</p>
+</section>
+<section id="conclusions" class="level3" data-number="2.1.12">
+<h3 data-number="2.1.12" class="anchored" data-anchor-id="conclusions"><span class="header-section-number">2.1.12</span> Conclusions</h3>
+<p>The census at Front Royal was complete, so every design in this chapter could be marked against an answer rather than defended by an argument, and four results came out of that marking.</p>
+<p>A sample size computed from the standard formula targets the middle of a distribution of outcomes, so forty plots that return a median half-width of 10.1 per cent against a 10 per cent threshold passed 46 per cent of the time and 55 plots were needed before passing became reliable. Eligibility is a random variable and a project that budgets for the median has budgeted for a coin toss.</p>
+<p>A systematic grid was 12 per cent more precise than simple random sampling and could not report the fact, because no unbiased variance estimator exists for a single random start and the conventional practice of computing the interval as though the sample were random is conservative by construction.</p>
+<p>Stratifying on a map raised the pass rate from 46 per cent to 80 for no extra fieldwork, with honest coverage throughout, and the size of that gain was set by the map’s correlation with basal area at plot support rather than at the support the map was validated on.</p>
+<p>Positional accuracy did almost nothing for a one-off estimate of a stand mean and everything for a remeasurement, a three metre relocation error dropping the signal-to-noise ratio on a growth estimate from 16.5 to 0.69. The common justification for accurate plot centres, that the fix decides which trees are in the plot, is true and is not the reason the fix matters.</p>
+<p>Underneath all four sits the frame. Restricting plot centres to the interior of the census moved the quantity being estimated from 32.90 to 33.12 square metres per hectare, a difference no sample size can remove, because a plot has the support of its own area and a stand does not inherit that support for free. The next chapter takes the diameters these plots recorded and converts them into mass, where the error introduced by that conversion is larger than anything measured here.</p>
+</section>
+<section id="exercises" class="level3" data-number="2.1.13">
+<h3 data-number="2.1.13" class="anchored" data-anchor-id="exercises"><span class="header-section-number">2.1.13</span> Exercises</h3>
+<ol type="1">
+<li><p>The plot centres in this chapter were restricted to the interior of the census rectangle. Re-run the simple random sampling with centres drawn from the full rectangle and plots clipped at the boundary, and report the bias that appears and its sign.</p></li>
+<li><p>The stratified design allocated thirteen plots to each of three strata. Reallocate them in proportion to the standard deviation within each stratum, which is Neyman allocation, and report how much of the remaining variance it removes.</p></li>
+<li><p>The map used for stratification was built from true quadrat basal area plus noise. Replace it with a stratifier that is spatially smooth but only weakly related to basal area, and show that a map can be visually convincing and worth nothing as a stratifier.</p></li>
+<li><p>The remeasurement demonstration imposed uniform 3 per cent growth on every stem. Impose instead a growth increment that depends on diameter, and report whether relocation error then biases the growth estimate as well as inflating its variance.</p></li>
+<li><p>Basal area was used throughout because it is measured rather than modelled. Repeat the forty-plot sampling using stem count per hectare as the response and explain, from the coefficient of variation of each, why the two need different sample sizes on the same ground.</p></li>
+</ol>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Open decisions
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>The plot sizes compared here were circular and fixed-area. Variable-radius sampling with an angle gauge, which selects trees with probability proportional to basal area and is the dominant field method in North American operational inventory, is not covered and would fit either this chapter or the one on scaling.</p>
+<p>The stratifier is synthetic, being true quadrat basal area with noise added. It is honest about being synthetic and it makes the argument cleanly, but a real canopy height model over these hectares would make the same argument without the caveat and would connect this chapter to the laser chapter directly. No lidar coverage of the Front Royal plot is committed to this repository.</p>
+<p>The 3 per cent growth increment is imposed rather than measured. The 2013 and 2018 SCBI censuses exist and would supply a real increment on the same stems, which would remove the only simulated quantity in the chapter. Only the 2008 census is committed.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="airborne-laser" class="level2" data-number="2.2">
+<h2 data-number="2.2" class="anchored" data-anchor-id="airborne-laser"><span class="header-section-number">2.2</span> Airborne Laser</h2>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Scope
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Every number in the prose is computed by a chunk on this page. The working example is <code>MixedConifer.laz</code>, which ships inside the <code>lidR</code> package, so this chapter needs no committed data and no network. Brief at <code>publishing/chapter-briefs/04-airborne-laser.md</code>. The chapter ends at the height metric, and plot-to-metric modelling belongs to the calibration chapter.</p>
+<p>The reader is the one the accepted proposal names. The main text is for graduate students in forestry, environmental science and remote sensing and for analysts arriving from a neighbouring field, and it assumes introductory statistics and no prior geographic information systems. Registry material sits in tinted verification tracks, and a reader who skips every one of them still gets a complete chapter.</p>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(lidR)</span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(terra)</span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(sf)</span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<section id="introduction" class="level3" data-number="2.2.1">
+<h3 data-number="2.2.1" class="anchored" data-anchor-id="introduction"><span class="header-section-number">2.2.1</span> Introduction</h3>
+<p>A laser scanner mounted under an aircraft sends out a pulse and listens. The pulse spreads as it travels, so by the time it reaches a forest it is a cone rather than a line, and different parts of that cone hit different things. Some of it strikes the top of a crown and comes straight back. Some passes through a gap in the foliage, hits a branch lower down, and returns later. Some reaches the ground. One pulse, several returns, each arriving at a different time and therefore reporting a different height.</p>
+<p>That is the whole physical basis of airborne laser scanning in forestry, and everything in this chapter follows from one consequence of it. <strong>The instrument measures ranges. It does not measure trees.</strong> Turning a cloud of ranges into a canopy height requires deciding which returns hit the ground, and turning a canopy height into a stem count requires deciding how wide to look for a treetop. Both are decisions, both are made in software, and this chapter is about how much they move the answer.</p>
+<p>The question it settles is how much of a laser-derived height is the sensor and how much is the analyst. By the end you will have seen the same returns produce stem densities differing by a factor of twelve, with no change to the data at all.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>las <span class="ot">&lt;-</span> <span class="fu">readLAS</span>(<span class="fu">system.file</span>(<span class="st">"extdata"</span>, <span class="st">"MixedConifer.laz"</span>, <span class="at">package =</span> <span class="st">"lidR"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>las</span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; class        : LAS (v1.2 format 1)</span></span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; memory       : 2.2 Mb </span></span>
+<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; extent       : 481260, 481350, 3812921, 3813011 (xmin, xmax, ymin, ymax)</span></span>
+<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; coord. ref.  : NAD83 / UTM zone 12N </span></span>
+<span id="cb20-6"><a href="#cb20-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; area         : 8072 m²</span></span>
+<span id="cb20-7"><a href="#cb20-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; points       : 37.7 thousand points</span></span>
+<span id="cb20-8"><a href="#cb20-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; type         : airborne</span></span>
+<span id="cb20-9"><a href="#cb20-9" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; density      : 4.67 points/m²</span></span>
+<span id="cb20-10"><a href="#cb20-10" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; density      : 4.67 pulses/m²</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>37,657 returns over 0.81 hectares of mixed conifer, a density of 4.65 returns per square metre. That is modest by current standards and typical of what a project actually receives.</p>
+</section>
+<section id="vertical-accuracy" class="level3" data-number="2.2.2">
+<h3 data-number="2.2.2" class="anchored" data-anchor-id="vertical-accuracy"><span class="header-section-number">2.2.2</span> Vertical Accuracy</h3>
+<p>Before any processing, ask what the product claims about itself. This is the first dataset in this book that can answer.</p>
+<p>Airborne lidar delivered through a national programme carries a stated quality level. The United States 3D Elevation Program grades its collections, and its Quality Level 1 specification requires an absolute vertical accuracy of 9.8 centimetres or better at 95 per cent confidence in open terrain, at a nominal point density of at least eight returns per square metre. Canada’s High Resolution Digital Elevation Model programme and New Zealand’s national elevation holdings publish comparable statements.</p>
+<p>Three words in that specification do the work. Absolute means against surveyed control, not against itself. In open terrain means the figure does not apply under canopy, which is where forestry works. And 95 per cent means one return in twenty is worse than the stated figure, by an unstated amount.</p>
+<p>The previous chapters argued that a dataset should state its realisation, its epoch and its accuracy. A national lidar collection does. Almost nothing else a forest carbon project touches does, and that contrast is worth noticing before the complaining starts about how difficult lidar is.</p>
+<p>Now turn the same question on the file this chapter actually runs on, because a chapter that tells you to interrogate a product and then does not interrogate its own is worth nothing.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>h <span class="ot">&lt;-</span> las<span class="sc">@</span>header</span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a><span class="fu">data.frame</span>(</span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">declares =</span> <span class="fu">c</span>(<span class="st">"coordinate reference system"</span>, <span class="st">"LAS version"</span>,</span>
+<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a>               <span class="st">"generating software"</span>, <span class="st">"file creation year"</span>, <span class="st">"day of year"</span>,</span>
+<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a>               <span class="st">"acquisition date"</span>, <span class="st">"sensor"</span>, <span class="st">"stated vertical accuracy"</span>),</span>
+<span id="cb21-7"><a href="#cb21-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">value =</span> <span class="fu">c</span>(<span class="fu">st_crs</span>(las)<span class="sc">$</span>Name,</span>
+<span id="cb21-8"><a href="#cb21-8" aria-hidden="true" tabindex="-1"></a>            <span class="fu">paste0</span>(h<span class="sc">@</span>PHB[[<span class="st">"Version Major"</span>]], <span class="st">"."</span>, h<span class="sc">@</span>PHB[[<span class="st">"Version Minor"</span>]]),</span>
+<span id="cb21-9"><a href="#cb21-9" aria-hidden="true" tabindex="-1"></a>            h<span class="sc">@</span>PHB[[<span class="st">"Generating Software"</span>]],</span>
+<span id="cb21-10"><a href="#cb21-10" aria-hidden="true" tabindex="-1"></a>            <span class="fu">as.character</span>(h<span class="sc">@</span>PHB[[<span class="st">"File Creation Year"</span>]]),</span>
+<span id="cb21-11"><a href="#cb21-11" aria-hidden="true" tabindex="-1"></a>            <span class="fu">as.character</span>(h<span class="sc">@</span>PHB[[<span class="st">"File Creation Day of Year"</span>]]),</span>
+<span id="cb21-12"><a href="#cb21-12" aria-hidden="true" tabindex="-1"></a>            <span class="st">"not recorded"</span>, <span class="st">"not recorded"</span>, <span class="st">"not recorded"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div class="kable-table">
+<table class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">declares</th>
+<th style="text-align: left;">value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">coordinate reference system</td>
+<td style="text-align: left;">NAD83 / UTM zone 12N</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">LAS version</td>
+<td style="text-align: left;">1.2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">generating software</td>
+<td style="text-align: left;">las2las (version 171231)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">file creation year</td>
+<td style="text-align: left;">2017</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">day of year</td>
+<td style="text-align: left;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">acquisition date</td>
+<td style="text-align: left;">not recorded</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">sensor</td>
+<td style="text-align: left;">not recorded</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">stated vertical accuracy</td>
+<td style="text-align: left;">not recorded</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<p>It declares a coordinate system and nothing else that matters. There is no acquisition date, no sensor, no flying height, no quality level and no vertical accuracy. The single date it carries is a file creation year of 2017 with a day of year of 0, which is not a date at all, and the generating software is <code>las2las</code>, a format conversion tool. So 2017 records when somebody last rewrote the file, not when an aircraft flew.</p>
+<p>That is the ordinary condition of a lidar tile arriving at a project, and it is why the vertical accuracy in the specification above cannot simply be assumed to apply to whatever you were sent. A quality level is a claim a programme makes about a collection, and the tile is one file out of that collection. The header has a field for the software that last wrote the file and none for the aircraft that flew it, so the accuracy statement travels in a separate document that is easily parted from the data. Ask for that document by name, and ask which collection the tile came from, because the tile itself will not tell you.</p>
+</section>
+<section id="point-clouds" class="level3" data-number="2.2.3">
+<h3 data-number="2.2.3" class="anchored" data-anchor-id="point-clouds"><span class="header-section-number">2.2.3</span> Point Clouds</h3>
+<p>Most people who work with lidar in forestry never see a point cloud. They are handed two rasters, a digital surface model giving the height of whatever is topmost at each cell, and a digital elevation model giving the height of the ground, and they subtract one from the other to get canopy height. National programmes distribute both, and the arithmetic is one line.</p>
+<p>That route is legitimate and it is not equivalent. Subtracting two supplied surfaces means the vendor’s own ground classification is already baked into the answer and cannot be inspected, adjusted or reported. It is a measurement whose largest single decision was made by somebody else and is not recorded anywhere in the file you were given.</p>
+<p>This chapter takes the point cloud route, because that is the one where the decisions are visible. Everything it demonstrates applies to the differenced route as well, with the difference that you cannot see it happening.</p>
+</section>
+<section id="ground-classification" class="level3" data-number="2.2.4">
+<h3 data-number="2.2.4" class="anchored" data-anchor-id="ground-classification"><span class="header-section-number">2.2.4</span> Ground Classification</h3>
+<p>A return is ground or it is not, and no instrument reports which. Classifying them is an inference from geometry, and two standard algorithms make that inference differently.</p>
+<p>The cloth simulation filter imagines the terrain inverted and a stiff cloth dropped onto it from below, then calls ground whatever the cloth touches. Its parameters are the cloth’s rigidness and its resolution. A <strong>progressive morphological filter</strong> instead opens the surface with a window that grows in steps, removing anything that rises too steeply above its surroundings for its size.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>g_csf <span class="ot">&lt;-</span> <span class="fu">classify_ground</span>(las, <span class="at">algorithm =</span> <span class="fu">csf</span>(<span class="at">sloop_smooth =</span> <span class="cn">FALSE</span>))</span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>g_pmf <span class="ot">&lt;-</span> <span class="fu">classify_ground</span>(las, <span class="at">algorithm =</span> <span class="fu">pmf</span>(<span class="at">ws =</span> <span class="fu">seq</span>(<span class="dv">3</span>, <span class="dv">12</span>, <span class="dv">3</span>),</span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>                                              <span class="at">th =</span> <span class="fu">seq</span>(<span class="fl">0.1</span>, <span class="fl">1.5</span>, <span class="at">length.out =</span> <span class="dv">4</span>)))</span>
+<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a>n_csf <span class="ot">&lt;-</span> <span class="fu">sum</span>(g_csf<span class="sc">$</span>Classification <span class="sc">==</span> <span class="dv">2</span>L)</span>
+<span id="cb22-6"><a href="#cb22-6" aria-hidden="true" tabindex="-1"></a>n_pmf <span class="ot">&lt;-</span> <span class="fu">sum</span>(g_pmf<span class="sc">$</span>Classification <span class="sc">==</span> <span class="dv">2</span>L)</span>
+<span id="cb22-7"><a href="#cb22-7" aria-hidden="true" tabindex="-1"></a>agree <span class="ot">&lt;-</span> <span class="fu">sum</span>(g_csf<span class="sc">$</span>Classification <span class="sc">==</span> <span class="dv">2</span>L <span class="sc">&amp;</span> g_pmf<span class="sc">$</span>Classification <span class="sc">==</span> <span class="dv">2</span>L)</span>
+<span id="cb22-8"><a href="#cb22-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-9"><a href="#cb22-9" aria-hidden="true" tabindex="-1"></a><span class="fu">data.frame</span>(</span>
+<span id="cb22-10"><a href="#cb22-10" aria-hidden="true" tabindex="-1"></a>  <span class="at">algorithm =</span> <span class="fu">c</span>(<span class="st">"cloth simulation"</span>, <span class="st">"progressive morphological"</span>, <span class="st">"both agree"</span>),</span>
+<span id="cb22-11"><a href="#cb22-11" aria-hidden="true" tabindex="-1"></a>  <span class="at">ground_returns =</span> <span class="fu">c</span>(n_csf, n_pmf, agree),</span>
+<span id="cb22-12"><a href="#cb22-12" aria-hidden="true" tabindex="-1"></a>  <span class="at">pct_of_cloud =</span> <span class="fu">round</span>(<span class="dv">100</span> <span class="sc">*</span> <span class="fu">c</span>(n_csf, n_pmf, agree) <span class="sc">/</span> <span class="fu">npoints</span>(las), <span class="dv">1</span>)</span>
+<span id="cb22-13"><a href="#cb22-13" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div class="kable-table">
+<table class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">algorithm</th>
+<th style="text-align: right;">ground_returns</th>
+<th style="text-align: right;">pct_of_cloud</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">cloth simulation</td>
+<td style="text-align: right;">8818</td>
+<td style="text-align: right;">23.4</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">progressive morphological</td>
+<td style="text-align: right;">6441</td>
+<td style="text-align: right;">17.1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">both agree</td>
+<td style="text-align: right;">6440</td>
+<td style="text-align: right;">17.1</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<p>The two disagree on 2,379 returns, which is 27 per cent of the larger ground set. That is not a rounding difference. More than a quarter of what one algorithm calls ground the other does not, and the distribution of the disagreement matters more than its size. Disagreements are not scattered at random. They concentrate under dense low vegetation, where neither algorithm can see the soil, and on breaks of slope, where a steep face looks to a morphological filter exactly like a large object. Those are the same places where the terrain model most needs to be right, because an error in ground height propagates into every canopy height above it, one for one and with the opposite sign.</p>
+</section>
+<section id="height-normalisation" class="level3" data-number="2.2.5">
+<h3 data-number="2.2.5" class="anchored" data-anchor-id="height-normalisation"><span class="header-section-number">2.2.5</span> Height Normalisation</h3>
+<p>Canopy height is height above ground, so the terrain surface has to be subtracted from every return. In <code>lidR</code> that is one call, and the cloud used here arrives already normalised, which the height distribution shows.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">c</span>(<span class="at">min_Z =</span> <span class="fu">min</span>(las<span class="sc">$</span>Z), <span class="at">median_Z =</span> <span class="fu">median</span>(las<span class="sc">$</span>Z), <span class="at">max_Z =</span> <span class="fu">max</span>(las<span class="sc">$</span>Z)), <span class="dv">2</span>)</span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;    min_Z median_Z    max_Z </span></span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;     0.00    14.08    32.07</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>A minimum of zero and a maximum near 32 metres is a canopy height distribution, not an elevation. An unnormalised cloud in this landscape would start somewhere above a thousand metres above sea level.</p>
+<p>The order of operations here cannot be reversed, and getting it wrong fails silently. Build a terrain model from a cloud that has already been normalised and you interpolate a surface through points whose ground is already at zero. The result is a flat plane. It is a valid raster, it has a coordinate reference system, it plots without complaint, and it is useless. Nothing errors, nothing warns, and every height computed against it is simply the height that was already there.</p>
+<p>That is the cheapest trap in this chapter and the one most often sprung, because a workflow assembled from fragments of other people’s scripts has no way of knowing which stage its input has already been through.</p>
+</section>
+<section id="canopy-height-models" class="level3" data-number="2.2.6">
+<h3 data-number="2.2.6" class="anchored" data-anchor-id="canopy-height-models"><span class="header-section-number">2.2.6</span> Canopy Height Models</h3>
+<p>Rasterising the returns into a canopy height model turns an irregular cloud into a grid, which is the same support decision the reflectance chapter made, arriving now in three dimensions.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>chm <span class="ot">&lt;-</span> <span class="fu">rasterize_canopy</span>(las, <span class="at">res =</span> <span class="fl">0.5</span>, <span class="at">algorithm =</span> <span class="fu">p2r</span>(<span class="at">subcircle =</span> <span class="fl">0.15</span>))</span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>chm</span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; class       : SpatRaster</span></span>
+<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; size        : 180, 180, 1  (nrow, ncol, nlyr)</span></span>
+<span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; resolution  : 0.5, 0.5  (x, y)</span></span>
+<span id="cb24-6"><a href="#cb24-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; extent      : 481260, 481350, 3812921, 3813011  (xmin, xmax, ymin, ymax)</span></span>
+<span id="cb24-7"><a href="#cb24-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; coord. ref. : NAD83 / UTM zone 12N (EPSG:26912)</span></span>
+<span id="cb24-8"><a href="#cb24-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; source(s)   : memory</span></span>
+<span id="cb24-9"><a href="#cb24-9" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; name        :     Z</span></span>
+<span id="cb24-10"><a href="#cb24-10" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; min value   :     0</span></span>
+<span id="cb24-11"><a href="#cb24-11" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; max value   : 32.07</span></span>
+<span id="cb24-12"><a href="#cb24-12" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(chm, <span class="at">main =</span> <span class="st">"Canopy height model, 0.5 m cells"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="02-field-measurement_files/figure-html/chm-1.png" class="img-fluid figure-img" width="2100"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>The <code>subcircle</code> argument replaces each return with a small disc before rasterising, which fills the pits that appear where a pulse slipped between crowns and reached the ground. Pit filling is cosmetic in a picture and is not cosmetic in what follows, because a pit inside a crown can be detected as the edge between two trees.</p>
+</section>
+<section id="window-size" class="level3" data-number="2.2.7">
+<h3 data-number="2.2.7" class="anchored" data-anchor-id="window-size"><span class="header-section-number">2.2.7</span> Window Size</h3>
+<p>Now the chapter’s subject. Finding treetops means finding local maxima, and finding a local maximum means choosing how large a neighbourhood counts as local. Choose a window too small and one crown yields several tops. Too large and several crowns yield one.</p>
+<p>Because tall trees generally have wider crowns than short ones, the standard approach makes the window a function of height. In the great majority of published and operational work that function is a straight line with two coefficients,</p>
+<p><span class="math display">\[w(h) = a\,h + b\]</span></p>
+<p>where <span class="math inline">\(w\)</span> is the window width in metres and <span class="math inline">\(h\)</span> is the canopy height at that cell. Two numbers. They are the largest single lever on a stem count anywhere in forest remote sensing, and they are very often borrowed.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>wf <span class="ot">&lt;-</span> <span class="cf">function</span>(a, b) <span class="cf">function</span>(x) <span class="fu">pmax</span>(a <span class="sc">*</span> x <span class="sc">+</span> b, <span class="dv">1</span>)</span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>heights <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">35</span>, <span class="fl">0.5</span>)</span>
+<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(heights, <span class="fu">wf</span>(<span class="fl">0.05</span>, <span class="fl">0.6</span>)(heights), <span class="at">type =</span> <span class="st">"l"</span>, <span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">6</span>), <span class="at">lwd =</span> <span class="dv">2</span>,</span>
+<span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">"canopy height (m)"</span>, <span class="at">ylab =</span> <span class="st">"window width (m)"</span>,</span>
+<span id="cb25-6"><a href="#cb25-6" aria-hidden="true" tabindex="-1"></a>     <span class="at">main =</span> <span class="st">"Variable window functions"</span>)</span>
+<span id="cb25-7"><a href="#cb25-7" aria-hidden="true" tabindex="-1"></a><span class="fu">lines</span>(heights, <span class="fu">wf</span>(<span class="fl">0.03</span>, <span class="fl">0.3</span>)(heights), <span class="at">lty =</span> <span class="dv">2</span>)</span>
+<span id="cb25-8"><a href="#cb25-8" aria-hidden="true" tabindex="-1"></a><span class="fu">lines</span>(heights, <span class="fu">wf</span>(<span class="fl">0.10</span>, <span class="fl">1.5</span>)(heights), <span class="at">lty =</span> <span class="dv">3</span>)</span>
+<span id="cb25-9"><a href="#cb25-9" aria-hidden="true" tabindex="-1"></a><span class="fu">legend</span>(<span class="st">"topleft"</span>, <span class="at">bty =</span> <span class="st">"n"</span>, <span class="at">lty =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>),</span>
+<span id="cb25-10"><a href="#cb25-10" aria-hidden="true" tabindex="-1"></a>       <span class="at">legend =</span> <span class="fu">c</span>(<span class="st">"0.05h + 0.6"</span>, <span class="st">"0.03h + 0.3"</span>, <span class="st">"0.10h + 1.5"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="02-field-measurement_files/figure-html/window-shape-1.png" class="img-fluid figure-img" width="2100"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Now vary the two coefficients across the range that appears in practice, and count the trees each choice produces on identical returns.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>grid <span class="ot">&lt;-</span> <span class="fu">expand.grid</span>(<span class="at">a =</span> <span class="fu">c</span>(<span class="fl">0.03</span>, <span class="fl">0.05</span>, <span class="fl">0.07</span>, <span class="fl">0.10</span>),</span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>                    <span class="at">b =</span> <span class="fu">c</span>(<span class="fl">0.3</span>, <span class="fl">0.6</span>, <span class="fl">1.0</span>, <span class="fl">1.5</span>))</span>
+<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a>grid<span class="sc">$</span>stems_ha <span class="ot">&lt;-</span> <span class="fu">vapply</span>(<span class="fu">seq_len</span>(<span class="fu">nrow</span>(grid)), <span class="cf">function</span>(i) {</span>
+<span id="cb26-5"><a href="#cb26-5" aria-hidden="true" tabindex="-1"></a>  tops <span class="ot">&lt;-</span> <span class="fu">locate_trees</span>(chm, <span class="fu">lmf</span>(<span class="at">ws =</span> <span class="fu">wf</span>(grid<span class="sc">$</span>a[i], grid<span class="sc">$</span>b[i]), <span class="at">hmin =</span> <span class="dv">2</span>))</span>
+<span id="cb26-6"><a href="#cb26-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">round</span>(<span class="fu">nrow</span>(tops) <span class="sc">/</span> area_ha)</span>
+<span id="cb26-7"><a href="#cb26-7" aria-hidden="true" tabindex="-1"></a>}, <span class="fu">numeric</span>(<span class="dv">1</span>))</span>
+<span id="cb26-8"><a href="#cb26-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-9"><a href="#cb26-9" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(grid)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: right;">a</th>
+<th style="text-align: right;">b</th>
+<th style="text-align: right;">stems_ha</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">0.03</td>
+<td style="text-align: right;">0.3</td>
+<td style="text-align: right;">4374</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">0.05</td>
+<td style="text-align: right;">0.3</td>
+<td style="text-align: right;">3962</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">0.07</td>
+<td style="text-align: right;">0.3</td>
+<td style="text-align: right;">2697</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">0.10</td>
+<td style="text-align: right;">0.3</td>
+<td style="text-align: right;">1371</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">0.03</td>
+<td style="text-align: right;">0.6</td>
+<td style="text-align: right;">4355</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">0.05</td>
+<td style="text-align: right;">0.6</td>
+<td style="text-align: right;">2828</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">0.07</td>
+<td style="text-align: right;">0.6</td>
+<td style="text-align: right;">1790</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">0.10</td>
+<td style="text-align: right;">0.6</td>
+<td style="text-align: right;">912</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">0.03</td>
+<td style="text-align: right;">1.0</td>
+<td style="text-align: right;">2412</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">0.05</td>
+<td style="text-align: right;">1.0</td>
+<td style="text-align: right;">1639</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">0.07</td>
+<td style="text-align: right;">1.0</td>
+<td style="text-align: right;">928</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">0.10</td>
+<td style="text-align: right;">1.0</td>
+<td style="text-align: right;">572</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">0.03</td>
+<td style="text-align: right;">1.5</td>
+<td style="text-align: right;">1209</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">0.05</td>
+<td style="text-align: right;">1.5</td>
+<td style="text-align: right;">633</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">0.07</td>
+<td style="text-align: right;">1.5</td>
+<td style="text-align: right;">486</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">0.10</td>
+<td style="text-align: right;">1.5</td>
+<td style="text-align: right;">368</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>Stem density ranges from 368 to 4,374 stems per hectare, a spread of 11.9-fold, on one cloud, with one canopy height model, and no field measurement involved anywhere. The choice of two coefficients moved the answer by more than an order of magnitude.</p>
+<p>That should be read alongside the allometry chapter, where five defensible published equations applied to the same eighty-four oaks returned totals spanning 4.75-fold. The window function is a larger lever than the allometric equation, and it receives a small fraction of the scrutiny.</p>
+<p>A fixed window, which is the simpler alternative, is no safer.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>fixed <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">window_m =</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">5</span>, <span class="dv">8</span>))</span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a>fixed<span class="sc">$</span>stems_ha <span class="ot">&lt;-</span> <span class="fu">vapply</span>(fixed<span class="sc">$</span>window_m, <span class="cf">function</span>(w)</span>
+<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">round</span>(<span class="fu">nrow</span>(<span class="fu">locate_trees</span>(chm, <span class="fu">lmf</span>(<span class="at">ws =</span> w, <span class="at">hmin =</span> <span class="dv">2</span>))) <span class="sc">/</span> area_ha), <span class="fu">numeric</span>(<span class="dv">1</span>))</span>
+<span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a>fixed</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div class="kable-table">
+<table class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: right;">window_m</th>
+<th style="text-align: right;">stems_ha</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">860</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">355</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">206</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">120</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<p>A 7.2-fold spread from one parameter.</p>
+<section id="variable-windows" class="level4" data-number="2.2.7.1">
+<h4 data-number="2.2.7.1" class="anchored" data-anchor-id="variable-windows"><span class="header-section-number">2.2.7.1</span> Variable Windows</h4>
+<p>The coefficients used above are not arbitrary. The pairing <span class="math inline">\(a = 0.05\)</span>, <span class="math inline">\(b = 0.6\)</span> is by some distance the most widely copied in operational work, and its history is worth following because it is instructive rather than embarrassing.</p>
+<p>The same two-line function appears in two of this author’s own project repositories. In a boreal study of tree height variability around La Ronge, Saskatchewan, it is defined as <code>wf_Popescu</code> and introduced as “Popescu and Wynne’s function (2004) which was developed in pine forests”. In a stocking density remapping of a plantation forest near Gisborne, New Zealand, the identical function is defined as <code>wf_plowright</code>, its plot is labelled “Plowright, 2018”, and the code comment beside it reads “Used Plowright’s window function as temporary fix here”, followed by a link to a package vignette.</p>
+<p>Same slope. Same intercept. Two attributions. Boreal spruce and jack pine on one continent, plantation radiata pine on another. Neither calibrated to its own stand. Both produced operational outputs, and the second was compared against an official stand-level inventory and used to propose a remapping.</p>
+<p>Nothing was concealed. Both files say plainly what they did, which is why they can be used this way. The point is what the sweep above already established. On this cloud the borrowed pairing returns 2,828 stems per hectare, which is the 13th of the sixteen combinations tested from the bottom. It is not a neutral default. It is a choice, and it behaves like one.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Stem Density Checks
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A stem density derived from lidar is evidence, and evidence has to be traceable to a method. Ask for four things and none of them is onerous.</p>
+<p>The window function, written out, with its coefficients. The source those coefficients came from, by citation, not by package vignette. Whether they were calibrated on this forest or transferred from another, and if transferred, from what species and what structure. And the minimum height threshold below which returns were ignored, since that alone changes what counts as a tree.</p>
+<p>A submission that cannot answer the second and third questions has not given you a measurement. It has given you an output.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="height-metrics" class="level3" data-number="2.2.8">
+<h3 data-number="2.2.8" class="anchored" data-anchor-id="height-metrics"><span class="header-section-number">2.2.8</span> Height Metrics</h3>
+<p>Individual tree detection is the glamorous product and it is not what most carbon inventories run on. Area-based metrics are. Summarise the returns inside a cell, use the summaries as predictors, and never identify a tree at all.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a>m <span class="ot">&lt;-</span> <span class="fu">pixel_metrics</span>(las, <span class="sc">~</span><span class="fu">list</span>(</span>
+<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">p95  =</span> <span class="fu">quantile</span>(Z, <span class="fl">0.95</span>),</span>
+<span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">mean =</span> <span class="fu">mean</span>(Z),</span>
+<span id="cb28-4"><a href="#cb28-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">max  =</span> <span class="fu">max</span>(Z),</span>
+<span id="cb28-5"><a href="#cb28-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">cover =</span> <span class="dv">100</span> <span class="sc">*</span> <span class="fu">sum</span>(Z <span class="sc">&gt;</span> <span class="dv">2</span>) <span class="sc">/</span> <span class="fu">length</span>(Z)), <span class="at">res =</span> <span class="dv">20</span>)</span>
+<span id="cb28-6"><a href="#cb28-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-7"><a href="#cb28-7" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">global</span>(m, <span class="st">"mean"</span>, <span class="at">na.rm =</span> <span class="cn">TRUE</span>), <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div class="kable-table">
+<table class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: right;">mean</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">p95</td>
+<td style="text-align: right;">22.84</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">mean</td>
+<td style="text-align: right;">12.01</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">max</td>
+<td style="text-align: right;">26.35</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">cover</td>
+<td style="text-align: right;">74.52</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<p>Read those three heights together. Averaged over 20 metre cells, the 95th percentile of return height is 22.8 metres, the mean return height is 12 metres, and the maximum is 26.4. The 95th percentile sits at 87 per cent of the maximum and 1.9 times the mean.</p>
+<p>That gap is the whole reason upper percentiles are used to predict biomass. A cell holding several crowns and a great deal of empty air between them has a mean return height dragged down by every pulse that passed through a gap. The 95th percentile ignores those and reports something close to the tallest crown present, which is where the mass is.</p>
+<p>And it is why an upper percentile is not stand height. It is a statistic of the returns in a cell, its support is the cell, and it belongs to no tree. A project that reports a 95th percentile as though it were a mensurational top height has changed what the number means without changing the number, which is the failure this book keeps returning to.</p>
+</section>
+<section id="area-based-inventory" class="level3" data-number="2.2.9">
+<h3 data-number="2.2.9" class="anchored" data-anchor-id="area-based-inventory"><span class="header-section-number">2.2.9</span> Area-Based Inventory</h3>
+<p>The last section runs the argument backwards. Everything so far has used the sensor to describe the forest. This uses it to decide how much fieldwork the forest needs, and it is where the chapter hands over to plot design.</p>
+<p>The height variation hypothesis holds that structural variability, not just mean structure, carries ecological information. Its practical corollary in inventory is simpler. Where canopy height varies sharply over short distances, a fixed sampling intensity buys less precision than it does in a uniform stand, because each plot represents a more heterogeneous neighbourhood.</p>
+<p>Lidar measures that variability directly and cheaply, before anyone walks in.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a>sd_h <span class="ot">&lt;-</span> <span class="fu">pixel_metrics</span>(las, <span class="sc">~</span><span class="fu">sd</span>(Z), <span class="at">res =</span> <span class="dv">20</span>)</span>
+<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(sd_h) <span class="ot">&lt;-</span> <span class="st">"height_sd"</span></span>
+<span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-4"><a href="#cb29-4" aria-hidden="true" tabindex="-1"></a>v <span class="ot">&lt;-</span> <span class="fu">values</span>(sd_h); v <span class="ot">&lt;-</span> v[<span class="sc">!</span><span class="fu">is.na</span>(v)]</span>
+<span id="cb29-5"><a href="#cb29-5" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">c</span>(<span class="at">min =</span> <span class="fu">min</span>(v), <span class="at">median =</span> <span class="fu">median</span>(v), <span class="at">max =</span> <span class="fu">max</span>(v),</span>
+<span id="cb29-6"><a href="#cb29-6" aria-hidden="true" tabindex="-1"></a>        <span class="at">ratio_max_min =</span> <span class="fu">max</span>(v) <span class="sc">/</span> <span class="fu">min</span>(v)), <span class="dv">2</span>)</span>
+<span id="cb29-7"><a href="#cb29-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;           min        median           max ratio_max_min </span></span>
+<span id="cb29-8"><a href="#cb29-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;          6.40          8.01         10.00          1.56</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Across this stand the standard deviation of return height varies 1.6-fold between cells, from 6.4 to 10 metres. The range is modest here only because the extent is 0.8 hectares of one forest type; across a management unit spanning burned, regenerating and intact stands it is far wider. Under a sampling design whose precision depends on within-unit variance, cells like these do not deserve equal effort. Classifying a landscape this way, into what the La Ronge work calls height heterogeneity areas, tells a crew where to add plots or shrink sampling units before the season starts.</p>
+<p>That is the support argument arriving from the opposite direction. The opening chapter asked what area a number describes. This asks how many numbers an area needs. The chapter on field plot design takes it from here.</p>
+</section>
+<section id="conclusions-1" class="level3" data-number="2.2.10">
+<h3 data-number="2.2.10" class="anchored" data-anchor-id="conclusions-1"><span class="header-section-number">2.2.10</span> Conclusions</h3>
+<p>An airborne laser measures ranges, and every forestry quantity derived from it passes through decisions that are not in the data.</p>
+<p>Which returns are ground is inferred, and two standard algorithms disagree on 27 per cent of them, concentrated exactly where terrain error matters most. The order of normalisation cannot be reversed and fails without erroring. The window function that turns a height surface into a stem count is two coefficients, and moving them across their ordinary published range changed density 11.9-fold on identical returns, which is a larger lever than the choice of allometric equation. And an upper height percentile, the workhorse predictor of biomass, is a property of a cell rather than of a tree.</p>
+<p>None of that argues against lidar, which remains the best measurement of forest structure available at landscape scale by a wide margin. It argues for reporting the decisions alongside the number, because a stem density without its window function is not reproducible, and a canopy height without its ground classification is not a measurement.</p>
+</section>
+<section id="exercises-1" class="level3" data-number="2.2.11">
+<h3 data-number="2.2.11" class="anchored" data-anchor-id="exercises-1"><span class="header-section-number">2.2.11</span> Exercises</h3>
+<ol type="1">
+<li>Rerun the ground classification with the cloth simulation filter’s <code>sloop_smooth</code> argument set to <code>TRUE</code> and report how many returns change class. State whether the change is larger or smaller than the disagreement between the two algorithms.</li>
+<li>Build the canopy height model at 0.25, 0.5 and 1 metre cells and rerun the window sweep on each. Report whether the coefficient sensitivity gets larger or smaller as cells get coarser, and explain why.</li>
+<li>The sweep used a minimum height of 2 metres. Repeat it at 1, 2 and 5 metres and report how much of the spread in stem density is attributable to that threshold rather than to the two coefficients.</li>
+<li>Compute the 95th percentile of return height at 10, 20 and 40 metre cells. Report how the mean of that statistic changes with cell size and say which of the three you would use to predict biomass, and why.</li>
+<li><em>(Applied.)</em> A project reports 340 stems per hectare from a lidar stem map and does not state its window function. Using only the results in this chapter, give the range of window coefficients consistent with that figure on a stand like this one, and say what you would ask for.</li>
+<li><em>(Applied.)</em> Take the height standard deviation surface from the last section and propose a two-class split into ordinary and heterogeneous ground. State the threshold you chose, the fraction of the stand in each class, and how you would allocate a fixed budget of twenty plots between them.</li>
+</ol>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Open decisions
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>The attribution needs checking. Popescu and Wynne (2004) published species-specific window functions for pine and deciduous stands, and the linear form used throughout this chapter appears to originate in a package vignette rather than in that paper. Open the paper before print. If the attribution is wrong it should be corrected in both source repositories, and the correction is worth a sentence here, because a misattributed parameter is harder to audit than an uncalibrated one.</p>
+<p>A units check is outstanding. The Gisborne workflow converts a treetop count on a ten metre summary grid to stems per hectare by multiplying by ten, where ten metre cells would require one hundred. <code>ForestTools::sp_summarise</code> is no longer exported by the installed version, so this could not be settled by running it and is deliberately not stated in the chapter. If it holds it belongs in section 4.6, because that layer was compared against official stand attributes and passed.</p>
+<p>Data. The chapter currently runs entirely on <code>MixedConifer.laz</code> from <code>lidR</code>, which is public, tiny and needs no commit. That is a virtue for reproducibility and a limitation for the argument, since the stand is 0.8 hectares of one forest type. Committing a one hectare clip of a national programme tile would let section 4.2 read a real quality level off a real file rather than describing one.</p>
+</div>
+</div>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../../01-area/markdowns/01-area.html" class="pagination-link" aria-label="Area">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Area</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../../03-classification/markdowns/03-classification.html" class="pagination-link" aria-label="Classification">
+        <span class="nav-page-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Classification</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
