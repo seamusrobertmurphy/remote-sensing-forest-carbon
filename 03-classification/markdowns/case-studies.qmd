@@ -20,6 +20,63 @@ val$class <- leg$id[match(val$cover, leg$cover)]
 win_ro <- rast("../data/rondonia_s2_2022-07-16.tif")
 ```
 
+The table below sets out the data each case study holds.
+
+```{r case-summary}
+# NEON Vegetation structure (DP1.10098.001), Soaproot Saddle, 2019, RELEASE-2026, CC BY 4.0
+# https://data.neonscience.org/data-products/DP1.10098.001
+# Needs a NEON token in ~/.Renviron as NEON_TOKEN
+vst_file <- "../../02-field-measurement/data/neon_soap_vst_2019.rds"
+if (!file.exists(vst_file)) {
+  neon <- function(path) {
+    r <- httr::GET(paste0("https://data.neonscience.org/api/v0/", path),
+                   httr::add_headers(`X-API-Token` = Sys.getenv("NEON_TOKEN")))
+    httr::stop_for_status(r)
+    jsonlite::fromJSON(httr::content(r, "text", encoding = "UTF-8"))$data
+  }
+  months <- c("2019-06", "2019-07", "2019-09", "2019-10")
+  tables <- c("vst_mappingandtagging", "vst_apparentindividual", "vst_perplotperyear")
+  vst <- lapply(setNames(tables, tables), function(tb) {
+    do.call(rbind, lapply(months, function(m) {
+      f <- neon(paste0("data/DP1.10098.001/SOAP/", m, "?package=basic"))$files
+      u <- f$url[grepl(tb, f$name) & grepl("\\.csv$", f$name)]
+      do.call(rbind, lapply(u, read.csv, colClasses = "character"))
+    }))
+  })
+  saveRDS(vst, vst_file)
+}
+vst <- readRDS(vst_file)
+a <- vst$vst_apparentindividual
+m <- vst$vst_mappingandtagging
+tree <- a[grepl("tree", a$growthForm) & !is.na(as.numeric(a$stemDiameter)), ]
+sp <- unique(m$scientificName[m$individualID %in% tree$individualID])
+
+# Creek Fire window and MTBS classes, written by the creek-sits and creek-mtbs chunks below
+cf <- rast("../data/creek_dnbr.tif")
+mtbs_cls <- read.csv("../data/creek_mtbs_classes.csv")
+
+km <- function(r) paste(ncol(r) * res(r)[1] / 1000, "by", nrow(r) * res(r)[2] / 1000, "km")
+summary_tab <- data.frame(
+  Item = c("Place", "Disturbance", "Projection", "Map window", "Imagery",
+           "Map classes", "Reference", "Field plots", "Trees measured",
+           "Tree species", "Mean tree diameter, cm"),
+  Rondonia = c("Rondonia, Brazil", "Clearing and burning, 2022", "UTM zone 20S, EPSG:32720",
+               km(win_ro), "Sentinel-2, January to October 2022",
+               paste(nrow(leg), "land cover classes"),
+               paste(format(nrow(val), big.mark = ","), "labelled points"),
+               "None yet", "None yet", "None yet", "None yet"),
+  `Creek Fire` = c("Soaproot Saddle, California", "Creek Fire, September 2020",
+                   "UTM zone 11N, EPSG:32611", km(cf),
+                   "Sentinel-2, July and August of 2020 and 2021",
+                   paste(sum(mtbs_cls$value %in% 1:4), "MTBS burn severity classes"),
+                   "MTBS burn severity map, 2020",
+                   paste(length(unique(a$plotID)), "NEON plots, 2019"),
+                   length(unique(tree$individualID)), length(sp),
+                   round(mean(as.numeric(tree$stemDiameter)), 1)),
+  check.names = FALSE)
+knitr::kable(summary_tab, caption = "Case study data. MTBS, Monitoring Trends in Burn Severity; NEON, National Ecological Observatory Network; UTM, Universal Transverse Mercator.")
+```
+
 ### Rondonia
 
 Rondonia sets three challenges. Cloud covers much of the wet season, so clear views of the ground are scarce in the first months of the year. Smoke from clearing fires fills the late dry season, which the reflectance section measures band by band. Regrowth, wetland and seasonally flooded land are rare classes and sit spectrally close to forest or to each other.
