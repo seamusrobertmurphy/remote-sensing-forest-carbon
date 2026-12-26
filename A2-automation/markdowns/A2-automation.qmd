@@ -1,5 +1,5 @@
 ---
-title: "Reproducibility and Version Control"
+title: "Reproducibility"
 aliases:
   - A-automation-registries.html
 execute:
