@@ -52,6 +52,40 @@ The chapters run on public data. The main sources are the ForestGEO census of th
 
 Two case studies are planned to run through every chapter. The first is the Creek Fire of September 2020 at Soaproot Saddle, a site of the National Ecological Observatory Network in the Sierra Nevada of California. It has species measured on permanent plots under lidar flown in 2019, 2021 and 2023. The second is Rondonia, where tree measurements are planned from the Sustainable Landscapes Brazil inventory plots in Jamari National Forest.
 
+## Setup
+
+These steps take a new computer to a rendered copy of the book. Everything is free. The render was tested on Ubuntu 24.04 with R 4.6.2 and Quarto 1.11.9, from a clean copy holding only the packages listed in step 5. The steps have not yet been tested on a Mac or on Windows.
+
+1. Install R 4.6 from <https://cran.r-project.org>. On a Mac, take the build marked `arm64` for Apple silicon, which needs macOS 14 or later. An older Intel Mac takes the build marked `x86_64`.
+2. Install Quarto from <https://quarto.org/docs/get-started/>. RStudio, from <https://posit.co/download/rstudio-desktop/>, is optional.
+3. Install Git. On a Mac, run `xcode-select --install` in Terminal. On Windows, install Git for Windows from <https://git-scm.com/downloads>. This repository does not use Git LFS.
+4. Clone the repository. In Terminal, or in Git Bash on Windows, run the two lines below. In RStudio, choose File, New Project, Version Control, Git, and paste the address.
+
+   ```
+   git clone https://github.com/seamusrobertmurphy/remote-sensing-forest-carbon.git
+   cd remote-sensing-forest-carbon
+   ```
+
+5. Install the R packages. Start R and run the lines below. On a Mac and on Windows, CRAN supplies every package ready built. If R offers to build one from source, decline.
+
+   ```r
+   install.packages(c("knitr", "rmarkdown", "terra", "sf", "lwgeom", "dplyr",
+                      "ggplot2", "ranger", "randomForest", "caret", "CAST", "blockCV",
+                      "spatstat.geom", "lidR", "RCSF", "ForestTools"))
+   ```
+
+6. Render the book from the repository folder.
+
+   ```
+   quarto render
+   ```
+
+7. Open `_book/index.html` in a browser.
+
+The first render runs every chapter's code and took under ten minutes on the test computer. Later renders reuse the results saved in `_freeze/` and take about a minute. No login or token is needed. The files fetched from NEON, Earth Engine and the Planetary Computer are stored in the chapter `data/` folders, and the code skips a download whose file is present. The packages `sits`, `rgee` and `httr` are needed only to fetch those files again.
+
+On Linux, R builds the packages from source. That needs cmake and the system libraries GDAL, GEOS, PROJ, sqlite3, udunits-2, TBB, FFTW, libtiff, X11, OpenGL, OpenSSL and Abseil.
+
 ## Building
 
 The book is a Quarto book. `quarto render` alone builds it as a website in `_book/`, with the whole book as one Word file. Quarto writes no Word file per chapter, so run `./render.sh` from this folder instead. It renders the book, copies the full book's Word file here, then renders each chapter alone and puts its Word file in its folder. It needs R, Quarto and the R packages the chapters load. Downloading NEON data needs a free NEON token, kept in `~/.Renviron` as `NEON_TOKEN` and never in this repository.
