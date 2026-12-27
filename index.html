@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="Murphy, S">
-<meta name="dcterms.date" content="2026-12-26">
+<meta name="dcterms.date" content="2026-12-27">
 
 <title>Remote Sensing for Forest Carbon Accounting</title>
 <style>
@@ -28,7 +28,27 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
-</style>
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="site_libs/quarto-nav/quarto-nav.js"></script>
@@ -211,7 +231,11 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#preface" id="toc-preface" class="nav-link active" data-scroll-target="#preface">Preface</a></li>
+  <li><a href="#preface" id="toc-preface" class="nav-link active" data-scroll-target="#preface">Preface</a>
+  <ul class="collapse">
+  <li><a href="#uncertainty-waypoints" id="toc-uncertainty-waypoints" class="nav-link" data-scroll-target="#uncertainty-waypoints">Uncertainty Waypoints</a></li>
+  <li><a href="#chapter-outline" id="toc-chapter-outline" class="nav-link" data-scroll-target="#chapter-outline">Chapter Outline</a></li>
+  </ul></li>
   </ul>
 </nav>
     </div>
@@ -237,7 +261,7 @@ ul.task-list li input[type="checkbox"] {
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">December 26, 2026</p>
+      <p class="date">December 27, 2026</p>
     </div>
   </div>
   
@@ -251,8 +275,59 @@ ul.task-list li input[type="checkbox"] {
 
 <section id="preface" class="level1 unnumbered">
 <h1 class="unnumbered">Preface</h1>
+<p>A forest carbon offset credit represents one tonne of carbon dioxide equivalent reduced or removed by a project or jurisdiction. No instrument measures that tonne, which is the final term of a long calculation. Activity data from classified satellite imagery are multiplied by emission factors derived from field plots, airborne laser scanning and allometric models. The product is differenced against a modelled baseline or crediting level. Each term is an estimate with its own sampling, measurement and model error, and each passes that error to the next.</p>
+<p>In today’s carbon registry standards, an uncertainty deduction is applied to that credit. The propagated error is expressed as the half-width of a confidence interval, and issuance is discounted as the half-width grows. ART TREES 3.0 states the purpose, “to minimize the risk of over-crediting” <span class="citation" data-cites="art2026trees">(<a href="archive/references/references.html#ref-art2026trees" role="doc-biblioref">Architecture for REDD+ Transactions, 2026, p. 58</a>)</span>. The rule applies the conservativeness principle, under which “the reduction of emissions should not be overestimated, or at least the risk of overestimation should be minimized” <span class="citation" data-cites="grassi2008">(<a href="archive/references/references.html#ref-grassi2008" role="doc-biblioref">Grassi et al., 2008, p. 2</a>)</span>. Precision is therefore priced in credits, so an imprecise inventory, an unvalidated map or an untested allometric model costs issuance, and better measurement recovers it.</p>
+<p>Natural disturbance puts a second pressure on the credit. Under the managed land proxy, national inventories report all emissions and removals on managed land as anthropogenic. <span class="citation" data-cites="grassi2023">Grassi et al. (<a href="archive/references/references.html#ref-grassi2023" role="doc-biblioref">2023</a>)</span> traced most of the difference between global models and country reports to “whether these fluxes are considered anthropogenic (and thus reported in NGHGIs) or natural” (p.&nbsp;1110). Where natural disturbances drive large interannual variability, “it is difficult to gain a quantitative understanding of the role of human activities compared to the impacts of natural effects” <span class="citation" data-cites="ipcc2019refinement">(<a href="archive/references/references.html#ref-ipcc2019refinement" role="doc-biblioref">IPCC, 2019, p. 2.67</a>)</span>. The 2019 Refinement therefore added optional guidance for disaggregating the two. That separation now decides credits, because ART TREES 3.0 counts a reversal whenever annual reported emissions are “higher than the crediting level for any calendar year after TREES Credits are issued” (p.&nbsp;55). It also requires participants to “document and justify any exclusion of non-anthropogenic emissions, following IPCC guidance” <span class="citation" data-cites="art2026trees">(<a href="archive/references/references.html#ref-art2026trees" role="doc-biblioref">Architecture for REDD+ Transactions, 2026, p. 43</a>)</span>. Fire-prone jurisdictions carry the greatest exposure, and in California’s forest offset programme wildfires “depleted nearly one-fifth of the total buffer pool in less than a decade” <span class="citation" data-cites="badgley2022">(<a href="archive/references/references.html#ref-badgley2022" role="doc-biblioref">Badgley et al., 2022, p. 1</a>)</span>. The emissions and risk chapters demonstrate that disaggregation.</p>
+<p>This book works through the calculation term by term, in the order a validation and verification body audits it. It follows three standards, ART TREES 3.0, the Verra methodology VM0048, Reducing Emissions from Deforestation and Forest Degradation, with its module VMD0055, and ACR’s improved forest management methodology <span class="citation" data-cites="art2026trees verra2024vmd0055 acr2024ifm">(<a href="archive/references/references.html#ref-acr2024ifm" role="doc-biblioref">ACR, 2024</a>; <a href="archive/references/references.html#ref-art2026trees" role="doc-biblioref">Architecture for REDD+ Transactions, 2026</a>; <a href="archive/references/references.html#ref-verra2024vmd0055" role="doc-biblioref">Verra, 2024</a>)</span>. Each chapter computes one estimate and its error in code, on public data, and shows what the error statistic changes in practice.</p>
+<section id="uncertainty-waypoints" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="uncertainty-waypoints">Uncertainty Waypoints</h2>
+<p>Uncertainty statistics serve as the waypoints of the book, since every operation in the calculation returns one and each directs the next step. They are used to improve each method, and not only to report its result. A positional error above tolerance sends a boundary back to its datum and transformation, and a sampling error above the precision target calls for more plots or a new stratification. Per-pixel classification uncertainty marks where new training samples are collected. An error matrix supports “estimating area based on the reference sample data” <span class="citation" data-cites="olofsson2014gpg">(<a href="archive/references/references.html#ref-olofsson2014gpg" role="doc-biblioref">Olofsson et al., 2014, p. 42</a>)</span>, which replaces a biased pixel count with an estimate and its interval. Cross-validated error and bias decide between allometric and lidar models before either is applied. Along a time series and across a risk map, the same statistics show when and where an estimate, or the stock itself, is most exposed. A Monte Carlo half-width then shows which term dominates the total, and where the next unit of field or analytical effort belongs.</p>
+<p>The published record shows what is lost when the statistics are not used this way. In the REDD+ reports of 23 countries, activity data uncertainty appeared in 91% and biomass model uncertainty in 14% <span class="citation" data-cites="butler2024">(<a href="archive/references/references.html#ref-butler2024" role="doc-biblioref">Butler et al., 2024</a>, Table 1)</span>. <span class="citation" data-cites="chave2004">Chave et al. (<a href="archive/references/references.html#ref-chave2004" role="doc-biblioref">2004</a>)</span> had already found that “the most important source of error is currently related to the choice of the allometric model” (p.&nbsp;409), and TREES 3.0 leaves model and allometric errors out of its deduction <span class="citation" data-cites="art2026trees">(<a href="archive/references/references.html#ref-art2026trees" role="doc-biblioref">Architecture for REDD+ Transactions, 2026, p. 58</a>)</span>. Near Kisangani, Democratic Republic of the Congo, model choice made up 76% of the total error of 1 ha biomass estimates under equal model weights <span class="citation" data-cites="picard2015">(<a href="archive/references/references.html#ref-picard2015" role="doc-biblioref">Picard et al., 2015, p. 811</a>)</span>. The same error “became negligible” once the models were weighted by Bayesian model averaging (p.&nbsp;817).</p>
+<p>The book therefore quantifies every error term, including those a standard leaves out of its interval, and uses each to improve the estimate behind it. Emission estimates built that way support robust crediting, and robust crediting strengthens the market over the long term, which is the purpose of verification.</p>
+</section>
+<section id="chapter-outline" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="chapter-outline">Chapter Outline</h2>
+<p>The chapters follow the order of the calculation. The area and field measurement chapters establish where the project and its plots are, and how accurately. The classification and biomass chapters produce the activity data and the emission factors. The emissions, additionality and risk chapters build the baseline and monitored emissions, test the baseline, and map where the estimate or the stock is most exposed. The uncertainty chapter propagates every term by Monte Carlo simulation and applies the deductions of TREES, VMD0055 and ACR. The safeguards chapter closes with the rights and livelihoods of forest communities, and two appendices hold statistical primers and reproducibility notes. Registry clauses sit in marked verification blocks, and the methods read complete without them. Co-author contributions to individual chapters remain open and will be confirmed as the chapters develop.</p>
+<p>The book is written for operational use by practising foresters, inventory analysts and verifiers. Every method is demonstrated live, in R and Python code printed on the page beside its output. Each chunk runs on sample data held in the book’s GitHub repository, so a clone of the repository reproduces every result. A GitHub Codespaces configuration runs the same code in a browser, with nothing installed locally.</p>
+<p>Two public datasets carry the main demonstrations through every chapter. The first is NEON’s Soaproot Saddle site in the Sierra Nevada, California, measured on the ground in 2019 and burned by the Creek Fire in September 2020. It is worked as an improved forest management project under ACR’s methodology, with a wildfire reversal. The second is Rondonia, Brazil, with Sentinel-2 time series and labelled reference points for the forest cleared and burned in 2022. It is worked as an avoided unplanned deforestation case under VM0048 and TREES 3.0. Many smaller public datasets support single examples along the way. Both main cases start from the same evidence, a boundary and a set of coordinates, which is where the area chapter begins.</p>
 
 
+<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" data-line-spacing="2" role="list" style="display: none">
+<div id="ref-acr2024ifm" class="csl-entry" role="listitem">
+ACR. (2024). <em>Methodology for the quantification, monitoring, reporting and verification of greenhouse gas emission reductions and removals from improved forest management on non-federal u.s. Forestlands, version 2.1</em>. ACR.
+</div>
+<div id="ref-art2026trees" class="csl-entry" role="listitem">
+Architecture for REDD+ Transactions. (2026). <em>The <span>REDD+</span> environmental excellence standard (<span>TREES</span>), version 3.0</em>. ART Secretariat, Winrock International.
+</div>
+<div id="ref-badgley2022" class="csl-entry" role="listitem">
+Badgley, G., Chay, F., Chegwidden, O. S., Hamman, J. J., Freeman, J., &amp; Cullenward, D. (2022). California’s forest carbon offsets buffer pool is severely undercapitalized. <em>Frontiers in Forests and Global Change</em>, <em>5</em>, 930426. <a href="https://doi.org/10.3389/ffgc.2022.930426">https://doi.org/10.3389/ffgc.2022.930426</a>
+</div>
+<div id="ref-butler2024" class="csl-entry" role="listitem">
+Butler, B. J., Sass, E. M., Gamarra, J. G. P., Campbell, J. L., Wayson, C., Olguín, M., Carrillo, O., &amp; Yanai, R. D. (2024). Uncertainty in REDD+ carbon accounting: A survey of experts involved in REDD+ reporting. <em>Carbon Balance and Management</em>, <em>19</em>(1), 22. <a href="https://doi.org/10.1186/s13021-024-00267-z">https://doi.org/10.1186/s13021-024-00267-z</a>
+</div>
+<div id="ref-chave2004" class="csl-entry" role="listitem">
+Chave, J., Condit, R., Aguilar, S., Hernandez, A., Lao, S., &amp; Perez, R. (2004). Error propagation and scaling for tropical forest biomass estimates. <em>Philosophical Transactions of the Royal Society of London. Series B: Biological Sciences</em>, <em>359</em>(1443), 409–420. <a href="https://doi.org/10.1098/rstb.2003.1425">https://doi.org/10.1098/rstb.2003.1425</a>
+</div>
+<div id="ref-grassi2008" class="csl-entry" role="listitem">
+Grassi, G., Monni, S., Federici, S., Achard, F., &amp; Mollicone, D. (2008). Applying the conservativeness principle to REDD to deal with the uncertainties of the estimates. <em>Environmental Research Letters</em>, <em>3</em>(3), 035005. <a href="https://doi.org/10.1088/1748-9326/3/3/035005">https://doi.org/10.1088/1748-9326/3/3/035005</a>
+</div>
+<div id="ref-grassi2023" class="csl-entry" role="listitem">
+Grassi, G., Schwingshackl, C., Gasser, T., Houghton, R. A., Sitch, S., Canadell, J. G., Cescatti, A., Ciais, P., Federici, S., Friedlingstein, P., Kurz, W. A., Sanz Sanchez, M. J., Abad Viñas, R., Alkama, R., Bultan, S., Ceccherini, G., Falk, S., Kato, E., Kennedy, D., … Pongratz, J. (2023). Harmonising the land-use flux estimates of global models and national inventories for 2000–2020. <em>Earth System Science Data</em>, <em>15</em>(3), 1093–1114. <a href="https://doi.org/10.5194/essd-15-1093-2023">https://doi.org/10.5194/essd-15-1093-2023</a>
+</div>
+<div id="ref-ipcc2019refinement" class="csl-entry" role="listitem">
+IPCC. (2019). <em>2019 refinement to the 2006 IPCC guidelines for national greenhouse gas inventories, volume 4: Agriculture, forestry and other land use</em> (E. Calvo Buendia, K. Tanabe, A. Kranjc, J. Baasansuren, M. Fukuda, S. Ngarize, A. Osako, Y. Pyrozhenko, P. Shermanau, &amp; S. Federici, Eds.). IPCC.
+</div>
+<div id="ref-olofsson2014gpg" class="csl-entry" role="listitem">
+Olofsson, P., Foody, G. M., Herold, M., Stehman, S. V., Woodcock, C. E., &amp; Wulder, M. A. (2014). Good practices for estimating area and assessing accuracy of land change. <em>Remote Sensing of Environment</em>, <em>148</em>, 42–57. <a href="https://doi.org/10.1016/j.rse.2014.02.015">https://doi.org/10.1016/j.rse.2014.02.015</a>
+</div>
+<div id="ref-picard2015" class="csl-entry" role="listitem">
+Picard, N., Boyemba Bosela, F., &amp; Rossi, V. (2015). Reducing the error in biomass estimates strongly depends on model selection. <em>Annals of Forest Science</em>, <em>72</em>(6), 811–823. <a href="https://doi.org/10.1007/s13595-014-0434-9">https://doi.org/10.1007/s13595-014-0434-9</a>
+</div>
+<div id="ref-verra2024vmd0055" class="csl-entry" role="listitem">
+Verra. (2024). <em>VMD0055 estimation of emission reductions from avoiding unplanned deforestation, version 1.1</em> [VCS Module]. Verra.
+</div>
+</div>
+</section>
 </section>
 
 </main> <!-- /main -->
