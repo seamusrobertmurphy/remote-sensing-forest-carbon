@@ -272,7 +272,7 @@ window.Quarto = {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../A2-automation/markdowns/A2-automation.html" class="sidebar-item-text sidebar-link">
+  <a href="../../A2-reproducibility/markdowns/A2-reproducibility.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Reproducibility</span></span></a>
   </div>
 </li>
@@ -579,7 +579,7 @@ window.Quarto = {
 </section>
 <section id="tier-1-emissions" class="level3" data-number="5.1.9">
 <h3 data-number="5.1.9" class="anchored" data-anchor-id="tier-1-emissions"><span class="header-section-number">5.1.9</span> Tier 1 Emissions</h3>
-<p>The capstone joins the whole book: a time series detects a fire, the burned area is measured, and IPCC Tier 1 methods turn that area into an emission. The IPCC-wildfire-emissions workflow runs this chain from burn-area mapping through to emission factors, and the governing equation is the same one every fire inventory uses <span class="citation" data-cites="ipcc2006gl">(<a href="../../archive/references/references.html#ref-ipcc2006gl" role="doc-biblioref">IPCC, 2006</a>)</span>:</p>
+<p>The capstone joins the whole book: a time series detects a fire, the burned area is measured, and IPCC Tier 1 methods turn that area into an emission. This chain runs from burn-area mapping through to emission factors, and the governing equation is the same one every fire inventory uses <span class="citation" data-cites="ipcc2006gl">(<a href="../../archive/references/references.html#ref-ipcc2006gl" role="doc-biblioref">IPCC, 2006</a>)</span>:</p>
 <p><span class="math display">\[L_{fire} = A \times M_B \times C_f \times G_{ef} \times 10^{-3}\]</span></p>
 <p>where <span class="math inline">\(A\)</span> is burned area, <span class="math inline">\(M_B\)</span> the fuel biomass available, <span class="math inline">\(C_f\)</span> the combustion factor, and <span class="math inline">\(G_{ef}\)</span> the emission factor for the gas. With the burned area from the cube and IPCC default factors for temperate forest:</p>
 <p>The plot is temperate forest, so every factor must be drawn from the temperate rows of the guidelines. Mixing a tropical fuel load with an extratropical emission factor is a common and silent error, and it inflates the answer by more than a factor of two:</p>

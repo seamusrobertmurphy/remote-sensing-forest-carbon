@@ -272,7 +272,7 @@ window.Quarto = {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../A2-automation/markdowns/A2-automation.html" class="sidebar-item-text sidebar-link">
+  <a href="../../A2-reproducibility/markdowns/A2-reproducibility.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Reproducibility</span></span></a>
   </div>
 </li>
@@ -351,7 +351,7 @@ window.Quarto = {
 <p><span class="math display">\[AGB = a \, D^{\,b}\]</span></p>
 <p>with <span class="math inline">\(D\)</span> the diameter at breast height and <span class="math inline">\(b\)</span> typically between 2.3 and 2.6. Taking logarithms makes it linear and, more importantly, stabilises the variance, because absolute scatter grows with tree size while proportional scatter stays roughly constant:</p>
 <p><span class="math display">\[\ln(AGB) = \ln(a) + b\,\ln(D) + \varepsilon\]</span></p>
-<p>Fitting on that scale is standard practice, but it introduces a trap. Exponentiating a prediction from log space returns the median rather than the mean of the distribution, which systematically underestimates biomass. The correction is a multiplicative factor <span class="math inline">\(\exp(\hat{\sigma}^2/2)\)</span> <span class="citation" data-cites="baskerville1972">(<a href="../../archive/references/references.html#ref-baskerville1972" role="doc-biblioref">Baskerville, 1972</a>)</span>, and it is used throughout this book. The uncertainty chapter shows what it does to the error statistics.</p>
+<p>Fitting on that scale is standard practice, but it introduces a trap. Exponentiating a prediction from log space returns the median rather than the mean of the distribution, which systematically underestimates biomass. The correction is a multiplicative factor <span class="math inline">\(\exp(\hat{\sigma}^2/2)\)</span> <span class="citation" data-cites="baskerville1972">(<a href="../../archive/references/references.html#ref-baskerville1972" role="doc-biblioref">Baskerville, 1972</a>)</span>, and it is used throughout this book. The uncertainty chapter shows what it does to the error statistics. The <a href="../../A1-primers/markdowns/A1-primers.html">statistical primers appendix</a> shows the skew that makes the correction necessary.</p>
 </section>
 <section id="equation-selection" class="level3" data-number="4.1.3">
 <h3 data-number="4.1.3" class="anchored" data-anchor-id="equation-selection"><span class="header-section-number">4.1.3</span> Equation Selection</h3>

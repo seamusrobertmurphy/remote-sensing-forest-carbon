@@ -272,7 +272,7 @@ window.Quarto = {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../A2-automation/markdowns/A2-automation.html" class="sidebar-item-text sidebar-link">
+  <a href="../../A2-reproducibility/markdowns/A2-reproducibility.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Reproducibility</span></span></a>
   </div>
 </li>
@@ -356,7 +356,7 @@ window.Quarto = {
 </section>
 <section id="sampling-error" class="level2" data-number="8.3">
 <h2 data-number="8.3" class="anchored" data-anchor-id="sampling-error"><span class="header-section-number">8.3</span> Sampling Error</h2>
-<p>Divide the plot into quadrats and each becomes a sample of carbon density. The variation among them is the sampling uncertainty of the plot mean, summarised by the standard error and a confidence interval.</p>
+<p>Divide the plot into quadrats and each becomes a sample of carbon density. The variation among them is the sampling uncertainty of the plot mean, summarised by the standard error and a confidence interval. The <a href="../../A1-primers/markdowns/A1-primers.html">statistical primers appendix</a> sets out the difference between a standard deviation and a standard error.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>stems<span class="sc">$</span>quadrat <span class="ot">&lt;-</span> <span class="fu">paste</span>(<span class="fu">cut</span>(stems<span class="sc">$</span>gx, <span class="dv">8</span>), <span class="fu">cut</span>(stems<span class="sc">$</span>gy, <span class="dv">12</span>))</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>quadrat_area  <span class="ot">&lt;-</span> <span class="fl">25.6</span> <span class="sc">/</span> (<span class="dv">8</span> <span class="sc">*</span> <span class="dv">12</span>)                 <span class="co"># ha per quadrat (equal-area cut)</span></span>
@@ -567,7 +567,7 @@ window.Quarto = {
 </section>
 <section id="monte-carlo-propagation" class="level2" data-number="8.6">
 <h2 data-number="8.6" class="anchored" data-anchor-id="monte-carlo-propagation"><span class="header-section-number">8.6</span> Monte Carlo Propagation</h2>
-<p>Sampling error is only part of the story; the allometric model and the carbon fraction are uncertain too, and their errors compound. When error propagates through a non-linear function like <span class="math inline">\(a\,D^{b}\)</span>, the clean way to combine sources is Monte Carlo simulation: draw the uncertain inputs from their distributions many times, recompute the whole estimate each time, and read the spread of results <span class="citation" data-cites="ipcc2006gl">(<a href="../../archive/references/references.html#ref-ipcc2006gl" role="doc-biblioref">IPCC, 2006</a>)</span>.</p>
+<p>Sampling error is only part of the story; the allometric model and the carbon fraction are uncertain too, and their errors compound. When error propagates through a non-linear function like <span class="math inline">\(a\,D^{b}\)</span>, the clean way to combine sources is Monte Carlo simulation: draw the uncertain inputs from their distributions many times, recompute the whole estimate each time, and read the spread of results <span class="citation" data-cites="ipcc2006gl">(<a href="../../archive/references/references.html#ref-ipcc2006gl" role="doc-biblioref">IPCC, 2006</a>)</span>. The <a href="../../A1-primers/markdowns/A1-primers.html">statistical primers appendix</a> explains why combining relative errors in quadrature is a special case, and how many iterations the simulation needs.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">42</span>)</span>
 <span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>n_sim <span class="ot">&lt;-</span> <span class="dv">2000</span></span>
@@ -612,7 +612,7 @@ window.Quarto = {
 </section>
 <section id="area-adjusted-estimation" class="level2" data-number="8.8">
 <h2 data-number="8.8" class="anchored" data-anchor-id="area-adjusted-estimation"><span class="header-section-number">8.8</span> Area-Adjusted Estimation</h2>
-<p>The Bolivia land-cover work raises the same question for areas rather than carbon: a class area read straight off a map inherits the map’s classification errors, and good practice adjusts it and attaches a confidence interval <span class="citation" data-cites="olofsson2014gpg">(<a href="../../archive/references/references.html#ref-olofsson2014gpg" role="doc-biblioref">Olofsson et al., 2014</a>)</span>. This is the LULC counterpart of the carbon deduction, and it uses the confusion matrix from the disturbance chapter. We take mapped forest and non-forest areas and an error matrix, and compute the area-adjusted estimate:</p>
+<p>Land-cover mapping raises the same question for areas rather than carbon: a class area read straight off a map inherits the map’s classification errors, and good practice adjusts it and attaches a confidence interval <span class="citation" data-cites="olofsson2014gpg">(<a href="../../archive/references/references.html#ref-olofsson2014gpg" role="doc-biblioref">Olofsson et al., 2014</a>)</span>. This is the LULC counterpart of the carbon deduction, and it uses the confusion matrix from the disturbance chapter. We take mapped forest and non-forest areas and an error matrix, and compute the area-adjusted estimate:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>A    <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">forest =</span> <span class="dv">18000</span>, <span class="at">nonforest =</span> <span class="dv">7000</span>)      <span class="co"># mapped area, ha</span></span>
 <span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>Atot <span class="ot">&lt;-</span> <span class="fu">sum</span>(A); W <span class="ot">&lt;-</span> A <span class="sc">/</span> Atot</span>
@@ -634,7 +634,7 @@ window.Quarto = {
 <span id="cb17-18"><a href="#cb17-18" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; mapped_forest_ha.forest      adjusted_forest_ha         ci_halfwidth_ha </span></span>
 <span id="cb17-19"><a href="#cb17-19" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;                   18000                   17940                     893</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>The adjusted area differs from the mapped area because the map commits and omits forest at rates the reference sample reveals, and the confidence interval is the honest precision of the figure. A project that reports only the mapped area, with no adjustment and no interval, has reported a number no auditor can accept. The full Bolivia workflow applies this class by class across the national legend; the estimator is the one above.</p>
+<p>The adjusted area differs from the mapped area because the map commits and omits forest at rates the reference sample reveals, and the confidence interval is the honest precision of the figure. A project that reports only the mapped area, with no adjustment and no interval, has reported a number no auditor can accept. A national workflow applies this class by class across the national legend; the estimator is the one above.</p>
 </section>
 <section id="reported-and-adjusted" class="level2" data-number="8.9">
 <h2 data-number="8.9" class="anchored" data-anchor-id="reported-and-adjusted"><span class="header-section-number">8.9</span> Reported and Adjusted</h2>
