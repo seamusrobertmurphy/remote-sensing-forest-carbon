@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>5&nbsp; Emissions – Remote Sensing for Forest Carbon Accounting</title>
+<title>5&nbsp; Emissions – Remote Sensing of Forest Carbon Accounting</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -188,7 +188,7 @@ window.Quarto = {
   <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
     <div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
-      <a href="../../">Remote Sensing for Forest Carbon Accounting</a> 
+      <a href="../../">Remote Sensing of Forest Carbon Accounting</a> 
     </div>
       </div>
         <div class="mt-2 flex-shrink-0 align-items-center">
@@ -636,7 +636,7 @@ window.Quarto = {
 <p>The IPCC organises methods into three tiers, and the tier is a statement about where the numbers came from rather than about how sophisticated the arithmetic is <span class="citation" data-cites="ipcc2006gl">(<a href="../../archive/references/references.html#ref-ipcc2006gl" role="doc-biblioref">IPCC, 2006</a>)</span>.</p>
 <p>Tier 1 uses global or regional default factors published in the guidelines, applied through simple equations, with default assumptions about what happens after a land-use change. It requires no local measurement beyond the activity data. It is the fallback when nothing better exists, and its uncertainties are correspondingly wide.</p>
 <p>Tier 2 keeps the Tier 1 equations but substitutes country-specific or region-specific factors derived from local measurement. This is where most credible national inventories sit.</p>
-<p>Tier 3 replaces the equations themselves with models or direct measurement systems, calibrated and validated locally.</p>
+<p>Tier 3 replaces the equations themselves with models or direct measurement systems that are calibrated and validated locally.</p>
 <p>The tiers are not a quality ladder in the sense that Tier 1 is wrong. A well-applied Tier 1 estimate with an honest uncertainty is more defensible than a Tier 3 model whose calibration nobody can reproduce. What the tiers do determine is the size of the interval you must report, and therefore the deduction you must accept.</p>
 </section>
 <section id="default-factors" class="level3" data-number="5.2.3">
@@ -1023,11 +1023,11 @@ window.Quarto = {
 <section id="gain-loss-asymmetry" class="level3" data-number="5.2.6">
 <h3 data-number="5.2.6" class="anchored" data-anchor-id="gain-loss-asymmetry"><span class="header-section-number">5.2.6</span> Gain-Loss Asymmetry</h3>
 <p>Tier 1 does not treat gains and losses alike. Carbon <em>increases</em> are spread over the twenty-year transition; carbon <em>losses</em> from dead organic matter on conversion are assigned to a single year <span class="citation" data-cites="ipcc2019refinement">(<a href="../../archive/references/references.html#ref-ipcc2019refinement" role="doc-biblioref">IPCC, 2019, p. s.2.3.2</a>)</span>. That asymmetry is deliberate and conservative: it credits slowly and debits fast.</p>
-<p>It also has a practical consequence for anyone comparing a project’s numbers against an inventory. A project reporting a gain over five years captures a quarter of the eventual stock change, not all of it, and a project reporting a conversion loss books the whole thing at once. Two projects with identical biophysical outcomes and different timings will report very different annual figures, entirely legitimately.</p>
+<p>It also has a practical consequence for anyone comparing a project’s numbers against an inventory. A project reporting a gain over five years captures a quarter of the eventual stock change, not all of it, and a project reporting a conversion loss books the whole thing at once. Two projects with identical biophysical outcomes and different timings will legitimately report very different annual figures.</p>
 </section>
 <section id="uncertainty-propagation" class="level3" data-number="5.2.7">
 <h3 data-number="5.2.7" class="anchored" data-anchor-id="uncertainty-propagation"><span class="header-section-number">5.2.7</span> Uncertainty Propagation</h3>
-<p>Each factor in the chain carries its own uncertainty, and they combine. For independent terms entering a product, the proportional uncertainties combine in quadrature:</p>
+<p>Each factor in the chain carries its own uncertainty, and the uncertainties combine. For independent terms entering a product, the proportional uncertainties combine in quadrature:</p>
 <p><span class="math display">\[U_{total} = \sqrt{U_1^2 + U_2^2 + \dots + U_n^2}\]</span></p>
 <p>Take a silvopastoral project on a thousand hectares, with the uncertainty on each component taken from the guidelines and from the project’s own measurement:</p>
 <div class="cell">
@@ -1070,7 +1070,7 @@ window.Quarto = {
 <span id="cb24-6"><a href="#cb24-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;    71.1    70.7    64.6    33.3    70.5</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Eliminating the area uncertainty <em>entirely</em>, surveying every boundary to the centimetre and knowing the hectares exactly, moves total uncertainty from 71.2 per cent to 70.5. Eliminating the soil reference stock uncertainty moves it to 71.1.</p>
-<p>This is the most actionable result in the chapter, and it cuts against how carbon projects usually allocate effort. Spatial precision is visible, satisfying, and easy to procure. It is also, in a project of this shape, nearly worthless. The money belongs in the growth-rate measurement, which is unglamorous fieldwork on permanent plots, and which no improvement in imagery will ever substitute for.</p>
+<p>This is the most actionable result in the chapter, and it cuts against how carbon projects usually allocate effort. Spatial precision is visible, satisfying and easy to procure. In a project of this shape, it is also nearly worthless. The money belongs in the growth-rate measurement, which is unglamorous fieldwork on permanent plots, and which no improvement in imagery will ever substitute for.</p>
 <p>The general rule follows from the algebra: rank the terms by <span class="math inline">\(U_i^2\)</span>, and work down the list. A term contributing under one per cent of the variance cannot be worth measuring, however cheap, because the total will not move.</p>
 </section>
 <section id="cost-of-imprecision" class="level3" data-number="5.2.9">
@@ -1092,7 +1092,7 @@ window.Quarto = {
 <section id="double-counting" class="level5 unnumbered unlisted verification">
 <h5 class="unnumbered unlisted anchored" data-anchor-id="double-counting">Double Counting</h5>
 <p>The twenty-year transition creates a bookkeeping hazard that catches experienced practitioners. A parcel that changes management in year one is still accruing its stock change in year fifteen. If a second intervention is credited on the same parcel in year eight, part of the soil carbon response may be claimed twice: once against the first transition and once against the second.</p>
-<p>The rule is that stock change for a given parcel is computed against a single transition timeline, not per intervention. Where interventions overlap, the parcel carries one trajectory and the later activity is credited only for the increment beyond what the first would have delivered anyway.</p>
+<p>The rule is that stock change for a given parcel is computed against a single transition timeline and not for each intervention. Where interventions overlap, the parcel carries one trajectory and the later activity is credited only for the increment beyond what the first would have delivered anyway.</p>
 <p>Tracking this in practice means the parcel, not the project, is the accounting unit, and each parcel needs the date its transition clock started. Where activity data comes from wall-to-wall mapping rather than parcel records, that date may simply not exist, which is one of the strongest arguments for the transition matrices of IPCC Approach 3 over the aggregate statistics of Approach 1.</p>
 </section>
 <section id="registry-acceptance" class="level5 unnumbered unlisted verification">
@@ -1119,7 +1119,7 @@ window.Quarto = {
 <section id="baseline-accounting" class="level3" data-number="5.3.1">
 <h3 data-number="5.3.1" class="anchored" data-anchor-id="baseline-accounting"><span class="header-section-number">5.3.1</span> Baseline Accounting</h3>
 <p>Every chapter so far has measured something. This one does not, and that is the difficulty. A carbon credit is issued for the difference between what happened and what would have happened otherwise, and the second term is a counterfactual: a quantity that by construction cannot be observed, and against which the project’s performance is scored.</p>
-<p>The baseline is that counterfactual, expressed as a rate. It is the single most consequential number in a carbon project, because it multiplies through everything: a baseline set ten per cent too high issues ten per cent more credits for the same forest, indefinitely. It is also the number most exposed to the proponent’s discretion, since the proponent usually proposes it.</p>
+<p>The baseline is that counterfactual expressed as a rate. It is the single most consequential number in a carbon project, because it multiplies through everything: a baseline set ten per cent too high issues ten per cent more credits for the same forest for as long as the baseline stands. It is also the number most exposed to the proponent’s discretion, since the proponent usually proposes it.</p>
 <p>That combination, high leverage and unfalsifiability, explains almost every feature of how the standards handle baselines. Read the rules as a forecasting method and they look crude. Read them as anti-gaming devices and they are carefully built.</p>
 </section>
 <section id="baseline-and-forecast" class="level3" data-number="5.3.2">
@@ -1378,7 +1378,7 @@ window.Quarto = {
 <span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;       zone_rate allocated_total </span></span>
 <span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;              40              40</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>Only the risk surface is drawn, because the allocated surface is the same map multiplied by a constant: dividing by the sum and scaling to the zone rate changes the units, not the pattern. That is precisely what makes the allocation conserve the total, and the conservation is what makes it auditable. A verifier can sum the project allocations and check they do not exceed the jurisdictional rate. Without that constraint, projects in aggregate can be credited against more deforestation than the jurisdiction has.</p>
+<p>Only the risk surface is drawn, because the allocated surface is the same map multiplied by a constant: dividing by the sum and scaling to the zone rate changes the units and not the pattern. That is precisely what makes the allocation conserve the total, and the conservation is what makes it auditable. A verifier can sum the project allocations and check they do not exceed the jurisdictional rate. Without that constraint, projects in aggregate can be credited against more deforestation than the jurisdiction has.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a>project <span class="ot">&lt;-</span> xy[, <span class="dv">1</span>] <span class="sc">&lt;</span> <span class="fu">quantile</span>(xy[, <span class="dv">1</span>], <span class="fl">0.25</span>)       <span class="co"># a project on the high-risk edge</span></span>
 <span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">c</span>(<span class="at">project_share_of_area =</span> <span class="dv">100</span> <span class="sc">*</span> <span class="fu">mean</span>(project),</span>
@@ -1399,7 +1399,7 @@ window.Quarto = {
 <h5 class="unnumbered unlisted anchored" data-anchor-id="verifier-questions">Verifier Questions</h5>
 <p>Four questions, in the order they usually expose problems.</p>
 <p><em>Was the reference period fixed before the data were seen?</em> A window chosen after inspecting the series is a chosen result. Check the dates against the programme’s rules and against the project’s own earlier documents.</p>
-<p><em>Is the method the mandated one?</em> If a proponent has fitted a trend, modelled drivers, or applied a development adjustment, that is a departure requiring explicit permission, not an improvement.</p>
+<p><em>Is the method the mandated one?</em> If a proponent has fitted a trend, modelled drivers, or applied a development adjustment, that is a departure that requires explicit permission and is not an improvement.</p>
 <p><em>What uncertainty was carried, and which way did it push?</em> The historical estimate should be discounted, not merely reported with a caveat. Ask to see the sample design behind it.</p>
 <p><em>Does the allocation conserve the jurisdictional total?</em> Sum the allocations across all projects and leakage belts in the jurisdiction. If they exceed the jurisdictional rate, credits are being issued twice against the same deforestation.</p>
 <p>The recurring theme is that baseline review is mostly documentary rather than computational. The arithmetic is deliberately simple; what is under examination is whether the choices around it were constrained in advance.</p>

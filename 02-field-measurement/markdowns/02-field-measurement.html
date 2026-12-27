@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>2&nbsp; Field Measurement – Remote Sensing for Forest Carbon Accounting</title>
+<title>2&nbsp; Field Measurement – Remote Sensing of Forest Carbon Accounting</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -168,7 +168,7 @@ window.Quarto = {
   <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
     <div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
-      <a href="../../">Remote Sensing for Forest Carbon Accounting</a> 
+      <a href="../../">Remote Sensing of Forest Carbon Accounting</a> 
     </div>
       </div>
         <div class="mt-2 flex-shrink-0 align-items-center">
@@ -1242,7 +1242,7 @@ window.Quarto = {
 <h3 data-number="2.2.2" class="anchored" data-anchor-id="vertical-accuracy"><span class="header-section-number">2.2.2</span> Vertical Accuracy</h3>
 <p>Before any processing, ask what the product claims about itself. This is the first dataset in this book that can answer.</p>
 <p>Airborne lidar delivered through a national programme carries a stated quality level. The United States 3D Elevation Program grades its collections, and its Quality Level 1 specification requires an absolute vertical accuracy of 9.8 centimetres or better at 95 per cent confidence in open terrain, at a nominal point density of at least eight returns per square metre. Canada’s High Resolution Digital Elevation Model programme and New Zealand’s national elevation holdings publish comparable statements.</p>
-<p>Three words in that specification do the work. Absolute means against surveyed control, not against itself. In open terrain means the figure does not apply under canopy, which is where forestry works. And 95 per cent means one return in twenty is worse than the stated figure, by an unstated amount.</p>
+<p>Three terms in that specification matter. Absolute means measured against surveyed control and not against the survey itself. In open terrain means the figure does not apply under canopy, where forestry works. The 95 per cent level means that one return in twenty is worse than the stated figure by an unstated amount.</p>
 <p>The previous chapters argued that a dataset should state its realisation, its epoch and its accuracy. A national lidar collection does. Almost nothing else a forest carbon project touches does, and that contrast is worth noticing before the complaining starts about how difficult lidar is.</p>
 <p>Now turn the same question on the file this chapter actually runs on, because a chapter that tells you to interrogate a product and then does not interrogate its own is worth nothing.</p>
 <div class="cell">
@@ -1373,8 +1373,8 @@ window.Quarto = {
 <span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;    min_Z median_Z    max_Z </span></span>
 <span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;     0.00    14.08    32.07</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>A minimum of zero and a maximum near 32 metres is a canopy height distribution, not an elevation. An unnormalised cloud in this landscape would start somewhere above a thousand metres above sea level.</p>
-<p>The order of operations here cannot be reversed, and getting it wrong fails silently. Build a terrain model from a cloud that has already been normalised and you interpolate a surface through points whose ground is already at zero. The result is a flat plane. It is a valid raster, it has a coordinate reference system, it plots without complaint, and it is useless. Nothing errors, nothing warns, and every height computed against it is simply the height that was already there.</p>
+<p>A minimum of zero and a maximum near 32 metres describe a distribution of canopy heights and not of elevations. An unnormalised cloud in this landscape would start somewhere above a thousand metres above sea level.</p>
+<p>The order of operations here cannot be reversed, and getting it wrong fails silently. Build a terrain model from a cloud that has already been normalised and you interpolate a surface through points whose ground is already at zero. The result is a flat plane. It is a valid raster with a coordinate reference system that plots without complaint, and it is useless. Nothing errors, nothing warns, and every height computed against it is simply the height that was already there.</p>
 <p>That is the cheapest trap in this chapter and the one most often sprung, because a workflow assembled from fragments of other people’s scripts has no way of knowing which stage its input has already been through.</p>
 </section>
 <section id="canopy-height-models" class="level3" data-number="2.2.6">
@@ -1535,7 +1535,7 @@ window.Quarto = {
 </div>
 <p>Stem density ranges from 368 to 4,374 stems per hectare, a spread of 11.9-fold, on one cloud, with one canopy height model, and no field measurement involved anywhere. The choice of two coefficients moved the answer by more than an order of magnitude.</p>
 <p>That should be read alongside the allometry chapter, where five defensible published equations applied to the same eighty-four oaks returned totals spanning 4.75-fold. The window function is a larger lever than the allometric equation, and it receives a small fraction of the scrutiny.</p>
-<p>A fixed window, which is the simpler alternative, is no safer.</p>
+<p>The simpler alternative of a fixed window is no safer.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>fixed <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">window_m =</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">5</span>, <span class="dv">8</span>))</span>
 <span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a>fixed<span class="sc">$</span>stems_ha <span class="ot">&lt;-</span> <span class="fu">vapply</span>(fixed<span class="sc">$</span>window_m, <span class="cf">function</span>(w)</span>
@@ -1646,7 +1646,7 @@ window.Quarto = {
 <h3 data-number="2.2.9" class="anchored" data-anchor-id="area-based-inventory"><span class="header-section-number">2.2.9</span> Area-Based Inventory</h3>
 <p>The last section runs the argument backwards. Everything so far has used the sensor to describe the forest. This uses it to decide how much fieldwork the forest needs, and it is where the chapter hands over to plot design.</p>
 <p>The height variation hypothesis holds that structural variability, not just mean structure, carries ecological information. Its practical corollary in inventory is simpler. Where canopy height varies sharply over short distances, a fixed sampling intensity buys less precision than it does in a uniform stand, because each plot represents a more heterogeneous neighbourhood.</p>
-<p>Lidar measures that variability directly and cheaply, before anyone walks in.</p>
+<p>Lidar measures that variability directly and cheaply before any field crew enters the stand.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a>sd_h <span class="ot">&lt;-</span> <span class="fu">pixel_metrics</span>(las, <span class="sc">~</span><span class="fu">sd</span>(Z), <span class="at">res =</span> <span class="dv">20</span>)</span>
 <span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(sd_h) <span class="ot">&lt;-</span> <span class="st">"height_sd"</span></span>

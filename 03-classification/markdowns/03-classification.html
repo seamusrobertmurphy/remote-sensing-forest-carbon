@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>3&nbsp; Classification – Remote Sensing for Forest Carbon Accounting</title>
+<title>3&nbsp; Classification – Remote Sensing of Forest Carbon Accounting</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -188,7 +188,7 @@ window.Quarto = {
   <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
     <div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
-      <a href="../../">Remote Sensing for Forest Carbon Accounting</a> 
+      <a href="../../">Remote Sensing of Forest Carbon Accounting</a> 
     </div>
       </div>
         <div class="mt-2 flex-shrink-0 align-items-center">
@@ -689,7 +689,7 @@ window.Quarto = {
 </div>
 </div>
 <p>On the 620 test points, the Earth Engine map agreed with the reference label at 88.4% of points. The published map from <code>sitsdata</code>, read at the same points, agreed at 82.3%. The overall figures hide the weak classes. Mountainside forest reached a producer’s accuracy of only 0.161 in the Earth Engine map and 0.161 in the published map. The published map found only 0.265 of the burned clear cuts, against 0.796 for Earth Engine.</p>
-<p>These points cannot correct the mapped area. They were chosen per class, with 127 wetland points and 695 forest points, so they are not a probability sample of the state. Per-class accuracy from such a sample describes the points, not the map. An area estimate needs a fresh sample drawn at random within the map’s own classes, which the uncertainty chapter sets out.</p>
+<p>These points cannot correct the mapped area. They were chosen per class, with 127 wetland points and 695 forest points, so they are not a probability sample of the state. Per-class accuracy from such a sample describes the points and not the map. An area estimate needs a fresh sample drawn at random within the map’s own classes, which the uncertainty chapter sets out.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>mine <span class="ot">&lt;-</span> <span class="fu">rast</span>(map_file)</span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>theirs <span class="ot">&lt;-</span> <span class="fu">project</span>(pub, mine, <span class="at">method =</span> <span class="st">"near"</span>)</span>
@@ -880,7 +880,7 @@ window.Quarto = {
 <span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>low_in_unb <span class="ot">&lt;-</span> <span class="fu">round</span>(<span class="dv">100</span> <span class="sc">*</span> <span class="fu">mean</span>(low <span class="sc">&lt;=</span> <span class="fu">quantile</span>(unb, <span class="fl">0.95</span>)), <span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>The dNBR rose steadily from one MTBS class to the next, so the two products agree on the order of severity. They overlap at the low end. Of the cells MTBS called low severity, 28% had a dNBR no higher than the 95th percentile of the unburned to low class. That is the same weakness the Darkwoods fire results show in the reflectance section, where low severity was the class most often missed.</p>
-<p>MTBS is itself a classification of dNBR from Landsat, drawn by analysts, so this comparison checks one map against another. It shows agreement, not accuracy. Field plots at Soaproot Saddle, which the field measurement chapter uses, are the independent reference this case still needs.</p>
+<p>MTBS is itself a classification of dNBR from Landsat, drawn by analysts, so this comparison checks one map against another. It shows agreement and not accuracy. Field plots at Soaproot Saddle, which the field measurement chapter uses, are the independent reference this case still needs.</p>
 </section>
 </section>
 <section id="reflectance" class="level2" data-number="3.2">
@@ -1206,7 +1206,7 @@ window.Quarto = {
 </table>
 </div>
 </div>
-<p>Intact forest reflects 0.026 in the red and 0.296 in the near infrared, a ratio of 11.4. Cleared ground with bare soil reflects 0.079 and 0.261, a ratio of 3.3, because soil is brighter in the red and no canopy is left to scatter the near infrared. Open water reflects 0.102 in the red and 0.058 in the near infrared. Its near infrared sits <em>below</em> its red, because water absorbs near infrared almost completely. That inversion is why water takes negative values in every vegetation index, and why water is easy to map.</p>
+<p>Intact forest reflects 0.026 in the red and 0.296 in the near infrared, which gives a ratio of 11.4. Cleared ground with bare soil reflects 0.079 and 0.261, a ratio of 3.3, because soil is brighter in the red and no canopy is left to scatter the near infrared. Open water reflects 0.102 in the red and 0.058 in the near infrared. Its near infrared sits <em>below</em> its red, because water absorbs near infrared almost completely. That inversion is why water takes negative values in every vegetation index, and why water is easy to map.</p>
 <p>Across the rest of the table, the two shortwave infrared bands separate classes that the visible bands do not. Forest reflects 0.154 at 1,610 nanometres and clear-cut regrowth reflects 0.202, a gap of 0.048, while their red reflectances differ by only 0.012. The shortwave infrared is absorbed by liquid water, so it measures how wet the canopy is. A young regenerating stand holds less water than a closed mature one. The section on class separability turns this observation into the first result.</p>
 </section>
 <section id="reflectance-retrieval" class="level3" data-number="3.2.3">
@@ -1216,7 +1216,7 @@ window.Quarto = {
 <p>There is a second way the same number goes wrong, and it has nothing to do with physics.</p>
 <p>Sentinel-2 processing baseline 04.00 came into operation on 25 January 2022. Among other changes, it shifted the stored values by a constant carried in the metadata for each band. The shift lets a negative surface reflectance be stored instead of clipped to zero. Such values are physically impossible but statistically ordinary over dark water. From that date, the correct recovery is</p>
 <p><span class="math display">\[\rho = \frac{\mathrm{DN} + \mathrm{BOA\_ADD\_OFFSET}}{\mathrm{QUANTIFICATION\_VALUE}}\]</span></p>
-<p>and not <span class="math inline">\(\mathrm{DN} / 10000\)</span>. The offset is carried in the product metadata and is read, never assumed. Code written before 2022 and run afterwards subtracts nothing, and the result is large.</p>
+<p>and not <span class="math inline">\(\mathrm{DN} / 10000\)</span>. The offset is carried in the product metadata and is always read from it. Code written before 2022 and run afterwards subtracts nothing, and the result is large.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>dn <span class="ot">&lt;-</span> <span class="fu">rast</span>(<span class="st">"../data/rondonia_s2_2022-07-16.tif"</span>)</span>
 <span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a></span>
@@ -1637,7 +1637,7 @@ window.Quarto = {
 <span id="cb26-11"><a href="#cb26-11" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; change    -0.283 -0.034 -0.021 -0.188 -0.297 0.098</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Mean forest vegetation index falls by 0.283. The burn ratio, both of whose bands sit beyond 800 nanometres, moves 0.021. On identical ground, where nothing happened between the two dates, one index moved 13 times as far as the other.</p>
-<p>Compare that with the best threshold from the separability sweep. On the clear date, 16.6% of forest cells fall below the best threshold of 0.813. On the smoky date, 99.8% do.</p>
+<p>Compare that with the best threshold from the separability sweep. On the clear date, 16.6% of forest cells fall below the best threshold of 0.813. On the smoky date, 99.8% of forest cells fall below it.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">clear_date =</span> below_clear, <span class="at">smoky_date =</span> below_smoke)</span>
 <span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; clear_date smoky_date </span></span>
@@ -1650,7 +1650,7 @@ window.Quarto = {
 <span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;      july september    change </span></span>
 <span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;     0.536     0.634     0.098</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>It moved the wrong way, rising 0.098 on forest. The correction was calibrated for a modest amount of haze, and under heavy smoke a large blue value drives the denominator down and inflates the whole ratio. Used outside the range it was built for, the correction adds an error instead of removing one, and nothing in the output flags it.</p>
+<p>It moved in the wrong direction and rose by 0.098 on forest. The correction was calibrated for a modest amount of haze, and under heavy smoke a large blue value drives the denominator down and inflates the whole ratio. Used outside the range it was built for, the correction adds an error instead of removing one, and nothing in the output flags it.</p>
 <p>The operational answer to all of this is masking cloud and haze and then compositing over a window of dates, which the case studies above apply. Before any compositing, know which bands an index uses. The state of the atmosphere conditions the value in the same way the cell size does. The number describes the ground and the column of air above it, and the retrieval is the attempt to tell those two apart.</p>
 </section>
 <section id="disturbance-signatures" class="level3" data-number="3.2.8">
@@ -1675,7 +1675,7 @@ window.Quarto = {
 </div>
 <div class="callout-body-container callout-body">
 <p>One cell in five is fine for mapping where an outbreak is. It is not fine for a project claiming payment on the difference between two years. A 20% false alarm rate on the disturbed class is comparable in size to the change many projects try to detect. The error and the signal are then the same size, and no later accounting separates them.</p>
-<p>This is why registries ask for per-class accuracy figures, not a single number. A submission reporting only overall accuracy is incomplete.</p>
+<p>This is why registries ask for per-class accuracy figures instead of a single number. A submission reporting only overall accuracy is incomplete.</p>
 </div>
 </div>
 </section>
@@ -1685,7 +1685,7 @@ window.Quarto = {
 <p>Murphy et al.&nbsp;tested five candidate indices against 94 burn plots. Nine were field plots established immediately after the fire in 2015 and resampled in 2020, and 85 were scored from aerial photographs. Every plot was rated with a composite burn index, a field protocol that scores fire effects across four layers. The layers are the substrate, the ground shrubs, the understorey and the overstorey. Scores run from 0.00 to 10.00, with below 2.50 counted as no change and above 7.50 as high severity. The burn ratio had the strongest relationship with those field scores, explaining 0.879 of the variance where the next best index explained 0.584.</p>
 <p>Its classification reached an overall accuracy of 0.872 and a kappa of 0.792, the best figures in the study. The per-class errors tell a different story. On the high severity class, the burn ratio missed 4%. On the low severity class, it missed 55%, and 22% of the cells it called low severity were something else.</p>
 <p>The headline figure of 0.872 is carried almost entirely by the easy classes, the unburned ground and the severe burns. It conceals a class the index can barely see. Low severity fire is where more than half the events are. It is also where an index built on canopy water has the least to work with. A fire that scorches the understorey and leaves the canopy standing changes little of what the sensor measures. An overall accuracy is an average over classes weighted by how common they are, so it rewards a classifier for getting the easy majority right. Read the per-class errors first and the overall accuracy last.</p>
-<p>One detail of the field design concerns support, not fire ecology. Plots were placed at the centre of areas of relatively uniform disturbance within a four-cell Landsat quadrant of 60 by 60 metres. Where severity classes were mixed, a minimum plot diameter of 20 metres and a minimum spacing of 45 metres between classes were enforced. The plot was sized to the sensor’s support, not to the ecology. That was the correct decision, and a project report should record it.</p>
+<p>One detail of the field design concerns support and not fire ecology. Plots were placed at the centre of areas of relatively uniform disturbance within a four-cell Landsat quadrant of 60 by 60 metres. Where severity classes were mixed, a minimum plot diameter of 20 metres and a minimum spacing of 45 metres between classes were enforced. The plot was sized to the sensor’s support, not to the ecology. That was the correct decision, and a project report should record it.</p>
 </section>
 </section>
 <section id="conclusions" class="level3" data-number="3.2.9">
@@ -1694,7 +1694,7 @@ window.Quarto = {
 <p>Three results from this scene support that. First, choosing the band pair by the physics of the difference matters more than choosing the index by convention. In separating forest from regrowth, the burn ratio beat the vegetation index by 0.084 in balanced accuracy. Second, an uncorrected atmosphere moves a visible-band index 13 times as far as an infrared one, far enough to reclassify an entire forest without an error being raised. Third, a processing convention that changed on a stated date moves the same index by 0.322 if the metadata is not read.</p>
 <p>A fourth result comes from the section on disturbance. The burn ratio reached an overall accuracy of 0.872 in the Selkirk Mountains and still missed 55% of the low severity class. An accuracy figure quoted without its per-class errors only summarises which classes were common.</p>
 <p>None of these errors is exotic. All of them arise in the first steps of an ordinary workflow, and they survive to its end.</p>
-<p>One limit applies to the first of the four. The forest and regrowth labels in this scene came from a classifier, not from the ground. The separability figures therefore compare indices against a common reference, not against truth. That is enough to rank them, but not to certify either. The case studies above test classifications against reference points, and the uncertainty chapter sets out what a reported interval needs.</p>
+<p>One limit applies to the first of the four. The forest and regrowth labels in this scene came from a classifier and not from field observation. The separability figures therefore compare indices against a common reference and not against ground truth. That is enough to rank them, but not to certify either. The case studies above test classifications against reference points, and the uncertainty chapter sets out what a reported interval needs.</p>
 </section>
 <section id="exercises" class="level3" data-number="3.2.10">
 <h3 data-number="3.2.10" class="anchored" data-anchor-id="exercises"><span class="header-section-number">3.2.10</span> Exercises</h3>
@@ -1818,7 +1818,7 @@ window.Quarto = {
 </div>
 </div>
 <p>The overall accuracy is 97%, which in a project report would look like a finished job. The class-level figures disagree. The map catches only 44% of the real regrowth. Overall accuracy is dominated by forest, which is 80% of the scene and easy to classify, so it says almost nothing about the class that matters.</p>
-<p>This is why the standards require class-level accuracies, not an overall figure. They also require both user’s and producer’s accuracy to clear the threshold. A common, easy class can always inflate a single number.</p>
+<p>This is why the standards require class-level accuracies instead of an overall figure. They also require both user’s and producer’s accuracy to clear the threshold. A common, easy class can always inflate a single number.</p>
 </section>
 <section id="limits-of-reweighting" class="level3" data-number="3.3.5">
 <h3 data-number="3.3.5" class="anchored" data-anchor-id="limits-of-reweighting"><span class="header-section-number">3.3.5</span> Limits of Reweighting</h3>
@@ -1966,7 +1966,7 @@ window.Quarto = {
 </section>
 <section id="operational-stack" class="level5 unnumbered unlisted verification">
 <h5 class="unnumbered unlisted anchored" data-anchor-id="operational-stack">Operational Stack</h5>
-<p>Production activity data work is rarely done with a raster and a random forest in memory. The <code>sits</code> package organises satellite time series into regularised data cubes and runs classification over them, with the training-sample tooling that large multi-class problems need <span class="citation" data-cites="simoes2021sits">(<a href="../../archive/references/references.html#ref-simoes2021sits" role="doc-biblioref">Simões et al., 2021</a>)</span>. The code below outlines that workflow and is not run here. The Creek Fire case study runs its first steps, the cube and the regularisation, on real data.</p>
+<p>Production activity data work is rarely done with a raster and a random forest in memory. The <code>sits</code> package organises satellite time series into regularised data cubes and runs classification over them, with the training-sample tooling that large multi-class problems need <span class="citation" data-cites="simoes2021sits">(<a href="../../archive/references/references.html#ref-simoes2021sits" role="doc-biblioref">Simões et al., 2021</a>)</span>. The code below outlines that workflow and is not run here. The Creek Fire case study runs the cube and regularisation steps on real data.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(sits)</span>
 <span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a></span>

@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>7&nbsp; Risk – Remote Sensing for Forest Carbon Accounting</title>
+<title>7&nbsp; Risk – Remote Sensing of Forest Carbon Accounting</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -168,7 +168,7 @@ window.Quarto = {
   <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
     <div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
-      <a href="../../">Remote Sensing for Forest Carbon Accounting</a> 
+      <a href="../../">Remote Sensing of Forest Carbon Accounting</a> 
     </div>
       </div>
         <div class="mt-2 flex-shrink-0 align-items-center">
@@ -389,7 +389,7 @@ window.Quarto = {
 </tr>
 </tbody>
 </table>
-<p>These are defaults, not constants. Treating them as constants is the most common failure in disturbance screening, and the way to see why is to measure what a threshold actually catches.</p>
+<p>These are defaults and not constants. Treating them as constants is the most common failure in disturbance screening, and the way to see why is to measure what a threshold actually catches.</p>
 <section id="class-separability" class="level3" data-number="7.3.1">
 <h3 data-number="7.3.1" class="anchored" data-anchor-id="class-separability"><span class="header-section-number">7.3.1</span> Class Separability</h3>
 <p>The land-cover map labels each pixel, so the NDVI distribution of each class can be read directly. This is the empirical basis a threshold ought to rest on:</p>
@@ -589,7 +589,7 @@ window.Quarto = {
 <h2 data-number="7.4" class="anchored" data-anchor-id="composite-construction"><span class="header-section-number">7.4</span> Composite Construction</h2>
 <p>The threshold problem is downstream of a compositing problem, and three practical rules do more for accuracy than any amount of threshold tuning.</p>
 <p>Use enough scenes. A five-day revisit over a two-month window yields eight or more cloud-filtered observations per pixel, and a median composite is unstable below about four.</p>
-<p>Choose the season for the question. Composites built in the dormant or senescent season carry a canopy that is naturally dry and naturally less green, which inflates dNDMI enormously. In one verification the default moisture breaks applied to an October to December composite flagged 38 per cent of the project area as disturbed; rebuilding the same analysis on a July to September window collapsed that to 4 per cent, all of it co-located with reported beetle survey polygons. The 34-point difference was seasonal phenology, not disturbance.</p>
+<p>Choose the season for the question. Composites built in the dormant or senescent season carry a canopy that is naturally dry and naturally less green, which inflates dNDMI enormously. In one verification the default moisture breaks applied to an October to December composite flagged 38 per cent of the project area as disturbed; rebuilding the same analysis on a July to September window collapsed that to 4 per cent, all of it co-located with reported beetle survey polygons. The 34-point difference was seasonal phenology and not disturbance.</p>
 <p>Watch the processing baseline. Sentinel-2 surface reflectance carries a digital number offset introduced in January 2022. Mixing scenes across that boundary without harmonising propagates a spurious index difference of around 0.04 across the entire project area, which is a third of the way to the low severity break before any real change has occurred.</p>
 </section>
 <section id="agent-attribution" class="level2" data-number="7.5">
@@ -758,7 +758,7 @@ window.Quarto = {
 </section>
 <section id="risk-allocation" class="level3" data-number="7.6.2">
 <h3 data-number="7.6.2" class="anchored" data-anchor-id="risk-allocation"><span class="header-section-number">7.6.2</span> Risk Allocation</h3>
-<p>The risk surface is relative, not absolute. It becomes a baseline only when a quantity of expected loss is distributed across it. The allocation rule assigns each pixel a share of its zone’s expected annual loss in proportion to its own risk:</p>
+<p>The risk surface is relative and not absolute. It becomes a baseline only when a quantity of expected loss is distributed across it. The allocation rule assigns each pixel a share of its zone’s expected annual loss in proportion to its own risk:</p>
 <p><span class="math display">\[\text{AllocatedLoss}_{\text{pixel}}
 = \frac{\text{risk}_{\text{pixel}}}{\sum \text{risk}_{\text{zone}}}
 \times \text{AnnualLoss}_{\text{zone}}\]</span></p>

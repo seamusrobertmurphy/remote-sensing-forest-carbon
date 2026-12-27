@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>1&nbsp; Area – Remote Sensing for Forest Carbon Accounting</title>
+<title>1&nbsp; Area – Remote Sensing of Forest Carbon Accounting</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -139,7 +139,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
     <div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
-      <a href="../../">Remote Sensing for Forest Carbon Accounting</a> 
+      <a href="../../">Remote Sensing of Forest Carbon Accounting</a> 
     </div>
       </div>
         <div class="mt-2 flex-shrink-0 align-items-center">
@@ -510,7 +510,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h2 data-number="1.5" class="anchored" data-anchor-id="transformation-provenance"><span class="header-section-number">1.5</span> Transformation Provenance</h2>
 <p>These two words are used interchangeably in speech and they name completely different operations. ISO 19111:2019 draws the line precisely, and it is the most useful distinction in this chapter.</p>
 <p>A conversion changes the coordinate system and not the datum. Latitude and longitude on WGS 84 to Universal Transverse Mercator zone 17 north on WGS 84 is a conversion. It is defined by an exact formula, it reverses to the limits of floating point arithmetic, and it has no uncertainty of its own. Nothing moves on the ground.</p>
-<p>A transformation changes the datum. The Canadian realisation of the North American Datum of 1983 to WGS 84 realisation G1762 is a transformation. It is estimated from observations, so it carries a published accuracy. It is not unique, so several valid transformations exist between the same pair of datums and they give different answers. It often depends on a grid shift file, an external data product with its own version. Things move on the ground, by metres. Both are <em>coordinate operations</em> when you need one word for the pair.</p>
+<p>A transformation changes the datum. The Canadian realisation of the North American Datum of 1983 to WGS 84 realisation G1762 is a transformation. It is estimated from observations, so it carries a published accuracy. It is not unique, so several valid transformations exist between the same pair of datums and they give different answers. It often depends on a grid shift file, an external data product with its own version. The choice among them moves positions on the ground by metres. Both are <em>coordinate operations</em> when you need one word for the pair.</p>
 <p>The practical test is one line. <strong>If the operation has an accuracy figure attached it is a transformation, and you must record which one you used. If it does not, it is a conversion, and it is not your problem.</strong></p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co"># A hundred stems is enough, and st_distance needs by_element or it builds</span></span>
@@ -531,7 +531,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb8-16"><a href="#cb8-16" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; conversion_roundtrip_m transformation_shift_m </span></span>
 <span id="cb8-17"><a href="#cb8-17" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;                      0                      0</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>The conversion round-trip loses 2e-09 metres, which is floating point noise. Whether the transformation moved anything depends on which operation the software chose, and that is the question to ask. Not whether one was used, but which one.</p>
+<p>The conversion round-trip loses 2e-09 metres, which is floating point noise. Whether the transformation moved anything depends on which operation the software chose. The question to ask is which transformation was used.</p>
 </section>
 <section id="projection-distortion" class="level2" data-number="1.6">
 <h2 data-number="1.6" class="anchored" data-anchor-id="projection-distortion"><span class="header-section-number">1.6</span> Projection Distortion</h2>
@@ -665,7 +665,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </div>
-<p>The two zones differ by 0.0035 hectares, which is nothing. A block sitting on the boundary is three degrees from both central meridians at once, so both projections stretch it by the same amount. Choosing the zone is a red herring. What matters is how far you are from whichever central meridian you picked, which is what the sweep above measures.</p>
+<p>The difference between the two zones is 0.0035 hectares and is negligible. A block sitting on the boundary is three degrees from both central meridians at once, so both projections stretch it by the same amount. Choosing the zone is a red herring. What matters is how far you are from whichever central meridian you picked, which is what the sweep above measures.</p>
 <p>Note the last row as well. The equal-area projection reproduces the geodesic area to three decimal places, because preserving area is the property it was built to preserve and the property Universal Transverse Mercator gave away.</p>
 </div>
 </div>
@@ -756,7 +756,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="geoid-and-ellipsoid" class="level2" data-number="1.9">
 <h2 data-number="1.9" class="anchored" data-anchor-id="geoid-and-ellipsoid"><span class="header-section-number">1.9</span> Geoid and Ellipsoid</h2>
-<p>Everything above reduces to three rules, stated last because they are conclusions. Globe for geometry, ellipsoid for measurement, plane for pictures.</p>
+<p>Everything above reduces to three rules. Geometry is computed on the globe, measurements are made on the ellipsoid and maps are drawn on the plane.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>hull <span class="ot">&lt;-</span> <span class="fu">st_convex_hull</span>(<span class="fu">st_union</span>(stems))</span>
 <span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a></span>
