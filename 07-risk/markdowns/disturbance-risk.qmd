@@ -77,7 +77,7 @@ practice, are these:
 | dNDMI | 0.15 to 0.30 | 0.30 to 0.45 | above 0.45 |
 | dNBR | 0.10 to 0.27 | 0.27 to 0.44 | above 0.44 |
 
-These are defaults, not constants. Treating them as constants is the most
+These are defaults and not constants. Treating them as constants is the most
 common failure in disturbance screening, and the way to see why is to measure
 what a threshold actually catches.
 
@@ -190,7 +190,7 @@ inflates dNDMI enormously. In one verification the default moisture breaks
 applied to an October to December composite flagged 38 per cent of the project
 area as disturbed; rebuilding the same analysis on a July to September window
 collapsed that to 4 per cent, all of it co-located with reported beetle survey
-polygons. The 34-point difference was seasonal phenology, not disturbance.
+polygons. The 34-point difference was seasonal phenology and not disturbance.
 
 Watch the processing baseline. Sentinel-2 surface reflectance carries a digital
 number offset introduced in January 2022. Mixing scenes across that boundary
@@ -335,7 +335,7 @@ plot(risk, col = hcl.colors(50, "Inferno"), mar = c(2, 2, 2, 4))
 
 ### Risk Allocation
 
-The risk surface is relative, not absolute. It becomes a baseline only when a
+The risk surface is relative and not absolute. It becomes a baseline only when a
 quantity of expected loss is distributed across it. The allocation rule assigns
 each pixel a share of its zone's expected annual loss in proportion to its own
 risk:

@@ -18,7 +18,7 @@ Tier 1 uses global or regional default factors published in the guidelines, appl
 
 Tier 2 keeps the Tier 1 equations but substitutes country-specific or region-specific factors derived from local measurement. This is where most credible national inventories sit.
 
-Tier 3 replaces the equations themselves with models or direct measurement systems, calibrated and validated locally.
+Tier 3 replaces the equations themselves with models or direct measurement systems that are calibrated and validated locally.
 
 The tiers are not a quality ladder in the sense that Tier 1 is wrong. A well-applied Tier 1 estimate with an honest uncertainty is more defensible than a Tier 3 model whose calibration nobody can reproduce. What the tiers do determine is the size of the interval you must report, and therefore the deduction you must accept.
 
@@ -212,11 +212,11 @@ The chain matters more than any single link. Three multiplicative factors mean t
 
 Tier 1 does not treat gains and losses alike. Carbon *increases* are spread over the twenty-year transition; carbon *losses* from dead organic matter on conversion are assigned to a single year [@ipcc2019refinement, s.2.3.2]. That asymmetry is deliberate and conservative: it credits slowly and debits fast.
 
-It also has a practical consequence for anyone comparing a project's numbers against an inventory. A project reporting a gain over five years captures a quarter of the eventual stock change, not all of it, and a project reporting a conversion loss books the whole thing at once. Two projects with identical biophysical outcomes and different timings will report very different annual figures, entirely legitimately.
+It also has a practical consequence for anyone comparing a project's numbers against an inventory. A project reporting a gain over five years captures a quarter of the eventual stock change, not all of it, and a project reporting a conversion loss books the whole thing at once. Two projects with identical biophysical outcomes and different timings will legitimately report very different annual figures.
 
 ### Uncertainty Propagation
 
-Each factor in the chain carries its own uncertainty, and they combine. For independent terms entering a product, the proportional uncertainties combine in quadrature:
+Each factor in the chain carries its own uncertainty, and the uncertainties combine. For independent terms entering a product, the proportional uncertainties combine in quadrature:
 
 $$U_{total} = \sqrt{U_1^2 + U_2^2 + \dots + U_n^2}$$
 
@@ -263,7 +263,7 @@ sapply(names(u), function(k) {
 
 Eliminating the area uncertainty *entirely*, surveying every boundary to the centimetre and knowing the hectares exactly, moves total uncertainty from 71.2 per cent to 70.5. Eliminating the soil reference stock uncertainty moves it to 71.1.
 
-This is the most actionable result in the chapter, and it cuts against how carbon projects usually allocate effort. Spatial precision is visible, satisfying, and easy to procure. It is also, in a project of this shape, nearly worthless. The money belongs in the growth-rate measurement, which is unglamorous fieldwork on permanent plots, and which no improvement in imagery will ever substitute for.
+This is the most actionable result in the chapter, and it cuts against how carbon projects usually allocate effort. Spatial precision is visible, satisfying and easy to procure. In a project of this shape, it is also nearly worthless. The money belongs in the growth-rate measurement, which is unglamorous fieldwork on permanent plots, and which no improvement in imagery will ever substitute for.
 
 The general rule follows from the algebra: rank the terms by $U_i^2$, and work down the list. A term contributing under one per cent of the variance cannot be worth measuring, however cheap, because the total will not move.
 
@@ -295,7 +295,7 @@ parcel in year eight, part of the soil carbon response may be claimed twice:
 once against the first transition and once against the second.
 
 The rule is that stock change for a given parcel is computed against a single
-transition timeline, not per intervention. Where interventions overlap, the
+transition timeline and not for each intervention. Where interventions overlap, the
 parcel carries one trajectory and the later activity is credited only for the
 increment beyond what the first would have delivered anyway.
 

@@ -35,7 +35,7 @@ knitr::kable(head(eq[, c("equation_taxa", "equation_allometry",
                          "dbh_min_cm", "dbh_max_cm", "sample_size")], 5))
 ```
 
-Four questions decide it. Does the equation match the taxon, at species or at least genus level? Was it fitted in a comparable environment, since the same species allocates biomass differently in a dense stand than an open one? How many trees was it fitted on? And, most neglected, over what diameter range?
+Four questions decide it. Does the equation match the taxon, at species or at least genus level? Was it fitted in a comparable environment, since the same species allocates biomass differently in a dense stand than an open one? How many trees was it fitted on? Over what diameter range was it fitted? That fourth question is the one most often neglected.
 
 ```{r}
 summary(eq$sample_size)
@@ -66,7 +66,7 @@ round(carbon_ha, 2)
 
 Expressed as carbon density, the choice moves the answer from 0.38 to 1.79 MgC per hectare. If that were a crediting claim, four fifths of it would be a modelling decision.
 
-Not all five are equally defensible, and that is the point rather than an objection. The pantropical equations were fitted on tropical moist forest and applied here to a temperate oak stand, which is precisely the kind of extension that looks harmless in code and is indefensible in review. Knowing that requires reading the equation's provenance, not its coefficients.
+Not all five are equally defensible, and that is the point rather than an objection. The pantropical equations were fitted on tropical moist forest and applied here to a temperate oak stand, which is precisely the kind of extension that looks harmless in code and is indefensible in review. Knowing that requires reading the equation's provenance and not only its coefficients.
 
 ```{r}
 plot(q$dbh, q$agb_species, log = "xy", pch = 19, cex = 0.6, col = "#2f5d4e",

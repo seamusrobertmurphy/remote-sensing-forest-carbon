@@ -142,7 +142,7 @@ s_red <- g("Clear cut, bare soil", "B04"); s_nir <- g("Clear cut, bare soil", "B
 w_red <- g("Water", "B04");   w_nir <- g("Water", "B08")
 ```
 Intact forest reflects `r round(f_red, 3)` in the red and `r round(f_nir, 3)` in
-the near infrared, a ratio of `r round(f_nir / f_red, 1)`. Cleared ground with
+the near infrared, which gives a ratio of `r round(f_nir / f_red, 1)`. Cleared ground with
 bare soil reflects `r round(s_red, 3)` and `r round(s_nir, 3)`, a ratio of
 `r round(s_nir / s_red, 1)`, because soil is brighter in the red and no canopy
 is left to scatter the near infrared. Open water reflects `r round(w_red, 3)` in
@@ -190,8 +190,7 @@ statistically ordinary over dark water. From that date, the correct recovery is
 
 $$\rho = \frac{\mathrm{DN} + \mathrm{BOA\_ADD\_OFFSET}}{\mathrm{QUANTIFICATION\_VALUE}}$$
 
-and not $\mathrm{DN} / 10000$. The offset is carried in the product metadata and
-is read, never assumed. Code written before 2022 and run afterwards subtracts
+and not $\mathrm{DN} / 10000$. The offset is carried in the product metadata and is always read from it. Code written before 2022 and run afterwards subtracts
 nothing, and the result is large.
 
 ```{r offset}
@@ -506,7 +505,7 @@ ground, where nothing happened between the two dates, one index moved
 
 Compare that with the best threshold from the separability sweep. On the clear
 date, `r below_clear`% of forest cells fall below the best threshold of `r tv`.
-On the smoky date, `r below_smoke`% do.
+On the smoky date, `r below_smoke`% of forest cells fall below it.
 
 ```{r threshold-collapse}
 c(clear_date = below_clear, smoky_date = below_smoke)
@@ -522,7 +521,7 @@ term, with a coefficient of -7.5, is there to subtract the haze.
 ```{r evi-failure}
 round(shift[, "EVI"], 3)
 ```
-It moved the wrong way, rising `r round(shift["change","EVI"], 3)` on forest.
+It moved in the wrong direction and rose by `r round(shift["change","EVI"], 3)` on forest.
 The correction was calibrated for a modest amount of haze, and under heavy smoke
 a large blue value drives the denominator down and inflates the whole ratio.
 Used outside the range it was built for, the correction adds an error instead of
@@ -595,7 +594,7 @@ rate on the disturbed class is comparable in size to the change many projects
 try to detect. The error and the signal are then the same size, and no later
 accounting separates them.
 
-This is why registries ask for per-class accuracy figures, not a single number.
+This is why registries ask for per-class accuracy figures instead of a single number.
 A submission reporting only overall accuracy is incomplete.
 :::
 
@@ -630,7 +629,7 @@ measures. An overall accuracy is an average over classes weighted by how common
 they are, so it rewards a classifier for getting the easy majority right. Read
 the per-class errors first and the overall accuracy last.
 
-One detail of the field design concerns support, not fire ecology. Plots were
+One detail of the field design concerns support and not fire ecology. Plots were
 placed at the centre of areas of relatively uniform disturbance within a
 four-cell Landsat quadrant of 60 by 60 metres. Where severity classes were
 mixed, a minimum plot diameter of 20 metres and a minimum spacing of 45 metres
@@ -664,8 +663,7 @@ None of these errors is exotic. All of them arise in the first steps of an
 ordinary workflow, and they survive to its end.
 
 One limit applies to the first of the four. The forest and regrowth labels in
-this scene came from a classifier, not from the ground. The separability figures
-therefore compare indices against a common reference, not against truth. That is
+this scene came from a classifier and not from field observation. The separability figures therefore compare indices against a common reference and not against ground truth. That is
 enough to rank them, but not to certify either. The case studies above test
 classifications against reference points, and the uncertainty chapter sets out
 what a reported interval needs.

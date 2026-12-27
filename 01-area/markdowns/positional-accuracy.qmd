@@ -257,7 +257,7 @@ American Datum of 1983 to WGS 84 realisation G1762 is a transformation. It is
 estimated from observations, so it carries a published accuracy. It is not
 unique, so several valid transformations exist between the same pair of datums
 and they give different answers. It often depends on a grid shift file, an
-external data product with its own version. Things move on the ground, by metres.
+external data product with its own version. The choice among them moves positions on the ground by metres.
 Both are *coordinate operations* when you need one word for the pair.
 
 The practical test is one line. **If the operation has an accuracy figure
@@ -286,8 +286,7 @@ cm <- as.numeric(conv_max_m); tm <- as.numeric(trans_max_m)
 ```
 The conversion round-trip loses `r format(signif(cm, 2), scientific = TRUE)`
 metres, which is floating point noise. Whether the transformation moved anything
-depends on which operation the software chose, and that is the question to ask.
-Not whether one was used, but which one.
+depends on which operation the software chose. The question to ask is which transformation was used.
 
 ## Projection Distortion
 
@@ -376,7 +375,7 @@ data.frame(basis = c("geodesic on the ellipsoid", "UTM zone 9N",
 z_gap <- abs(z9 - z10)
 ```
 
-The two zones differ by `r signif(z_gap, 2)` hectares, which is nothing. A block
+The difference between the two zones is `r signif(z_gap, 2)` hectares and is negligible. A block
 sitting on the boundary is three degrees from both central meridians at once, so
 both projections stretch it by the same amount. Choosing the zone is a red
 herring. What matters is how far you are from whichever central meridian you
@@ -541,8 +540,7 @@ criteria rather than in an email as requests.
 
 ## Geoid and Ellipsoid
 
-Everything above reduces to three rules, stated last because they are
-conclusions. Globe for geometry, ellipsoid for measurement, plane for pictures.
+Everything above reduces to three rules. Geometry is computed on the globe, measurements are made on the ellipsoid and maps are drawn on the plane.
 
 ```{r three-surfaces}
 hull <- st_convex_hull(st_union(stems))

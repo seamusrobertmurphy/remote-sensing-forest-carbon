@@ -75,10 +75,7 @@ point density of at least eight returns per square metre. Canada's High
 Resolution Digital Elevation Model programme and New Zealand's national
 elevation holdings publish comparable statements.
 
-Three words in that specification do the work. Absolute means against
-surveyed control, not against itself. In open terrain means the figure does
-not apply under canopy, which is where forestry works. And 95 per cent means
-one return in twenty is worse than the stated figure, by an unstated amount.
+Three terms in that specification matter. Absolute means measured against surveyed control and not against the survey itself. In open terrain means the figure does not apply under canopy, where forestry works. The 95 per cent level means that one return in twenty is worse than the stated figure by an unstated amount.
 
 The previous chapters argued that a dataset should state its realisation, its
 epoch and its accuracy. A national lidar collection does. Almost nothing else a
@@ -193,15 +190,13 @@ here arrives already normalised, which the height distribution shows.
 round(c(min_Z = min(las$Z), median_Z = median(las$Z), max_Z = max(las$Z)), 2)
 ```
 
-A minimum of zero and a maximum near `r round(max(las$Z))` metres is a canopy
-height distribution, not an elevation. An unnormalised cloud in this landscape
+A minimum of zero and a maximum near `r round(max(las$Z))` metres describe a distribution of canopy heights and not of elevations. An unnormalised cloud in this landscape
 would start somewhere above a thousand metres above sea level.
 
 The order of operations here cannot be reversed, and getting it wrong fails
 silently. Build a terrain model from a cloud that has already been normalised
 and you interpolate a surface through points whose ground is already at zero.
-The result is a flat plane. It is a valid raster, it has a coordinate reference
-system, it plots without complaint, and it is useless. Nothing errors, nothing
+The result is a flat plane. It is a valid raster with a coordinate reference system that plots without complaint, and it is useless. Nothing errors, nothing
 warns, and every height computed against it is simply the height that was
 already there.
 
@@ -290,7 +285,7 @@ published equations applied to the same eighty-four oaks returned totals
 spanning 4.75-fold. The window function is a larger lever than the allometric
 equation, and it receives a small fraction of the scrutiny.
 
-A fixed window, which is the simpler alternative, is no safer.
+The simpler alternative of a fixed window is no safer.
 
 ```{r fixed-window}
 fixed <- data.frame(window_m = c(2, 3, 5, 8))
@@ -401,7 +396,7 @@ inventory is simpler. Where canopy height varies sharply over short distances, a
 fixed sampling intensity buys less precision than it does in a uniform stand,
 because each plot represents a more heterogeneous neighbourhood.
 
-Lidar measures that variability directly and cheaply, before anyone walks in.
+Lidar measures that variability directly and cheaply before any field crew enters the stand.
 
 ```{r heterogeneity}
 sd_h <- pixel_metrics(las, ~sd(Z), res = 20)

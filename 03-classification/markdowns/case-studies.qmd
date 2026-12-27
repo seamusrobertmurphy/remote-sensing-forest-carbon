@@ -179,7 +179,7 @@ knitr::kable(acc, caption = "Rondonia per-class accuracy at the test points. UA,
 
 On the `r nrow(test)` test points, the Earth Engine map agreed with the reference label at `r oa_gee`% of points. The published map from `sitsdata`, read at the same points, agreed at `r oa_pub`%. The overall figures hide the weak classes. Mountainside forest reached a producer's accuracy of only `r round(gee["3", "PA"], 3)` in the Earth Engine map and `r round(pbl["3", "PA"], 3)` in the published map. The published map found only `r round(pbl["2", "PA"], 3)` of the burned clear cuts, against `r round(gee["2", "PA"], 3)` for Earth Engine.
 
-These points cannot correct the mapped area. They were chosen per class, with `r sum(val$cover == "Wetland")` wetland points and `r sum(val$cover == "Forest")` forest points, so they are not a probability sample of the state. Per-class accuracy from such a sample describes the points, not the map. An area estimate needs a fresh sample drawn at random within the map's own classes, which the uncertainty chapter sets out.
+These points cannot correct the mapped area. They were chosen per class, with `r sum(val$cover == "Wetland")` wetland points and `r sum(val$cover == "Forest")` forest points, so they are not a probability sample of the state. Per-class accuracy from such a sample describes the points and not the map. An area estimate needs a fresh sample drawn at random within the map's own classes, which the uncertainty chapter sets out.
 
 ```{r rondonia-maps, fig.width = 9, fig.height = 4.5}
 #| fig-cap: "Rondonia 2022 land cover, 24 km window. Left, Earth Engine random forest; right, published sitsdata map."
@@ -317,4 +317,4 @@ low_in_unb <- round(100 * mean(low <= quantile(unb, 0.95)), 1)
 
 The dNBR rose steadily from one MTBS class to the next, so the two products agree on the order of severity. They overlap at the low end. Of the cells MTBS called low severity, `r low_in_unb`% had a dNBR no higher than the 95th percentile of the unburned to low class. That is the same weakness the Darkwoods fire results show in the reflectance section, where low severity was the class most often missed.
 
-MTBS is itself a classification of dNBR from Landsat, drawn by analysts, so this comparison checks one map against another. It shows agreement, not accuracy. Field plots at Soaproot Saddle, which the field measurement chapter uses, are the independent reference this case still needs.
+MTBS is itself a classification of dNBR from Landsat, drawn by analysts, so this comparison checks one map against another. It shows agreement and not accuracy. Field plots at Soaproot Saddle, which the field measurement chapter uses, are the independent reference this case still needs.

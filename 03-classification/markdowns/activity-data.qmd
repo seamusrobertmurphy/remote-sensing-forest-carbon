@@ -91,7 +91,7 @@ prop300
 
 The overall accuracy is `r prop300$overall`%, which in a project report would look like a finished job. The class-level figures disagree. The map catches only `r round(100 * prop300$regrowth_PA)`% of the real regrowth. Overall accuracy is dominated by forest, which is `r round(100 * mean(cls == "forest"))`% of the scene and easy to classify, so it says almost nothing about the class that matters.
 
-This is why the standards require class-level accuracies, not an overall figure. They also require both user's and producer's accuracy to clear the threshold. A common, easy class can always inflate a single number.
+This is why the standards require class-level accuracies instead of an overall figure. They also require both user's and producer's accuracy to clear the threshold. A common, easy class can always inflate a single number.
 
 ### Limits of Reweighting
 
@@ -208,8 +208,7 @@ Production activity data work is rarely done with a raster and a random forest i
 memory. The `sits` package organises satellite time series into regularised data
 cubes and runs classification over them, with the training-sample tooling that
 large multi-class problems need [@simoes2021sits]. The code below outlines that
-workflow and is not run here. The Creek Fire case study runs its first steps,
-the cube and the regularisation, on real data.
+workflow and is not run here. The Creek Fire case study runs the cube and regularisation steps on real data.
 
 ```{r}
 #| eval: false

@@ -243,7 +243,7 @@ same model would report materially different deductions from the same data.
 
 One operational point matters more than any of the statistics. Set the seed. A
 verifier must be able to run your script and obtain your number, and an
-unseeded simulation cannot be checked, only re-estimated. Every simulation in
+unseeded simulation can only be re-estimated and cannot be checked. Every simulation in
 this book is seeded for that reason.
 
 ## Applications

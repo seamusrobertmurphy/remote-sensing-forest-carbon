@@ -4,7 +4,7 @@
 
 Every chapter so far has measured something. This one does not, and that is the difficulty. A carbon credit is issued for the difference between what happened and what would have happened otherwise, and the second term is a counterfactual: a quantity that by construction cannot be observed, and against which the project's performance is scored.
 
-The baseline is that counterfactual, expressed as a rate. It is the single most consequential number in a carbon project, because it multiplies through everything: a baseline set ten per cent too high issues ten per cent more credits for the same forest, indefinitely. It is also the number most exposed to the proponent's discretion, since the proponent usually proposes it.
+The baseline is that counterfactual expressed as a rate. It is the single most consequential number in a carbon project, because it multiplies through everything: a baseline set ten per cent too high issues ten per cent more credits for the same forest for as long as the baseline stands. It is also the number most exposed to the proponent's discretion, since the proponent usually proposes it.
 
 That combination, high leverage and unfalsifiability, explains almost every feature of how the standards handle baselines. Read the rules as a forecasting method and they look crude. Read them as anti-gaming devices and they are carefully built.
 
@@ -144,7 +144,7 @@ plot(risk_r, main = "Modelled risk")
 round(c(zone_rate = zone_rate, allocated_total = sum(alloc)), 3)
 ```
 
-Only the risk surface is drawn, because the allocated surface is the same map multiplied by a constant: dividing by the sum and scaling to the zone rate changes the units, not the pattern. That is precisely what makes the allocation conserve the total, and the conservation is what makes it auditable. A verifier can sum the project allocations and check they do not exceed the jurisdictional rate. Without that constraint, projects in aggregate can be credited against more deforestation than the jurisdiction has.
+Only the risk surface is drawn, because the allocated surface is the same map multiplied by a constant: dividing by the sum and scaling to the zone rate changes the units and not the pattern. That is precisely what makes the allocation conserve the total, and the conservation is what makes it auditable. A verifier can sum the project allocations and check they do not exceed the jurisdictional rate. Without that constraint, projects in aggregate can be credited against more deforestation than the jurisdiction has.
 
 ```{r}
 project <- xy[, 1] < quantile(xy[, 1], 0.25)       # a project on the high-risk edge
@@ -198,8 +198,7 @@ inspecting the series is a chosen result. Check the dates against the programme'
 rules and against the project's own earlier documents.
 
 *Is the method the mandated one?* If a proponent has fitted a trend, modelled
-drivers, or applied a development adjustment, that is a departure requiring
-explicit permission, not an improvement.
+drivers, or applied a development adjustment, that is a departure that requires explicit permission and is not an improvement.
 
 *What uncertainty was carried, and which way did it push?* The historical estimate
 should be discounted, not merely reported with a caveat. Ask to see the sample

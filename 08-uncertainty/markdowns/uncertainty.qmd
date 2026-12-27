@@ -235,7 +235,7 @@ n_needed <- function(unc_rmse) ceiling((unc_rmse * 1.645 / 10)^2)
 sapply(c(10, 14, 18, 20, 22), n_needed)   # plots needed to clear the CI test
 ```
 
-There is a second, less comfortable property. Run the same model through
+A second property is less convenient. Run the same model through
 different draws of validation plots and eligibility itself moves:
 
 ```{r}
