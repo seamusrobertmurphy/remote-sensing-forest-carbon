@@ -7,7 +7,7 @@
 # stocks and growth rates by ecological zone and continent.
 #
 # The layers are committed small so the book renders offline. The originals stay
-# in the gitignored data-raw/cache/ and run to 4.3 GB unpacked.
+# in the gitignored archive/training-rspatial/data-raw/cache/ and run to 4.3 GB unpacked.
 #
 # Sources, fetched and verified 8 September 2026.
 #
@@ -44,15 +44,15 @@
 #
 # Reading the Access database needs mdbtools, from sudo port install mdbtools.
 #
-# Run from the repository root with
-#   Rscript data-raw/prepare-ipcc-strata.R
+# Run from 05-emissions/ with
+#   Rscript data/prepare-ipcc-strata.R
 
 library(terra)
 library(sf)
 
 terraOptions(memfrac = 0.4)
 
-cache <- "data-raw/cache"
+cache <- "../archive/training-rspatial/data-raw/cache"
 dir.create(cache, showWarnings = FALSE, recursive = TRUE)
 
 fetch <- function(url, dest) {

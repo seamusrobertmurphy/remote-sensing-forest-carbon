@@ -6,7 +6,7 @@
 Every number in the prose is computed by a chunk on this page. The working
 example is `MixedConifer.laz`, which ships inside the `lidR` package, so this
 chapter needs no committed data and no network. Brief at
-`publishing/chapter-briefs/04-airborne-laser.md`. The chapter ends at the height
+`archive/training-rspatial/publishing/chapter-briefs/04-airborne-laser.md`. The chapter ends at the height
 metric, and plot-to-metric modelling belongs to the calibration chapter.
 
 The reader is the one the accepted proposal names. The main text is for graduate

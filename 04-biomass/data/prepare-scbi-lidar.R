@@ -13,7 +13,7 @@ library(lidR)
 library(sf)
 library(terra)
 
-cache <- "data-raw/cache/scbi-lidar"
+cache <- "../archive/training-rspatial/data-raw/cache/scbi-lidar"
 dir.create(cache, recursive = TRUE, showWarnings = FALSE)
 options(timeout = 3600)   # the tiles are about 105 MB each
 

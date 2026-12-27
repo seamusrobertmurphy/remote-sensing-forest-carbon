@@ -20,7 +20,7 @@ Sys.setenv(GDAL_DISABLE_READDIR_ON_OPEN = "YES", VSI_CACHE = "TRUE",
            GDAL_HTTP_TIMEOUT = "60", GDAL_HTTP_CONNECTTIMEOUT = "20",
            CPL_VSIL_CURL_CHUNK_SIZE = "1048576")
 
-cache <- "data-raw/cache/qc"
+cache <- "../archive/training-rspatial/data-raw/cache/qc"
 gpkg <- file.path(cache, "pep/PEP.gpkg")
 
 # Placettes-échantillons permanentes, Ministère des Ressources naturelles et des

@@ -597,7 +597,7 @@ Supplement records that the literature cannot support them.
 
 ```{r ipcc-defaults}
 # IPCC 2013 Wetlands Supplement, Table 2.1, transcribed from
-# references/standards/IPCC-md/IPCC-2013-Wetlands-Supplement.md
+# archive/references/standards/IPCC-md/IPCC-2013-Wetlands-Supplement.md
 tier1 <- data.frame(
   land_use = c("Forest, nutrient-poor", "Forest, nutrient-rich",
                "Forest", "Forest and cleared forest"),
