@@ -24,7 +24,7 @@ That point estimate is the easy part. Three distinct sources of error sit beneat
 
 ## Sampling Error
 
-Divide the plot into quadrats and each becomes a sample of carbon density. The variation among them is the sampling uncertainty of the plot mean, summarised by the standard error and a confidence interval.
+Divide the plot into quadrats and each becomes a sample of carbon density. The variation among them is the sampling uncertainty of the plot mean, summarised by the standard error and a confidence interval. The [statistical primers appendix](../../A1-primers/markdowns/A1-primers.qmd) sets out the difference between a standard deviation and a standard error.
 
 ```{r}
 stems$quadrat <- paste(cut(stems$gx, 8), cut(stems$gy, 12))
@@ -255,7 +255,7 @@ the minimum viable number of plots is buying a coin toss.
 
 ## Monte Carlo Propagation
 
-Sampling error is only part of the story; the allometric model and the carbon fraction are uncertain too, and their errors compound. When error propagates through a non-linear function like $a\,D^{b}$, the clean way to combine sources is Monte Carlo simulation: draw the uncertain inputs from their distributions many times, recompute the whole estimate each time, and read the spread of results [@ipcc2006gl].
+Sampling error is only part of the story; the allometric model and the carbon fraction are uncertain too, and their errors compound. When error propagates through a non-linear function like $a\,D^{b}$, the clean way to combine sources is Monte Carlo simulation: draw the uncertain inputs from their distributions many times, recompute the whole estimate each time, and read the spread of results [@ipcc2006gl]. The [statistical primers appendix](../../A1-primers/markdowns/A1-primers.qmd) explains why combining relative errors in quadrature is a special case, and how many iterations the simulation needs.
 
 ```{r}
 set.seed(42)
