@@ -1,25 +1,184 @@
 # Preface {.unnumbered}
 
-A forest carbon offset credit represents one tonne of carbon dioxide equivalent reduced or removed by a project or jurisdiction. No instrument measures that tonne, which is the final term of a long calculation. Activity data from classified satellite imagery are multiplied by emission factors derived from field plots, airborne laser scanning and allometric models. The product is differenced against a modelled baseline or crediting level. Each term is an estimate with its own sampling, measurement and model error, and each passes that error to the next.
+A single forest carbon credit represents one tonne of carbon dioxide, reduced or removed. No instrument measures that tonne, which is the final term of a long calculation. Activity data from classified satellite imagery are multiplied by emission factors derived from field plots, airborne laser scanning and allometric models. The product is differenced against a modelled baseline or crediting level. Each term is an estimate with its own sampling, measurement and model error, and each passes that error to the next.
 
 In today's carbon registry standards, an uncertainty deduction is applied to that credit. The propagated error is expressed as the half-width of a confidence interval, and issuance is discounted as the half-width grows. ART TREES 3.0 states the purpose, "to minimize the risk of over-crediting" [@art2026trees, p. 58]. The rule applies the conservativeness principle, under which "the reduction of emissions should not be overestimated, or at least the risk of overestimation should be minimized" [@grassi2008, p. 2]. Precision is therefore priced in credits, so an imprecise inventory, an unvalidated map or an untested allometric model costs issuance, and better measurement recovers it.
 
-Natural disturbance puts a second pressure on the credit. Under the managed land proxy, national inventories report all emissions and removals on managed land as anthropogenic. @grassi2023 traced most of the difference between global models and country reports to "whether these fluxes are considered anthropogenic (and thus reported in NGHGIs) or natural" (p. 1110). Where natural disturbances drive large interannual variability, "it is difficult to gain a quantitative understanding of the role of human activities compared to the impacts of natural effects" [@ipcc2019refinement, p. 2.67]. The 2019 Refinement therefore added optional guidance for disaggregating the two. That separation now decides credits, because ART TREES 3.0 counts a reversal whenever annual reported emissions are "higher than the crediting level for any calendar year after TREES Credits are issued" (p. 55). It also requires participants to "document and justify any exclusion of non-anthropogenic emissions, following IPCC guidance" [@art2026trees, p. 43]. Fire-prone jurisdictions carry the greatest exposure, and in California's forest offset programme wildfires "depleted nearly one-fifth of the total buffer pool in less than a decade" [@badgley2022, p. 1]. The emissions and risk chapters demonstrate that disaggregation.
+The deduction covers the risk that a credit was overestimated when issued. Reversal is the second risk, in which a wildfire, hurricane or insect outbreak releases credited carbon after the credits are sold. Under ART TREES 3.0, the liability can reach the "total number of credits previously issued to the Participant" [@art2026trees, p. 55]. Standards therefore withhold a share of each issuance in a pooled buffer, from which credits are cancelled "to permanently remove the credits from circulation and negate the reversal" (p. 55). Together, the deduction and the buffer protect the registry and the wider offset market from credits that no longer represent a stored tonne.
+
+ART TREES 3.0 counts a reversal whenever annual reported emissions are "higher than the crediting level for any calendar year after TREES Credits are issued" (p. 55). One severe fire season can meet that test, because national greenhouse gas inventories report every emission and removal on managed land as anthropogenic under the managed land proxy. Global bookkeeping models count only direct human-induced fluxes, and @grassi2023 measured the gap between the two at 6.7 Gt CO~2~ yr^-1^ for 2000 to 2020 (p. 1094). The 2019 Refinement kept the proxy but gave countries the option to disaggregate natural disturbances from the reported total [@ipcc2019refinement, p. 2.67]. Canada and Australia do so "to reduce the risk that uncontrollable natural events threaten the fulfilment of the country's climate targets" [@grassi2023, p. 1109]. TREES 3.0 allows the same separation and requires participants to "document and justify any exclusion of non-anthropogenic emissions, following IPCC guidance" [@art2026trees, p. 43]. In California's forest offset programme, wildfires "depleted nearly one-fifth of the total buffer pool in less than a decade" [@badgley2022, p. 1]. The emissions and risk chapters demonstrate that disaggregation.
 
 This book works through the calculation term by term, in the order a validation and verification body audits it. It follows three standards, ART TREES 3.0, the Verra methodology VM0048, Reducing Emissions from Deforestation and Forest Degradation, with its module VMD0055, and ACR's improved forest management methodology [@art2026trees; @verra2024vmd0055; @acr2024ifm]. Each chapter computes one estimate and its error in code, on public data, and shows what the error statistic changes in practice.
 
 ## Uncertainty Waypoints {.unnumbered}
 
-Uncertainty statistics serve as the waypoints of the book, since every operation in the calculation returns one and each directs the next step. They are used to improve each method, and not only to report its result. A positional error above tolerance sends a boundary back to its datum and transformation, and a sampling error above the precision target calls for more plots or a new stratification. Per-pixel classification uncertainty marks where new training samples are collected. An error matrix supports "estimating area based on the reference sample data" [@olofsson2014gpg, p. 42], which replaces a biased pixel count with an estimate and its interval. Cross-validated error and bias decide between allometric and lidar models before either is applied. Along a time series and across a risk map, the same statistics show when and where an estimate, or the stock itself, is most exposed. A Monte Carlo half-width then shows which term dominates the total, and where the next unit of field or analytical effort belongs.
+Uncertainty statistics serve as the waypoints of the book. Every data operation returns one, and each indicates whether to correct a bias, redesign a sample, recalibrate a model or change the method. A positional error above tolerance sends a boundary back to its datum and transformation, and a sampling error above the precision target calls for more plots or a new stratification. Per-pixel classification uncertainty marks where new training samples are collected. An error matrix supports "estimating area based on the reference sample data" [@olofsson2014gpg, p. 42], which replaces a biased pixel count with an estimate and its interval. Along a time series and across a risk map, the same statistics show when and where an estimate, or the stock itself, is most exposed. @fig-waypoints sets each chapter beside its waypoint and the decision that statistic directs.
+
+```{dot}
+//| label: fig-waypoints
+//| fig-cap: "Uncertainty waypoints by chapter."
+//| code-fold: true
+digraph waypoints {
+  graph [rankdir=TB, nodesep=0.16, ranksep=0.24, bgcolor="transparent"];
+  node [fontname="Helvetica", fontsize=11];
+  edge [arrowsize=0.7, color="#5F6B6D"];
+
+  hc [label="Chapter", shape=plaintext, fontsize=12, fontcolor="#5F6B6D"];
+  hw [label="Waypoint", shape=plaintext, fontsize=12, fontcolor="#5F6B6D"];
+  hd [label="What it directs", shape=plaintext, fontsize=12, fontcolor="#5F6B6D"];
+  {rank=same; hc; hw; hd}
+
+  node [shape=box, style="filled,rounded", fillcolor="#1E8449", color="#1E8449", fontcolor="white", width=1.9, height=0.42];
+  c1 [label="Area"];
+  c2 [label="Field Measurement"];
+  c3 [label="Classification"];
+  c4 [label="Biomass"];
+  c5 [label="Emissions"];
+  c6 [label="Additionality"];
+  c7 [label="Risk"];
+  c8 [label="Uncertainty"];
+  c9 [label="Safeguards"];
+
+  node [fillcolor="#F4D03F", color="#F4D03F", fontcolor="#1B2631", width=2.5];
+  w1 [label="Positional error"];
+  w2 [label="Sampling error"];
+  w3 [label="Pixel uncertainty, error matrix"];
+  w4 [label="Cross-validated error, bias"];
+  w5 [label="Emission interval, variability"];
+  w6 [label="Baseline error"];
+  w7 [label="Reversal risk rating"];
+  w8 [label="Monte Carlo half-width"];
+
+  node [shape=plaintext, style="", fontcolor="#1B2631", width=2.7];
+  d1 [label="Check the datum, resurvey the boundary"];
+  d2 [label="Add plots or restratify"];
+  d3 [label="Add training samples, adjust the area"];
+  d4 [label="Select and recalibrate the model"];
+  d5 [label="Separate natural disturbance"];
+  d6 [label="Accept or rebuild the baseline"];
+  d7 [label="Set the buffer contribution"];
+  d8 [label="Apply the deduction, rank the terms"];
+
+  hc -> c1 [style=invis]; hw -> w1 [style=invis]; hd -> d1 [style=invis];
+  c1 -> c2 -> c3 -> c4 -> c5 -> c6 -> c7 -> c8 -> c9;
+  w1 -> w2 -> w3 -> w4 -> w5 -> w6 -> w7 -> w8 [style=invis];
+  d1 -> d2 -> d3 -> d4 -> d5 -> d6 -> d7 -> d8 [style=invis];
+  edge [style=dashed, arrowsize=0.6];
+  {rank=same; c1 -> w1 -> d1}
+  {rank=same; c2 -> w2 -> d2}
+  {rank=same; c3 -> w3 -> d3}
+  {rank=same; c4 -> w4 -> d4}
+  {rank=same; c5 -> w5 -> d5}
+  {rank=same; c6 -> w6 -> d6}
+  {rank=same; c7 -> w7 -> d7}
+  {rank=same; c8 -> w8 -> d8}
+}
+```
+
+Resampling and simulation draw these statistics out of the data. Cross-validation refits a model on repeated subsets and predicts the observations held out. The ratio of cross-validated to in-sample error then exposes overfitting, and the slope of observed against predicted values exposes bias across the range of the data. Monte Carlo simulation redraws every input from its error distribution and recomputes the estimate, and TREES 3.0 requires "a simulation n of 10,000" [@art2026trees, p. 58]. The method was developed at Los Alamos for a medium in which a nuclear particle is "capable of producing other nuclear particles" [@metropolis1949, p. 337]. It is "particularly appropriate to use when uncertainties are large, their distribution are non-Gaussian, and algorithms are complex functions" [@ipcc2019general, p. 3.17]. Forest landscapes under fire and insect outbreak meet those conditions, and the statistical primers take up that origin. A Monte Carlo half-width finally shows which term dominates the total, and where the next unit of field or analytical effort belongs.
 
 The published record shows what is lost when the statistics are not used this way. In the REDD+ reports of 23 countries, activity data uncertainty appeared in 91% and biomass model uncertainty in 14% [@butler2024, Table 1]. @chave2004 had already found that "the most important source of error is currently related to the choice of the allometric model" (p. 409), and TREES 3.0 leaves model and allometric errors out of its deduction [@art2026trees, p. 58]. Near Kisangani, Democratic Republic of the Congo, model choice made up 76% of the total error of 1 ha biomass estimates under equal model weights [@picard2015, p. 811]. The same error "became negligible" once the models were weighted by Bayesian model averaging (p. 817).
+
+The programmes these methods serve keep changing with the climate. Standards now rate reversal risk by jurisdiction and credit at national and subnational scale [@art2026trees, pp. 24, 55]. Uncertainty is difficult to manage, calibrate and reduce at that scale, and @butler2024 noted that "when emission reductions are small, uncertainties can exceed 100% of the reductions" (p. 2). The deduction rises with the half-width, and crediting can then fail to cover the cost of the programme.
 
 The book therefore quantifies every error term, including those a standard leaves out of its interval, and uses each to improve the estimate behind it. Emission estimates built that way support robust crediting, and robust crediting strengthens the market over the long term, which is the purpose of verification.
 
 ## Chapter Outline {.unnumbered}
 
-The chapters follow the order of the calculation. The area and field measurement chapters establish where the project and its plots are, and how accurately. The classification and biomass chapters produce the activity data and the emission factors. The emissions, additionality and risk chapters build the baseline and monitored emissions, test the baseline, and map where the estimate or the stock is most exposed. The uncertainty chapter propagates every term by Monte Carlo simulation and applies the deductions of TREES, VMD0055 and ACR. The safeguards chapter closes with the rights and livelihoods of forest communities, and two appendices hold statistical primers and reproducibility notes. Registry clauses sit in marked verification blocks, and the methods read complete without them. Co-author contributions to individual chapters remain open and will be confirmed as the chapters develop.
+The chapters follow the order of the calculation. The area and field measurement chapters establish where the project and its plots are, and how accurately. Classification and biomass produce the activity data and the emission factors. Emissions, additionality and risk build and test the baseline, and map where the stock is most exposed. The uncertainty chapter propagates every term by Monte Carlo simulation and applies each standard's deduction. The safeguards chapter closes on forest communities, and two appendices hold statistical primers and reproducibility notes. Registry clauses sit in marked verification blocks. Co-author contributions remain open and will be confirmed as the chapters develop.
 
-The book is written for operational use by practising foresters, inventory analysts and verifiers. Every method is demonstrated live, in R and Python code printed on the page beside its output. Each chunk runs on sample data held in the book's GitHub repository, so a clone of the repository reproduces every result. A GitHub Codespaces configuration runs the same code in a browser, with nothing installed locally.
+The book is written for operational use by practising foresters, inventory analysts and verifiers. Every method is demonstrated live, in R and Python code printed beside its output. Each chunk runs on sample data held in the book's GitHub repository, and a GitHub Codespaces configuration runs the same code in a browser.
 
-Two public datasets carry the main demonstrations through every chapter. The first is NEON's Soaproot Saddle site in the Sierra Nevada, California, measured on the ground in 2019 and burned by the Creek Fire in September 2020. It is worked as an improved forest management project under ACR's methodology, with a wildfire reversal. The second is Rondonia, Brazil, with Sentinel-2 time series and labelled reference points for the forest cleared and burned in 2022. It is worked as an avoided unplanned deforestation case under VM0048 and TREES 3.0. Many smaller public datasets support single examples along the way. Both main cases start from the same evidence, a boundary and a set of coordinates, which is where the area chapter begins.
+Two public datasets carry the main demonstrations, mapped in @fig-case-maps. NEON's Soaproot Saddle site in the Sierra Nevada, California, was measured in 2019 and burned by the Creek Fire in September 2020. It is worked as an improved forest management project under ACR's methodology, with a wildfire reversal. Rondonia, Brazil, has Sentinel-2 time series and labelled reference points for forest cleared and burned in 2022. It is worked as an avoided unplanned deforestation case under VM0048 and TREES 3.0. Many smaller public datasets support single examples. Both main cases start from a boundary and a set of coordinates, which is where the area chapter begins.
+
+```{r}
+#| label: case-maps
+#| code-fold: true
+library(terra)
+library(sf)
+library(tmap)
+
+# Interactive maps on the website, static maps in the Word file
+web <- knitr::is_html_output()
+tmap_mode(if (web) "view" else "plot")
+base <- function() if (web) tm_basemap(c("Esri.WorldTopoMap", "Esri.WorldImagery")) else NULL
+
+# MTBS annual burn severity mosaic 2020, USFS GTAC, through Google Earth Engine,
+# https://developers.google.com/earth-engine/datasets/catalog/USFS_GTAC_MTBS_annual_burn_severity_mosaics_v1
+# written by the creek-mtbs chunk of the classification chapter
+sev <- rast("03-classification/data/creek_mtbs_2020.tif")
+sev_cls <- read.csv("03-classification/data/creek_mtbs_classes.csv")
+sev_cls <- sev_cls[sev_cls$value %in% 1:4, ]
+sev <- subst(sev, setdiff(0:6, sev_cls$value), NA)
+levels(sev) <- data.frame(value = sev_cls$value, severity = sev_cls$name)
+creek_window <- st_as_sf(as.polygons(ext(sev), crs = crs(sev)))
+
+# NEON Vegetation structure (DP1.10098.001), Soaproot Saddle, 2019, RELEASE-2026, CC BY 4.0
+# https://data.neonscience.org/data-products/DP1.10098.001
+vst <- readRDS("02-field-measurement/data/neon_soap_vst_2019.rds")$vst_perplotperyear
+plots <- st_as_sf(unique(vst[, c("plotID", "decimalLongitude", "decimalLatitude")]),
+                  coords = c("decimalLongitude", "decimalLatitude"), crs = 4326)
+
+# The published 2022 map from sitsdata 1.3, cut to the 24 km window of the classification chapter
+# https://github.com/e-sensing/sitsdata
+leg <- read.csv("03-classification/data/rondonia_legend.csv")
+window <- rast("03-classification/data/rondonia_s2_2022-07-16.tif", lyrs = 1)
+rondonia_window <- st_as_sf(as.polygons(ext(window), crs = crs(window)))
+cover <- rast("03-classification/data/rondonia_class_2022.tif")
+cover <- crop(cover, ext(project(vect(rondonia_window), crs(cover))))
+levels(cover) <- data.frame(value = leg$id, cover = leg$cover)
+
+creek_map <- base() +
+  tm_shape(sev) +
+  tm_raster(col.scale = tm_scale_categorical(values = sev_cls$col),
+            col.legend = tm_legend("Burn severity, 2020"), col_alpha = 0.75,
+            group = "Burn severity") +
+  tm_shape(creek_window) + tm_borders(col = "black", lwd = 2, group = "Window") +
+  tm_shape(plots) + tm_dots(fill = "#1B2631", col = "white", size = 0.6, group = "NEON plots")
+
+rondonia_map <- base() +
+  tm_shape(cover) +
+  tm_raster(col.scale = tm_scale_categorical(values = leg$colour),
+            col.legend = tm_legend("Land cover, 2022"), col_alpha = 0.75,
+            group = "Land cover") +
+  tm_shape(rondonia_window) + tm_borders(col = "black", lwd = 2, group = "Window")
+```
+
+::: {#fig-case-maps layout-ncol=2}
+
+::: {#fig-creek-map}
+
+```{r}
+#| echo: false
+#| fig-width: 5
+#| fig-height: 5
+creek_map
+```
+
+Creek Fire at Soaproot Saddle, MTBS burn severity, 2020, with NEON plots
+:::
+
+::: {#fig-rondonia-map}
+
+```{r}
+#| echo: false
+#| fig-width: 5
+#| fig-height: 5
+rondonia_map
+```
+
+Rondonia, land cover, 2022
+:::
+
+Case study areas. MTBS, Monitoring Trends in Burn Severity; NEON, National Ecological Observatory Network.
+:::
+
+```{=html}
+<style>
+#fig-waypoints svg { max-width: 100% !important; height: auto !important; }
+.leaflet .info { padding: 4px 6px; text-align: left; }
+.leaflet .info, .leaflet .info * { font-size: 11px !important; line-height: 13px !important; }
+.leaflet .info div { margin-bottom: 2px !important; }
+.leaflet-control-attribution { font-size: 8px; line-height: 10px; }
+</style>
+```
