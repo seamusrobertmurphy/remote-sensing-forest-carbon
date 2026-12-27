@@ -128,7 +128,7 @@ def check(path):
             add("first-person", ln, l, "candidate")
 
     # 4a. heading register. A heading is a Title Case noun phrase of at most
-    #     four words, as in the contents accepted by the publisher. It is never
+    #     three words. It is never
     #     a question, never a sentence, and never opens with a verb or an
     #     article.
     VERB_START = ('what', 'why', 'how', 'when', 'where', 'which', 'who',
@@ -146,7 +146,7 @@ def check(path):
             words = [w for w in re.split(r'\s+', text) if w]
             if text.endswith('?'):
                 add("heading-is-question", ln, text)
-            if len(words) > 4:
+            if len(words) > 3:
                 add("heading-too-long", ln, f"{len(words)} words: {text}")
             if words[0].lower() in VERB_START:
                 add("heading-not-noun-phrase", ln, text)
@@ -189,7 +189,7 @@ def check(path):
             add("heading-is-an-imperative", ln, h)
         # Title Case is required, not banned. The register is the contents
         # accepted by the publisher on 10 September 2026, Title Case noun
-        # phrases of at most four words. Sentence case is the failure now.
+        # phrases of at most three words. Sentence case is the failure now.
         words = [w for w in h.split() if w[:1].isalpha()]
         body = [w for w in words[1:] if len(w) > 3]
         if body and all(w[:1].islower() for w in body):
