@@ -12,7 +12,7 @@ project:
     - 08-uncertainty/markdowns/08-uncertainty.qmd
     - 09-safeguards/markdowns/09-safeguards.qmd
     - A1-primers/markdowns/A1-primers.qmd
-    - A2-automation/markdowns/A2-automation.qmd
+    - A2-reproducibility/markdowns/A2-reproducibility.qmd
     - archive/references/references.qmd
 
 book:
@@ -34,7 +34,7 @@ book:
     - 09-safeguards/markdowns/09-safeguards.qmd
   appendices:
     - A1-primers/markdowns/A1-primers.qmd
-    - A2-automation/markdowns/A2-automation.qmd
+    - A2-reproducibility/markdowns/A2-reproducibility.qmd
     - archive/references/references.qmd
 
 bibliography: archive/references/references.bib

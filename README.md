@@ -14,7 +14,7 @@
 | 8 | [Uncertainty](08-uncertainty) | Monte Carlo error propagation |
 | 9 | [Safeguards](09-safeguards) | Social and environmental safeguards |
 | A | [Statistical Primers](A1-primers) | Intervals, Monte Carlo methods |
-| B | [Reproducibility](A2-automation) | Runtimes, data protocols, registries |
+| B | [Reproducibility](A2-reproducibility) | Runtimes, data protocols, registries |
 
 ## Setup
 

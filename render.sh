@@ -11,7 +11,7 @@ for d in 0[1-9]-* A[12]-*; do
   fi
 done
 quarto render
-cp _book/Remote-Sensing-for-Forest-Carbon-Accounting.docx .
+cp _book/Remote-Sensing-for-Forest-Carbon-Accounting.docx archive/book.docx
 quarto render --profile chapters --to docx
 for d in 0[1-9]-* A[12]-*; do
   cp "_chapters/$d/markdowns/$d.docx" "$d/$d.docx"
