@@ -311,7 +311,7 @@ If the uncertainty percentage clears the threshold, the gap between the mean and
 
 ## Area-Adjusted Estimation
 
-The Bolivia land-cover work raises the same question for areas rather than carbon: a class area read straight off a map inherits the map's classification errors, and good practice adjusts it and attaches a confidence interval [@olofsson2014gpg]. This is the LULC counterpart of the carbon deduction, and it uses the confusion matrix from the disturbance chapter. We take mapped forest and non-forest areas and an error matrix, and compute the area-adjusted estimate:
+Land-cover mapping raises the same question for areas rather than carbon: a class area read straight off a map inherits the map's classification errors, and good practice adjusts it and attaches a confidence interval [@olofsson2014gpg]. This is the LULC counterpart of the carbon deduction, and it uses the confusion matrix from the disturbance chapter. We take mapped forest and non-forest areas and an error matrix, and compute the area-adjusted estimate:
 
 ```{r}
 A    <- c(forest = 18000, nonforest = 7000)      # mapped area, ha
@@ -333,7 +333,7 @@ round(c(mapped_forest_ha  = A["forest"],
         ci_halfwidth_ha    = ci_ha), 0)
 ```
 
-The adjusted area differs from the mapped area because the map commits and omits forest at rates the reference sample reveals, and the confidence interval is the honest precision of the figure. A project that reports only the mapped area, with no adjustment and no interval, has reported a number no auditor can accept. The full Bolivia workflow applies this class by class across the national legend; the estimator is the one above.
+The adjusted area differs from the mapped area because the map commits and omits forest at rates the reference sample reveals, and the confidence interval is the honest precision of the figure. A project that reports only the mapped area, with no adjustment and no interval, has reported a number no auditor can accept. A national workflow applies this class by class across the national legend; the estimator is the one above.
 
 ## Reported and Adjusted
 

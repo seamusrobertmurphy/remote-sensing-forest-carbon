@@ -92,7 +92,7 @@ Extraction and reclassification are the two operations that connect the raster a
 
 ## Area Accounting
 
-Remote-sensing verification turns imagery into a land-use / land-cover (LULC) map and then reasons about it: how much forest, how much converted, how the classes change through time. The Bolivia national land-cover work does this at country scale, and the mechanics are the reclassification and area accounting shown here, which we later carry into the uncertainty chapter to attach a confidence interval to each class area.
+Remote-sensing verification turns imagery into a land-use / land-cover (LULC) map and then reasons about it: how much forest, how much converted, how the classes change through time. National land-cover work does this at country scale, and the mechanics are the reclassification and area accounting shown here, which we later carry into the uncertainty chapter to attach a confidence interval to each class area.
 
 Everything from here on is a real product rather than a demonstration surface. The data are a Sentinel-2 classification of Rondonia, in the Brazilian Amazon, for 2022, produced with the `sits` package and distributed with `sitsdata` [@simoes2021sits]. Rondonia is among the most heavily cleared states in the Amazon, which makes it the pattern a verifier spends their career looking at.
 

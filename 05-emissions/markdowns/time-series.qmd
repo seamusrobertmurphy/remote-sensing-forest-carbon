@@ -258,7 +258,7 @@ round(burned_ha, 2)                                # hectares burned in 2021
 
 ### Tier 1 Emissions
 
-The capstone joins the whole book: a time series detects a fire, the burned area is measured, and IPCC Tier 1 methods turn that area into an emission. The IPCC-wildfire-emissions workflow runs this chain from burn-area mapping through to emission factors, and the governing equation is the same one every fire inventory uses [@ipcc2006gl]:
+The capstone joins the whole book: a time series detects a fire, the burned area is measured, and IPCC Tier 1 methods turn that area into an emission. This chain runs from burn-area mapping through to emission factors, and the governing equation is the same one every fire inventory uses [@ipcc2006gl]:
 
 $$L_{fire} = A \times M_B \times C_f \times G_{ef} \times 10^{-3}$$
 
