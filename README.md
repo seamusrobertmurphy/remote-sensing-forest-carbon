@@ -1,4 +1,4 @@
-# Remote Sensing for Forest Carbon Accounting
+# Remote Sensing of Forest Carbon Accounting
 
 ## Contents
 

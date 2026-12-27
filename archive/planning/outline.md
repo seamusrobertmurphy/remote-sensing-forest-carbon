@@ -1,5 +1,5 @@
 ---
-title: "Remote Sensing for Forest Carbon Accounting"
+title: "Remote Sensing of Forest Carbon Accounting"
 subtitle: "Working chapter outline, 14 December 2026"
 ---
 
