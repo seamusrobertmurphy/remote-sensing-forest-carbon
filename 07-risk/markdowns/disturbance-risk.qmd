@@ -267,6 +267,10 @@ being averaged, and a screening workflow that automates it into a threshold will
 find nothing. Geometry raises or lowers a prior on a specific polygon. Records
 settle it.
 
+### Natural Disturbance
+
+<!-- Placeholder. Assigning each loss patch to a natural or human cause, the patch-level side of the disaggregation placed in the emissions chapter. Code and wording to follow. -->
+
 ## Risk Mapping
 
 Where disturbance is *likely* is a different question from where it happened,

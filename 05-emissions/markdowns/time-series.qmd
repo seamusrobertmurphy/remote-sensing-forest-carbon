@@ -294,6 +294,10 @@ round(stats::quantile(sim, c(0.025, 0.5, 0.975)), 0)      # CO2 tonnes: lower, m
 
 Note what that interval does and does not include. It propagates the uncertainty in the three emission factors while treating the burned area $A$ as known exactly, which it is not: it came from a threshold applied to a differenced cube, and both the threshold and the dates feeding it are choices. The area-adjusted accuracy of the uncertainty chapter is how that term is estimated properly, and a complete Tier 2 statement would carry it into this same simulation alongside the factors.
 
+### Natural Disturbance
+
+<!-- Placeholder. Separating natural from human-caused disturbance in a long emissions series, with the IPCC managed land proxy and the background level method. Code and wording to follow. -->
+
 ### Exercises
 
 1. Reduce the cube with `app()` to the maximum index per pixel instead of the mean. Where does the maximum surface differ most from the mean, and why there?
