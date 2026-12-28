@@ -83,7 +83,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-e3945d8c3cee337bd3433766b319f5cf.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-4f0146e8642b3e55a1fe438ff7062779.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -111,6 +111,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     "search-label": "Search"
   }
 }</script>
+<link href="../../site_libs/tabwid-1.1.3/tabwid.css" rel="stylesheet">
+<script src="../../site_libs/tabwid-1.1.3/tabwid.js"></script>
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
   <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
@@ -324,6 +326,8 @@ window.Quarto = {
 <p>The method is spectral index differencing. Take an index at two dates, subtract, and threshold the difference. Everything difficult is in the last step, and this chapter is mostly about the last step.</p>
 <p>The working data are the 2022 Sentinel-2 land-cover map of Rondonia and one NDVI composite over the same window, both introduced in the raster chapter. The map carries labelled disturbance classes, which makes it possible to measure how well an index threshold actually separates cleared ground from forest rather than assuming it does:</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(terra)</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(sf)</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -336,6 +340,7 @@ window.Quarto = {
 <span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>window <span class="ot">&lt;-</span> terra<span class="sc">::</span><span class="fu">project</span>(terra<span class="sc">::</span><span class="fu">as.polygons</span>(terra<span class="sc">::</span><span class="fu">ext</span>(ndvi), <span class="at">crs =</span> terra<span class="sc">::</span><span class="fu">crs</span>(ndvi)), terra<span class="sc">::</span><span class="fu">crs</span>(cls))</span>
 <span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>cw     <span class="ot">&lt;-</span> terra<span class="sc">::</span><span class="fu">crop</span>(cls, window) <span class="sc">|&gt;</span> terra<span class="sc">::</span><span class="fu">project</span>(ndvi, <span class="at">method =</span> <span class="st">"near"</span>)</span>
 <span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(cw) <span class="ot">&lt;-</span> <span class="st">"class"</span>; <span class="fu">names</span>(ndvi) <span class="ot">&lt;-</span> <span class="st">"ndvi"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
 </div>
 <p>The NDVI rasters store the index multiplied by ten thousand, which is why the division appears above. Reading them raw yields indices in the thousands and every threshold in this chapter silently fails to fire.</p>
 </section>
@@ -394,6 +399,8 @@ window.Quarto = {
 <h3 data-number="7.3.1" class="anchored" data-anchor-id="class-separability"><span class="header-section-number">7.3.1</span> Class Separability</h3>
 <p>The land-cover map labels each pixel, so the NDVI distribution of each class can be read directly. This is the empirical basis a threshold ought to rest on:</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>d <span class="ot">&lt;-</span> terra<span class="sc">::</span><span class="fu">as.data.frame</span>(<span class="fu">c</span>(ndvi, cw), <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>tab <span class="ot">&lt;-</span> <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(leg<span class="sc">$</span>id, <span class="cf">function</span>(i) {</span>
@@ -407,95 +414,9 @@ window.Quarto = {
 <span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>             <span class="at">q95    =</span> <span class="fu">round</span>(<span class="fu">unname</span>(stats<span class="sc">::</span><span class="fu">quantile</span>(v, <span class="fl">0.95</span>)), <span class="dv">3</span>))</span>
 <span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>}))</span>
 <span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>tab</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
 <div class="cell-output-display">
-<div class="kable-table">
-<table class="caption-top table table-sm table-striped small">
-<thead>
-<tr class="header">
-<th style="text-align: left;">label</th>
-<th style="text-align: left;">forest</th>
-<th style="text-align: right;">n</th>
-<th style="text-align: right;">q05</th>
-<th style="text-align: right;">median</th>
-<th style="text-align: right;">q95</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;">Clear_Cut_Bare_Soil</td>
-<td style="text-align: left;">FALSE</td>
-<td style="text-align: right;">201345</td>
-<td style="text-align: right;">0.307</td>
-<td style="text-align: right;">0.509</td>
-<td style="text-align: right;">0.832</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Clear_Cut_Burned_Area</td>
-<td style="text-align: left;">FALSE</td>
-<td style="text-align: right;">4516</td>
-<td style="text-align: right;">0.218</td>
-<td style="text-align: right;">0.580</td>
-<td style="text-align: right;">0.811</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Mountainside_Forest</td>
-<td style="text-align: left;">TRUE</td>
-<td style="text-align: right;">15</td>
-<td style="text-align: right;">0.833</td>
-<td style="text-align: right;">0.851</td>
-<td style="text-align: right;">0.867</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Forest</td>
-<td style="text-align: left;">TRUE</td>
-<td style="text-align: right;">710914</td>
-<td style="text-align: right;">0.783</td>
-<td style="text-align: right;">0.842</td>
-<td style="text-align: right;">0.879</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Riparian_Forest</td>
-<td style="text-align: left;">TRUE</td>
-<td style="text-align: right;">115764</td>
-<td style="text-align: right;">0.696</td>
-<td style="text-align: right;">0.851</td>
-<td style="text-align: right;">0.884</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Clear_Cut_Vegetation</td>
-<td style="text-align: left;">FALSE</td>
-<td style="text-align: right;">41805</td>
-<td style="text-align: right;">0.650</td>
-<td style="text-align: right;">0.791</td>
-<td style="text-align: right;">0.873</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Water</td>
-<td style="text-align: left;">FALSE</td>
-<td style="text-align: right;">163484</td>
-<td style="text-align: right;">-0.456</td>
-<td style="text-align: right;">-0.379</td>
-<td style="text-align: right;">0.206</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Seasonally_Flooded</td>
-<td style="text-align: left;">FALSE</td>
-<td style="text-align: right;">30256</td>
-<td style="text-align: right;">-0.035</td>
-<td style="text-align: right;">0.073</td>
-<td style="text-align: right;">0.562</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Wetland</td>
-<td style="text-align: left;">FALSE</td>
-<td style="text-align: right;">166377</td>
-<td style="text-align: right;">0.720</td>
-<td style="text-align: right;">0.844</td>
-<td style="text-align: right;">0.882</td>
-</tr>
-</tbody>
-</table>
-</div>
+<div class="tabwid tabwid_left"><style>.cl-012bb927{table-layout:auto;}.cl-0b148ccc{font-family:'Arial';font-size:9pt;font-weight:normal;font-style:normal;text-decoration:none;color:rgba(0, 0, 0, 1.00);background-color:transparent;}.cl-1d30df47{margin:0;text-align:left;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);padding-bottom:2pt;padding-top:2pt;padding-left:5pt;padding-right:5pt;line-height: 1.15;background-color:transparent;}.cl-bdccb39c{margin:0;text-align:right;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);padding-bottom:2pt;padding-top:2pt;padding-left:5pt;padding-right:5pt;line-height: 1.15;background-color:transparent;}.cl-205c961f{background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 1.5pt solid rgba(102, 102, 102, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-b17086d4{background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 1.5pt solid rgba(102, 102, 102, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-5f23df5d{background-color:transparent;vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-212ffd11{background-color:transparent;vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-13e067dc{background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-adaf0255{background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}</style><table data-quarto-disable-processing="true" class="cl-012bb927 no-shadow-dom"><thead><tr style="overflow-wrap:break-word;"><th class="cl-205c961f"><p class="cl-1d30df47"><span class="cl-0b148ccc">label</span></p></th><th class="cl-205c961f"><p class="cl-1d30df47"><span class="cl-0b148ccc">forest</span></p></th><th class="cl-b17086d4"><p class="cl-bdccb39c"><span class="cl-0b148ccc">n</span></p></th><th class="cl-b17086d4"><p class="cl-bdccb39c"><span class="cl-0b148ccc">q05</span></p></th><th class="cl-b17086d4"><p class="cl-bdccb39c"><span class="cl-0b148ccc">median</span></p></th><th class="cl-b17086d4"><p class="cl-bdccb39c"><span class="cl-0b148ccc">q95</span></p></th></tr></thead><tbody><tr style="overflow-wrap:break-word;"><td class="cl-5f23df5d"><p class="cl-1d30df47"><span class="cl-0b148ccc">Clear_Cut_Bare_Soil</span></p></td><td class="cl-5f23df5d"><p class="cl-1d30df47"><span class="cl-0b148ccc">FALSE</span></p></td><td class="cl-212ffd11"><p class="cl-bdccb39c"><span class="cl-0b148ccc">201345</span></p></td><td class="cl-212ffd11"><p class="cl-bdccb39c"><span class="cl-0b148ccc">0.307</span></p></td><td class="cl-212ffd11"><p class="cl-bdccb39c"><span class="cl-0b148ccc">0.509</span></p></td><td class="cl-212ffd11"><p class="cl-bdccb39c"><span class="cl-0b148ccc">0.832</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-5f23df5d"><p class="cl-1d30df47"><span class="cl-0b148ccc">Clear_Cut_Burned_Area</span></p></td><td class="cl-5f23df5d"><p class="cl-1d30df47"><span class="cl-0b148ccc">FALSE</span></p></td><td class="cl-212ffd11"><p class="cl-bdccb39c"><span class="cl-0b148ccc">4516</span></p></td><td class="cl-212ffd11"><p class="cl-bdccb39c"><span class="cl-0b148ccc">0.218</span></p></td><td class="cl-212ffd11"><p class="cl-bdccb39c"><span class="cl-0b148ccc">0.580</span></p></td><td class="cl-212ffd11"><p class="cl-bdccb39c"><span class="cl-0b148ccc">0.811</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-5f23df5d"><p class="cl-1d30df47"><span class="cl-0b148ccc">Mountainside_Forest</span></p></td><td class="cl-5f23df5d"><p class="cl-1d30df47"><span class="cl-0b148ccc">TRUE</span></p></td><td class="cl-212ffd11"><p class="cl-bdccb39c"><span class="cl-0b148ccc">15</span></p></td><td class="cl-212ffd11"><p class="cl-bdccb39c"><span class="cl-0b148ccc">0.833</span></p></td><td class="cl-212ffd11"><p class="cl-bdccb39c"><span class="cl-0b148ccc">0.851</span></p></td><td class="cl-212ffd11"><p class="cl-bdccb39c"><span class="cl-0b148ccc">0.867</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-5f23df5d"><p class="cl-1d30df47"><span class="cl-0b148ccc">Forest</span></p></td><td class="cl-5f23df5d"><p class="cl-1d30df47"><span class="cl-0b148ccc">TRUE</span></p></td><td class="cl-212ffd11"><p class="cl-bdccb39c"><span class="cl-0b148ccc">710914</span></p></td><td class="cl-212ffd11"><p class="cl-bdccb39c"><span class="cl-0b148ccc">0.783</span></p></td><td class="cl-212ffd11"><p class="cl-bdccb39c"><span class="cl-0b148ccc">0.842</span></p></td><td class="cl-212ffd11"><p class="cl-bdccb39c"><span class="cl-0b148ccc">0.879</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-5f23df5d"><p class="cl-1d30df47"><span class="cl-0b148ccc">Riparian_Forest</span></p></td><td class="cl-5f23df5d"><p class="cl-1d30df47"><span class="cl-0b148ccc">TRUE</span></p></td><td class="cl-212ffd11"><p class="cl-bdccb39c"><span class="cl-0b148ccc">115764</span></p></td><td class="cl-212ffd11"><p class="cl-bdccb39c"><span class="cl-0b148ccc">0.696</span></p></td><td class="cl-212ffd11"><p class="cl-bdccb39c"><span class="cl-0b148ccc">0.851</span></p></td><td class="cl-212ffd11"><p class="cl-bdccb39c"><span class="cl-0b148ccc">0.884</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-5f23df5d"><p class="cl-1d30df47"><span class="cl-0b148ccc">Clear_Cut_Vegetation</span></p></td><td class="cl-5f23df5d"><p class="cl-1d30df47"><span class="cl-0b148ccc">FALSE</span></p></td><td class="cl-212ffd11"><p class="cl-bdccb39c"><span class="cl-0b148ccc">41805</span></p></td><td class="cl-212ffd11"><p class="cl-bdccb39c"><span class="cl-0b148ccc">0.650</span></p></td><td class="cl-212ffd11"><p class="cl-bdccb39c"><span class="cl-0b148ccc">0.791</span></p></td><td class="cl-212ffd11"><p class="cl-bdccb39c"><span class="cl-0b148ccc">0.873</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-5f23df5d"><p class="cl-1d30df47"><span class="cl-0b148ccc">Water</span></p></td><td class="cl-5f23df5d"><p class="cl-1d30df47"><span class="cl-0b148ccc">FALSE</span></p></td><td class="cl-212ffd11"><p class="cl-bdccb39c"><span class="cl-0b148ccc">163484</span></p></td><td class="cl-212ffd11"><p class="cl-bdccb39c"><span class="cl-0b148ccc">-0.456</span></p></td><td class="cl-212ffd11"><p class="cl-bdccb39c"><span class="cl-0b148ccc">-0.379</span></p></td><td class="cl-212ffd11"><p class="cl-bdccb39c"><span class="cl-0b148ccc">0.206</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-5f23df5d"><p class="cl-1d30df47"><span class="cl-0b148ccc">Seasonally_Flooded</span></p></td><td class="cl-5f23df5d"><p class="cl-1d30df47"><span class="cl-0b148ccc">FALSE</span></p></td><td class="cl-212ffd11"><p class="cl-bdccb39c"><span class="cl-0b148ccc">30256</span></p></td><td class="cl-212ffd11"><p class="cl-bdccb39c"><span class="cl-0b148ccc">-0.035</span></p></td><td class="cl-212ffd11"><p class="cl-bdccb39c"><span class="cl-0b148ccc">0.073</span></p></td><td class="cl-212ffd11"><p class="cl-bdccb39c"><span class="cl-0b148ccc">0.562</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-13e067dc"><p class="cl-1d30df47"><span class="cl-0b148ccc">Wetland</span></p></td><td class="cl-13e067dc"><p class="cl-1d30df47"><span class="cl-0b148ccc">FALSE</span></p></td><td class="cl-adaf0255"><p class="cl-bdccb39c"><span class="cl-0b148ccc">166377</span></p></td><td class="cl-adaf0255"><p class="cl-bdccb39c"><span class="cl-0b148ccc">0.720</span></p></td><td class="cl-adaf0255"><p class="cl-bdccb39c"><span class="cl-0b148ccc">0.844</span></p></td><td class="cl-adaf0255"><p class="cl-bdccb39c"><span class="cl-0b148ccc">0.882</span></p></td></tr></tbody></table></div>
 </div>
 </div>
 <p>Three things in that table decide everything downstream.</p>
@@ -504,6 +425,8 @@ window.Quarto = {
 <p>Wetland has a median around 0.84, indistinguishable from forest, which is why water masking is applied before thresholding rather than after.</p>
 <p>Measuring the trade-off directly makes the cost of each published break explicit:</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>forest_ndvi <span class="ot">&lt;-</span> d<span class="sc">$</span>ndvi[d<span class="sc">$</span>class <span class="sc">%in%</span> leg<span class="sc">$</span>id[leg<span class="sc">$</span>forest]]</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>cleared     <span class="ot">&lt;-</span> d<span class="sc">$</span>ndvi[d<span class="sc">$</span>class <span class="sc">%in%</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">6</span>)]</span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>baseline    <span class="ot">&lt;-</span> stats<span class="sc">::</span><span class="fu">median</span>(forest_ndvi)</span>
@@ -516,45 +439,9 @@ window.Quarto = {
 <span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>             <span class="at">pct_forest_flagged =</span> <span class="fu">round</span>(<span class="dv">100</span> <span class="sc">*</span> <span class="fu">mean</span>(forest_ndvi <span class="sc">&lt;</span> cut), <span class="dv">1</span>))</span>
 <span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>}))</span>
 <span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>sens</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
 <div class="cell-output-display">
-<div class="kable-table">
-<table class="caption-top table table-sm table-striped small">
-<thead>
-<tr class="header">
-<th style="text-align: right;">dNDVI_threshold</th>
-<th style="text-align: right;">ndvi_below</th>
-<th style="text-align: right;">pct_cleared_caught</th>
-<th style="text-align: right;">pct_forest_flagged</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: right;">0.10</td>
-<td style="text-align: right;">0.743</td>
-<td style="text-align: right;">75.7</td>
-<td style="text-align: right;">2.5</td>
-</tr>
-<tr class="even">
-<td style="text-align: right;">0.15</td>
-<td style="text-align: right;">0.693</td>
-<td style="text-align: right;">68.2</td>
-<td style="text-align: right;">1.4</td>
-</tr>
-<tr class="odd">
-<td style="text-align: right;">0.20</td>
-<td style="text-align: right;">0.643</td>
-<td style="text-align: right;">60.8</td>
-<td style="text-align: right;">0.9</td>
-</tr>
-<tr class="even">
-<td style="text-align: right;">0.30</td>
-<td style="text-align: right;">0.543</td>
-<td style="text-align: right;">46.7</td>
-<td style="text-align: right;">0.5</td>
-</tr>
-</tbody>
-</table>
-</div>
+<div class="tabwid tabwid_left"><style>.cl-012bb927{table-layout:auto;}.cl-0b148ccc{font-family:'Arial';font-size:9pt;font-weight:normal;font-style:normal;text-decoration:none;color:rgba(0, 0, 0, 1.00);background-color:transparent;}.cl-bdccb39c{margin:0;text-align:right;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);padding-bottom:2pt;padding-top:2pt;padding-left:5pt;padding-right:5pt;line-height: 1.15;background-color:transparent;}.cl-b17086d4{background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 1.5pt solid rgba(102, 102, 102, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-212ffd11{background-color:transparent;vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-adaf0255{background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}</style><table data-quarto-disable-processing="true" class="cl-012bb927 no-shadow-dom"><thead><tr style="overflow-wrap:break-word;"><th class="cl-b17086d4"><p class="cl-bdccb39c"><span class="cl-0b148ccc">dNDVI_threshold</span></p></th><th class="cl-b17086d4"><p class="cl-bdccb39c"><span class="cl-0b148ccc">ndvi_below</span></p></th><th class="cl-b17086d4"><p class="cl-bdccb39c"><span class="cl-0b148ccc">pct_cleared_caught</span></p></th><th class="cl-b17086d4"><p class="cl-bdccb39c"><span class="cl-0b148ccc">pct_forest_flagged</span></p></th></tr></thead><tbody><tr style="overflow-wrap:break-word;"><td class="cl-212ffd11"><p class="cl-bdccb39c"><span class="cl-0b148ccc">0.10</span></p></td><td class="cl-212ffd11"><p class="cl-bdccb39c"><span class="cl-0b148ccc">0.743</span></p></td><td class="cl-212ffd11"><p class="cl-bdccb39c"><span class="cl-0b148ccc">75.7</span></p></td><td class="cl-212ffd11"><p class="cl-bdccb39c"><span class="cl-0b148ccc">2.5</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-212ffd11"><p class="cl-bdccb39c"><span class="cl-0b148ccc">0.15</span></p></td><td class="cl-212ffd11"><p class="cl-bdccb39c"><span class="cl-0b148ccc">0.693</span></p></td><td class="cl-212ffd11"><p class="cl-bdccb39c"><span class="cl-0b148ccc">68.2</span></p></td><td class="cl-212ffd11"><p class="cl-bdccb39c"><span class="cl-0b148ccc">1.4</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-212ffd11"><p class="cl-bdccb39c"><span class="cl-0b148ccc">0.20</span></p></td><td class="cl-212ffd11"><p class="cl-bdccb39c"><span class="cl-0b148ccc">0.643</span></p></td><td class="cl-212ffd11"><p class="cl-bdccb39c"><span class="cl-0b148ccc">60.8</span></p></td><td class="cl-212ffd11"><p class="cl-bdccb39c"><span class="cl-0b148ccc">0.9</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-adaf0255"><p class="cl-bdccb39c"><span class="cl-0b148ccc">0.30</span></p></td><td class="cl-adaf0255"><p class="cl-bdccb39c"><span class="cl-0b148ccc">0.543</span></p></td><td class="cl-adaf0255"><p class="cl-bdccb39c"><span class="cl-0b148ccc">46.7</span></p></td><td class="cl-adaf0255"><p class="cl-bdccb39c"><span class="cl-0b148ccc">0.5</span></p></td></tr></tbody></table></div>
 </div>
 </div>
 <p>Read the third column. The “Low severity” break of 0.10 catches about three quarters of genuinely cleared ground. The “Moderate” break of 0.20 catches three fifths. The “High severity” break of 0.35, extrapolating past the last row, catches well under half. Every one of those misses is omitted deforestation, and omission understates emissions, which is the direction that concerns an auditor most.</p>
@@ -564,6 +451,8 @@ window.Quarto = {
 <h3 data-number="7.3.2" class="anchored" data-anchor-id="distributional-diagnostics"><span class="header-section-number">7.3.2</span> Distributional Diagnostics</h3>
 <p>Since defaults cannot be trusted, the threshold has to be read off the data. The diagnostic is the histogram of the difference image, and it supports three readings.</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>graphics<span class="sc">::</span><span class="fu">hist</span>(forest_ndvi, <span class="at">breaks =</span> <span class="dv">60</span>, <span class="at">xlim =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="fl">0.2</span>, <span class="dv">1</span>), <span class="at">col =</span> <span class="st">"#1E844980"</span>,</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>     <span class="at">border =</span> <span class="cn">NA</span>, <span class="at">main =</span> <span class="st">""</span>, <span class="at">xlab =</span> <span class="st">"NDVI"</span>, <span class="at">ylab =</span> <span class="st">"Cells"</span>)</span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>graphics<span class="sc">::</span><span class="fu">hist</span>(cleared, <span class="at">breaks =</span> <span class="dv">60</span>, <span class="at">col =</span> <span class="st">"#D7C49C99"</span>, <span class="at">border =</span> <span class="cn">NA</span>, <span class="at">add =</span> <span class="cn">TRUE</span>)</span>
@@ -571,10 +460,11 @@ window.Quarto = {
 <span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>graphics<span class="sc">::</span><span class="fu">legend</span>(<span class="st">"topleft"</span>, <span class="at">bty =</span> <span class="st">"n"</span>,</span>
 <span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>       <span class="at">legend =</span> <span class="fu">c</span>(<span class="st">"Forest"</span>, <span class="st">"Cleared"</span>, <span class="st">"Breaks: 0.10 / 0.20 / 0.35"</span>),</span>
 <span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>       <span class="at">fill =</span> <span class="fu">c</span>(<span class="st">"#1E844980"</span>, <span class="st">"#D7C49C99"</span>, <span class="cn">NA</span>), <span class="at">border =</span> <span class="cn">NA</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="07-risk_files/figure-html/unnamed-chunk-4-1.png" class="img-fluid figure-img" width="2100"></p>
+<p><img src="07-risk_files/figure-html/unnamed-chunk-5-1.png" class="img-fluid figure-img" width="2100"></p>
 <figcaption>NDVI distribution for forest and for cleared classes, with the published dNDVI breaks marked relative to the forest median.</figcaption>
 </figure>
 </div>
@@ -597,11 +487,6 @@ window.Quarto = {
 <p>Detecting loss is half the task. Deciding its cause determines whether it is a reversal the project must account for, a natural disturbance that may be excluded, or a leakage signal on land the proponent controls elsewhere.</p>
 <p>No single index answers it. The cross-check does:</p>
 <table class="caption-top table">
-<colgroup>
-<col style="width: 33%">
-<col style="width: 33%">
-<col style="width: 33%">
-</colgroup>
 <thead>
 <tr class="header">
 <th>Signal</th>
@@ -633,6 +518,8 @@ window.Quarto = {
 <p>The most reliable attribution cue is the shape of the patch. Anthropogenic clearing follows property and operational boundaries, so it has straight edges, right angles, and fills its bounding box. Natural disturbance follows wind, terrain and hydrology, so it is curvilinear and amorphous.</p>
 <p>That is a testable claim, and the labelled map lets it be tested. Rectangularity, the ratio of a patch’s area to the area of its bounding box, formalises it:</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>rectangularity <span class="ot">&lt;-</span> <span class="cf">function</span>(class_ids, <span class="at">min_cells =</span> <span class="dv">40</span>) {</span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  m <span class="ot">&lt;-</span> terra<span class="sc">::</span><span class="fu">ifel</span>(cw <span class="sc">%in%</span> class_ids, <span class="dv">1</span>, <span class="cn">NA</span>)</span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>  p <span class="ot">&lt;-</span> terra<span class="sc">::</span><span class="fu">as.polygons</span>(terra<span class="sc">::</span><span class="fu">patches</span>(m, <span class="at">directions =</span> <span class="dv">8</span>), <span class="at">dissolve =</span> <span class="cn">TRUE</span>) <span class="sc">|&gt;</span> sf<span class="sc">::</span><span class="fu">st_as_sf</span>()</span>
@@ -652,30 +539,9 @@ window.Quarto = {
 <span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a>  <span class="at">patches     =</span> <span class="fu">c</span>(<span class="fu">length</span>(anthro), <span class="fu">length</span>(natural)),</span>
 <span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a>  <span class="at">median_rect =</span> <span class="fu">round</span>(<span class="fu">c</span>(stats<span class="sc">::</span><span class="fu">median</span>(anthro), stats<span class="sc">::</span><span class="fu">median</span>(natural)), <span class="dv">3</span>)</span>
 <span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
 <div class="cell-output-display">
-<div class="kable-table">
-<table class="caption-top table table-sm table-striped small">
-<thead>
-<tr class="header">
-<th style="text-align: left;">origin</th>
-<th style="text-align: right;">patches</th>
-<th style="text-align: right;">median_rect</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;">Clear cut (bare, burned)</td>
-<td style="text-align: right;">110</td>
-<td style="text-align: right;">0.560</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Wetland, seasonally flooded</td>
-<td style="text-align: right;">142</td>
-<td style="text-align: right;">0.539</td>
-</tr>
-</tbody>
-</table>
-</div>
+<div class="tabwid tabwid_left"><style>.cl-012bb927{table-layout:auto;}.cl-0b148ccc{font-family:'Arial';font-size:9pt;font-weight:normal;font-style:normal;text-decoration:none;color:rgba(0, 0, 0, 1.00);background-color:transparent;}.cl-1d30df47{margin:0;text-align:left;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);padding-bottom:2pt;padding-top:2pt;padding-left:5pt;padding-right:5pt;line-height: 1.15;background-color:transparent;}.cl-bdccb39c{margin:0;text-align:right;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);padding-bottom:2pt;padding-top:2pt;padding-left:5pt;padding-right:5pt;line-height: 1.15;background-color:transparent;}.cl-205c961f{background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 1.5pt solid rgba(102, 102, 102, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-b17086d4{background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 1.5pt solid rgba(102, 102, 102, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-5f23df5d{background-color:transparent;vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-212ffd11{background-color:transparent;vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-13e067dc{background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-adaf0255{background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}</style><table data-quarto-disable-processing="true" class="cl-012bb927 no-shadow-dom"><thead><tr style="overflow-wrap:break-word;"><th class="cl-205c961f"><p class="cl-1d30df47"><span class="cl-0b148ccc">origin</span></p></th><th class="cl-b17086d4"><p class="cl-bdccb39c"><span class="cl-0b148ccc">patches</span></p></th><th class="cl-b17086d4"><p class="cl-bdccb39c"><span class="cl-0b148ccc">median_rect</span></p></th></tr></thead><tbody><tr style="overflow-wrap:break-word;"><td class="cl-5f23df5d"><p class="cl-1d30df47"><span class="cl-0b148ccc">Clear cut (bare, burned)</span></p></td><td class="cl-212ffd11"><p class="cl-bdccb39c"><span class="cl-0b148ccc">110</span></p></td><td class="cl-212ffd11"><p class="cl-bdccb39c"><span class="cl-0b148ccc">0.560</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-13e067dc"><p class="cl-1d30df47"><span class="cl-0b148ccc">Wetland, seasonally flooded</span></p></td><td class="cl-adaf0255"><p class="cl-bdccb39c"><span class="cl-0b148ccc">142</span></p></td><td class="cl-adaf0255"><p class="cl-bdccb39c"><span class="cl-0b148ccc">0.539</span></p></td></tr></tbody></table></div>
 </div>
 </div>
 <p>The cleared patches sit marginally above the natural ones, and the difference is far too small to separate anything. As a summary statistic over all patches, the edge geometry rule fails here.</p>
@@ -688,6 +554,8 @@ window.Quarto = {
 <p>Where disturbance is <em>likely</em> is a different question from where it happened, and it is the one that drives a baseline. Under VM0048 and the associated allocation tooling, a risk map distributes an expected quantity of future loss across the landscape in proportion to modelled pressure.</p>
 <p>The covariates are distances. Pressure falls with distance from existing clearing, from roads, from settlements and from water, and rises on flat ground. Two of those are computable from the map itself:</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>forest_mask <span class="ot">&lt;-</span> terra<span class="sc">::</span><span class="fu">ifel</span>(cw <span class="sc">%in%</span> leg<span class="sc">$</span>id[leg<span class="sc">$</span>forest], <span class="dv">1</span>, <span class="cn">NA</span>)</span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>edge        <span class="ot">&lt;-</span> terra<span class="sc">::</span><span class="fu">boundaries</span>(forest_mask, <span class="at">inner =</span> <span class="cn">FALSE</span>)</span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>dist_edge   <span class="ot">&lt;-</span> terra<span class="sc">::</span><span class="fu">distance</span>(edge) <span class="sc">/</span> <span class="dv">1000</span></span>
@@ -702,54 +570,45 @@ window.Quarto = {
 <span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>risk_edge  <span class="ot">&lt;-</span> <span class="dv">1</span> <span class="sc">-</span> <span class="fu">normalise</span>(dist_edge)</span>
 <span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a>risk_clear <span class="ot">&lt;-</span> <span class="dv">1</span> <span class="sc">-</span> <span class="fu">normalise</span>(dist_clear)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
 </div>
 <p>Both are inverted, because risk rises as distance falls. Forgetting the inversion produces a map that is exactly wrong and looks entirely plausible.</p>
 <section id="index-weighting" class="level3" data-number="7.6.1">
 <h3 data-number="7.6.1" class="anchored" data-anchor-id="index-weighting"><span class="header-section-number">7.6.1</span> Index Weighting</h3>
 <p>The covariates are combined as a weighted sum. A published implementation uses these weights:</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>weights <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">edge =</span> <span class="fl">0.2</span>, <span class="at">roads =</span> <span class="fl">0.2</span>, <span class="at">places =</span> <span class="fl">0.2</span>,</span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>             <span class="at">urban =</span> <span class="fl">0.1</span>, <span class="at">water =</span> <span class="fl">0.1</span>, <span class="at">slope =</span> <span class="fl">0.1</span>)</span>
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="fu">sum</span>(weights)</span>
 <span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] 0.9</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
 </div>
 <p>They sum to 0.9, not 1.0. The consequence is not that the map is wrong: the index is rescaled to zero-one afterwards, and the allocation step below normalises by the zonal sum, so a constant factor cancels. The consequence is that the number cannot be audited. Nobody reading the index can tell whether the missing tenth is a dropped covariate, a typing error, or an intentional choice, and a verifier confronted with weights that do not sum to unity is entitled to reject the whole construction until it is explained.</p>
 <p>Weights should sum to one and each should be justified. With the two covariates available here:</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>risk <span class="ot">&lt;-</span> <span class="fl">0.5</span> <span class="sc">*</span> risk_edge <span class="sc">+</span> <span class="fl">0.5</span> <span class="sc">*</span> risk_clear</span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>risk <span class="ot">&lt;-</span> <span class="fu">normalise</span>(risk)</span>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(risk) <span class="ot">&lt;-</span> <span class="st">"risk"</span></span>
 <span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>terra<span class="sc">::</span><span class="fu">global</span>(risk, stats<span class="sc">::</span>quantile, <span class="at">probs =</span> <span class="fu">c</span>(<span class="fl">0.05</span>, <span class="fl">0.5</span>, <span class="fl">0.95</span>), <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
 <div class="cell-output-display">
-<div class="kable-table">
-<table class="caption-top table table-sm table-striped small">
-<thead>
-<tr class="header">
-<th style="text-align: left;"></th>
-<th style="text-align: right;">X5.</th>
-<th style="text-align: right;">X50.</th>
-<th style="text-align: right;">X95.</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;">risk</td>
-<td style="text-align: right;">0.4986704</td>
-<td style="text-align: right;">0.87953</td>
-<td style="text-align: right;">0.9942256</td>
-</tr>
-</tbody>
-</table>
-</div>
+<div class="tabwid tabwid_left"><style>.cl-012bb927{table-layout:auto;}.cl-0b148ccc{font-family:'Arial';font-size:9pt;font-weight:normal;font-style:normal;text-decoration:none;color:rgba(0, 0, 0, 1.00);background-color:transparent;}.cl-1d30df47{margin:0;text-align:left;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);padding-bottom:2pt;padding-top:2pt;padding-left:5pt;padding-right:5pt;line-height: 1.15;background-color:transparent;}.cl-bdccb39c{margin:0;text-align:right;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);padding-bottom:2pt;padding-top:2pt;padding-left:5pt;padding-right:5pt;line-height: 1.15;background-color:transparent;}.cl-205c961f{background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 1.5pt solid rgba(102, 102, 102, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-b17086d4{background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 1.5pt solid rgba(102, 102, 102, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-13e067dc{background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-adaf0255{background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}</style><table data-quarto-disable-processing="true" class="cl-012bb927 no-shadow-dom"><thead><tr style="overflow-wrap:break-word;"><th class="cl-205c961f"><p class="cl-1d30df47"><span class="cl-0b148ccc"></span></p></th><th class="cl-b17086d4"><p class="cl-bdccb39c"><span class="cl-0b148ccc">X5.</span></p></th><th class="cl-b17086d4"><p class="cl-bdccb39c"><span class="cl-0b148ccc">X50.</span></p></th><th class="cl-b17086d4"><p class="cl-bdccb39c"><span class="cl-0b148ccc">X95.</span></p></th></tr></thead><tbody><tr style="overflow-wrap:break-word;"><td class="cl-13e067dc"><p class="cl-1d30df47"><span class="cl-0b148ccc">risk</span></p></td><td class="cl-adaf0255"><p class="cl-bdccb39c"><span class="cl-0b148ccc">0.4986704</span></p></td><td class="cl-adaf0255"><p class="cl-bdccb39c"><span class="cl-0b148ccc">0.87953</span></p></td><td class="cl-adaf0255"><p class="cl-bdccb39c"><span class="cl-0b148ccc">0.9942256</span></p></td></tr></tbody></table></div>
 </div>
 </div>
 <div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>terra<span class="sc">::</span><span class="fu">plot</span>(risk, <span class="at">col =</span> grDevices<span class="sc">::</span><span class="fu">hcl.colors</span>(<span class="dv">50</span>, <span class="st">"Inferno"</span>), <span class="at">mar =</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">2</span>, <span class="dv">2</span>, <span class="dv">4</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="07-risk_files/figure-html/unnamed-chunk-9-1.png" class="img-fluid figure-img" width="2100"></p>
+<p><img src="07-risk_files/figure-html/unnamed-chunk-10-1.png" class="img-fluid figure-img" width="2100"></p>
 <figcaption>Deforestation risk index over the Rondonia window, with mapped forest outlined.</figcaption>
 </figure>
 </div>
@@ -764,6 +623,8 @@ window.Quarto = {
 \times \text{AnnualLoss}_{\text{zone}}\]</span></p>
 <p>In practice the fraction is computed as a per-zone factor and multiplied through, which is the same arithmetic in a form that rasterises:</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>annual_loss_ha <span class="ot">&lt;-</span> <span class="dv">4654</span>          <span class="co"># zone expected annual loss, hectares</span></span>
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>risk_forest    <span class="ot">&lt;-</span> terra<span class="sc">::</span><span class="fu">mask</span>(risk, forest_mask)</span>
 <span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>risk_sum       <span class="ot">&lt;-</span> terra<span class="sc">::</span><span class="fu">global</span>(risk_forest, <span class="st">"sum"</span>, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)[<span class="dv">1</span>, <span class="dv">1</span>]</span>
@@ -776,25 +637,9 @@ window.Quarto = {
 <span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a>  <span class="at">loss_factor     =</span> <span class="fu">signif</span>(loss_factor, <span class="dv">3</span>),</span>
 <span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a>  <span class="at">allocated_total =</span> <span class="fu">round</span>(terra<span class="sc">::</span><span class="fu">global</span>(allocated, <span class="st">"sum"</span>, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)[<span class="dv">1</span>, <span class="dv">1</span>], <span class="dv">1</span>)</span>
 <span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
 <div class="cell-output-display">
-<div class="kable-table">
-<table class="caption-top table table-sm table-striped small">
-<thead>
-<tr class="header">
-<th style="text-align: right;">risk_sum</th>
-<th style="text-align: right;">loss_factor</th>
-<th style="text-align: right;">allocated_total</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: right;">719113</td>
-<td style="text-align: right;">0.00647</td>
-<td style="text-align: right;">4654</td>
-</tr>
-</tbody>
-</table>
-</div>
+<div class="tabwid tabwid_left"><style>.cl-012bb927{table-layout:auto;}.cl-0b148ccc{font-family:'Arial';font-size:9pt;font-weight:normal;font-style:normal;text-decoration:none;color:rgba(0, 0, 0, 1.00);background-color:transparent;}.cl-bdccb39c{margin:0;text-align:right;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);padding-bottom:2pt;padding-top:2pt;padding-left:5pt;padding-right:5pt;line-height: 1.15;background-color:transparent;}.cl-b17086d4{background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 1.5pt solid rgba(102, 102, 102, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-adaf0255{background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}</style><table data-quarto-disable-processing="true" class="cl-012bb927 no-shadow-dom"><thead><tr style="overflow-wrap:break-word;"><th class="cl-b17086d4"><p class="cl-bdccb39c"><span class="cl-0b148ccc">risk_sum</span></p></th><th class="cl-b17086d4"><p class="cl-bdccb39c"><span class="cl-0b148ccc">loss_factor</span></p></th><th class="cl-b17086d4"><p class="cl-bdccb39c"><span class="cl-0b148ccc">allocated_total</span></p></th></tr></thead><tbody><tr style="overflow-wrap:break-word;"><td class="cl-adaf0255"><p class="cl-bdccb39c"><span class="cl-0b148ccc">719113</span></p></td><td class="cl-adaf0255"><p class="cl-bdccb39c"><span class="cl-0b148ccc">0.00647</span></p></td><td class="cl-adaf0255"><p class="cl-bdccb39c"><span class="cl-0b148ccc">4654</span></p></td></tr></tbody></table></div>
 </div>
 </div>
 <p>The allocated total reproduces the input by construction. That is the property to check first on any allocation: it is a redistribution, not a model of how much will be lost, and if the totals do not close the implementation is broken. Everything about <em>how much</em> comes from the historical rate, which the baseline chapter treats, and everything about <em>where</em> comes from the risk index above.</p>
@@ -805,14 +650,20 @@ window.Quarto = {
 <p>Activity displaced outside a project boundary is leakage, and it is assessed on a belt drawn around the project. The rules are prescriptive: a belt of a stated width, then a sequence of exclusions for land where deforestation could not plausibly be displaced, or where it would be attributed elsewhere.</p>
 <p>The exclusions typically remove ground within a set distance of existing road infrastructure, ground steeper than ten per cent, mapped wetlands, and protected areas in the stricter management categories. The slope rule is worth writing carefully, because it is a strict inequality:</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>slope_pct     <span class="ot">&lt;-</span> <span class="fu">tan</span>(terra<span class="sc">::</span><span class="fu">terrain</span>(dem, <span class="st">"slope"</span>, <span class="at">unit =</span> <span class="st">"degrees"</span>) <span class="sc">*</span> pi <span class="sc">/</span> <span class="dv">180</span>) <span class="sc">*</span> <span class="dv">100</span></span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>slope_invalid <span class="ot">&lt;-</span> slope_pct <span class="sc">&gt;</span> <span class="dv">10</span>          <span class="co"># strictly greater, not &gt;=</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
 </div>
 <p>The combination step is where implementations fail. Each mask produces a residual belt, the belt minus that exclusion, and the valid area is the ground that survives <em>every</em> exclusion. That is an intersection:</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>valid <span class="ot">&lt;-</span> <span class="fu">Reduce</span>(sf<span class="sc">::</span>st_intersection,</span>
 <span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>                <span class="fu">list</span>(belt_minus_roads, belt_minus_slope,</span>
 <span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>                     belt_minus_wetland, belt_minus_protected))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
 </div>
 <p>Chaining <code>st_union()</code> across the four residuals instead, which is an easy slip because each residual is itself called a leakage area, readmits every excluded parcel: a pixel excluded by the slope mask survives in the roads residual, and the union restores it. The resulting belt is larger than it should be in a direction that suits the project. A verifier reproducing a leakage area should check the set operation before checking the arithmetic.</p>
 <section id="standards-divergence" class="level4 unnumbered unlisted verification">

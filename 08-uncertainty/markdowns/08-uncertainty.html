@@ -103,7 +103,7 @@ div.csl-indent {
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-e3945d8c3cee337bd3433766b319f5cf.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-4f0146e8642b3e55a1fe438ff7062779.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -131,6 +131,8 @@ div.csl-indent {
     "search-label": "Search"
   }
 }</script>
+<link href="../../site_libs/tabwid-1.1.3/tabwid.css" rel="stylesheet">
+<script src="../../site_libs/tabwid-1.1.3/tabwid.js"></script>
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
   <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
@@ -338,6 +340,8 @@ window.Quarto = {
 <h2 data-number="8.2" class="anchored" data-anchor-id="carbon-estimate"><span class="header-section-number">8.2</span> Carbon Estimate</h2>
 <p>We convert diameters to aboveground biomass with a published generic hardwood equation <span class="citation" data-cites="jenkins2003biomass">(<a href="../../archive/references/references.html#ref-jenkins2003biomass" role="doc-biblioref">Jenkins et al., 2003</a>)</span>, apply the IPCC default carbon fraction of 0.47 <span class="citation" data-cites="ipcc2006gl">(<a href="../../archive/references/references.html#ref-ipcc2006gl" role="doc-biblioref">IPCC, 2006</a>)</span>, and scale to the plot area:</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>stems <span class="ot">&lt;-</span> utils<span class="sc">::</span><span class="fu">read.csv</span>(<span class="st">"../data/scbi_stems.csv"</span>)</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -351,6 +355,7 @@ window.Quarto = {
 <span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">c</span>(<span class="at">total_MgC =</span> total_C, <span class="at">MgC_per_ha =</span> C_per_ha), <span class="dv">1</span>)</span>
 <span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  total_MgC MgC_per_ha </span></span>
 <span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;     2871.0      112.1</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
 </div>
 <p>That point estimate is the easy part. Three distinct sources of error sit beneath it: sampling error from measuring plots rather than the whole population, model error in the allometric equation, and parameter error in constants like the carbon fraction.</p>
 </section>
@@ -358,6 +363,8 @@ window.Quarto = {
 <h2 data-number="8.3" class="anchored" data-anchor-id="sampling-error"><span class="header-section-number">8.3</span> Sampling Error</h2>
 <p>Divide the plot into quadrats and each becomes a sample of carbon density. The variation among them is the sampling uncertainty of the plot mean, summarised by the standard error and a confidence interval. The <a href="../../A1-primers/markdowns/A1-primers.html">statistical primers appendix</a> sets out the difference between a standard deviation and a standard error.</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>stems<span class="sc">$</span>quadrat <span class="ot">&lt;-</span> <span class="fu">paste</span>(<span class="fu">cut</span>(stems<span class="sc">$</span>gx, <span class="dv">8</span>), <span class="fu">cut</span>(stems<span class="sc">$</span>gy, <span class="dv">12</span>))</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>quadrat_area  <span class="ot">&lt;-</span> <span class="fl">25.6</span> <span class="sc">/</span> (<span class="dv">8</span> <span class="sc">*</span> <span class="dv">12</span>)                 <span class="co"># ha per quadrat (equal-area cut)</span></span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -371,6 +378,7 @@ window.Quarto = {
 <span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">c</span>(<span class="at">mean =</span> m, <span class="at">se =</span> se, <span class="at">lower =</span> ci[<span class="dv">1</span>], <span class="at">upper =</span> ci[<span class="dv">2</span>]), <span class="dv">1</span>)</span>
 <span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  mean    se lower upper </span></span>
 <span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 112.1   2.4 107.4 116.9</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
 </div>
 <p>The half-width relative to the mean is the number the standards care about: the wider it is, the deeper the deduction.</p>
 </section>
@@ -383,6 +391,8 @@ window.Quarto = {
 <p>Bias is signed and measures systematic error: it can be near zero while every individual prediction is badly wrong, because overestimates cancel underestimates. MAE is the typical error magnitude in the units of the data. MSE squares the residuals, so it is dominated by the largest ones, and RMSE is its square root, returned to the original units and therefore directly readable. Whether you prefer MAE or RMSE is a statement about how much you care about occasional large errors relative to many small ones, and in biomass work you should care a great deal, because a handful of large trees carry most of the carbon. Relative RMSE, the RMSE as a percentage of the observed mean, is what makes results comparable across species and datasets, and it is the quantity the crediting standards consume.</p>
 <p>Two definitions of <span class="math inline">\(R^2\)</span> circulate. The one above, one minus the residual sum of squares over the total, is the proportion of variance explained and can go negative for a bad model. The alternative, the squared correlation between observed and predicted, cannot go negative and will flatter a model with a systematic offset. This book uses the first throughout.</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>tm <span class="ot">&lt;-</span> utils<span class="sc">::</span><span class="fu">read.csv</span>(<span class="st">"../data/tree_measurements.csv"</span>)</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>metrics <span class="ot">&lt;-</span> <span class="cf">function</span>(obs, prd) {</span>
@@ -395,9 +405,12 @@ window.Quarto = {
 <span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">mape     =</span> <span class="dv">100</span> <span class="sc">*</span> <span class="fu">mean</span>(<span class="fu">abs</span>(e <span class="sc">/</span> obs)),</span>
 <span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">r2       =</span> <span class="dv">1</span> <span class="sc">-</span> <span class="fu">sum</span>(e<span class="sc">^</span><span class="dv">2</span>) <span class="sc">/</span> <span class="fu">sum</span>((obs <span class="sc">-</span> <span class="fu">mean</span>(obs))<span class="sc">^</span><span class="dv">2</span>))</span>
 <span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
 </div>
 <p>Fit the standard log-log allometry. Fitting on logs stabilises the variance, but exponentiating the prediction returns the median rather than the mean and biases the result low, so the fit carries the Baskerville correction factor <span class="math inline">\(\exp(\hat{\sigma}^2/2)\)</span> <span class="citation" data-cites="baskerville1972">(<a href="../../archive/references/references.html#ref-baskerville1972" role="doc-biblioref">Baskerville, 1972</a>)</span>:</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>fit <span class="ot">&lt;-</span> stats<span class="sc">::</span><span class="fu">lm</span>(<span class="fu">log</span>(agb_kg) <span class="sc">~</span> <span class="fu">log</span>(dbh_cm), <span class="at">data =</span> tm)</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>cf  <span class="ot">&lt;-</span> <span class="fu">exp</span>(stats<span class="sc">::</span><span class="fu">sigma</span>(fit)<span class="sc">^</span><span class="dv">2</span> <span class="sc">/</span> <span class="dv">2</span>)                     <span class="co"># Baskerville correction</span></span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>pred <span class="ot">&lt;-</span> <span class="fu">exp</span>(stats<span class="sc">::</span><span class="fu">predict</span>(fit, tm)) <span class="sc">*</span> cf</span>
@@ -408,10 +421,13 @@ window.Quarto = {
 <span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">metrics</span>(tm<span class="sc">$</span>agb_kg, <span class="fu">exp</span>(stats<span class="sc">::</span><span class="fu">predict</span>(fit, tm))), <span class="dv">3</span>)   <span class="co"># uncorrected</span></span>
 <span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;     bias rel_bias      mae     rmse rel_rmse     mape       r2 </span></span>
 <span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   -3.429   -0.475   69.633  160.938   22.274   10.387    0.983</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
 </div>
 <p>The correction moves the relative bias from about <span class="math inline">\(-0.5\)</span> per cent to <span class="math inline">\(+0.3\)</span> per cent. That is small here and much larger in datasets with more residual scatter, and it is free, so there is no reason to omit it.</p>
 <p>Now the reason to compute more than one metric. Split the same predictions by diameter class:</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>tm<span class="sc">$</span>cls <span class="ot">&lt;-</span> <span class="fu">cut</span>(tm<span class="sc">$</span>dbh_cm, <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">20</span>, <span class="dv">40</span>, <span class="cn">Inf</span>), <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"&lt;20"</span>, <span class="st">"20-40"</span>, <span class="st">"&gt;40"</span>))</span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">t</span>(<span class="fu">sapply</span>(<span class="fu">split</span>(<span class="fu">seq_len</span>(<span class="fu">nrow</span>(tm)), tm<span class="sc">$</span>cls),</span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>               <span class="cf">function</span>(i) <span class="fu">metrics</span>(tm<span class="sc">$</span>agb_kg[i], pred[i]))), <span class="dv">2</span>)</span>
@@ -419,11 +435,14 @@ window.Quarto = {
 <span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; &lt;20   -0.44    -0.25  17.67  22.51    12.89 10.68 0.91</span></span>
 <span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 20-40 -0.81    -0.13  59.13  75.80    12.53 10.26 0.91</span></span>
 <span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; &gt;40   18.33     0.67 252.24 409.16    15.02  9.78 0.97</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
 </div>
 <p>MAPE is almost flat across the three classes, near ten per cent everywhere, while RMSE climbs from about 23 kg to over 400. Both are correct. The model is proportionally about as good on a large tree as on a small one, and in absolute terms it is eighteen times worse, which is what matters when those large trees hold most of the stand’s carbon. A report quoting only the percentage error conceals where the tonnes actually go.</p>
 <p>MAPE carries a specific hazard worth stating plainly: it divides by the observation, so it explodes as <span class="math inline">\(y_i\)</span> approaches zero and is undefined at zero. It is safe here because every harvested tree has substantial biomass. Applied to a variable that legitimately reaches zero, such as annual forest loss in a quiet year, it is meaningless, and that is the usual reason it is absent from carbon work.</p>
 <p>Finally, the single most effective way to reduce model error is usually not a cleverer equation but a narrower one:</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>pred_sp <span class="ot">&lt;-</span> <span class="fu">numeric</span>(<span class="fu">nrow</span>(tm))</span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (s <span class="cf">in</span> <span class="fu">unique</span>(tm<span class="sc">$</span>species)) {</span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>  i <span class="ot">&lt;-</span> tm<span class="sc">$</span>species <span class="sc">==</span> s</span>
@@ -433,6 +452,7 @@ window.Quarto = {
 <span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">metrics</span>(tm<span class="sc">$</span>agb_kg, pred_sp), <span class="dv">3</span>)</span>
 <span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;     bias rel_bias      mae     rmse rel_rmse     mape       r2 </span></span>
 <span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;    0.166    0.023   36.341   81.161   11.233    5.069    0.996</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
 </div>
 <p>Fitting one equation per species halves the relative RMSE, from about 22 per cent to about 11. Under the crediting arithmetic below, that difference is worth real money, and it required no new field data, only refusing to pool species that scale differently.</p>
 </section>
@@ -441,6 +461,8 @@ window.Quarto = {
 <p>Every number in the previous section is optimistic, because the model was scored on the same trees that determined its coefficients. Out-of-sample error is what a prediction on a new tree will actually cost, and cross-validation estimates it by repeatedly holding data back <span class="citation" data-cites="hastie2009esl">(<a href="../../archive/references/references.html#ref-hastie2009esl" role="doc-biblioref">Hastie et al., 2009</a>)</span>.</p>
 <p>The standard device is <span class="math inline">\(k\)</span>-fold: split the data into <span class="math inline">\(k\)</span> parts, fit on <span class="math inline">\(k-1\)</span> and predict the one held out, rotating until every observation has been predicted by a model that never saw it.</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">1</span>)</span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>k <span class="ot">&lt;-</span> <span class="dv">10</span></span>
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>fold <span class="ot">&lt;-</span> <span class="fu">sample</span>(<span class="fu">rep</span>(<span class="dv">1</span><span class="sc">:</span>k, <span class="at">length.out =</span> <span class="fu">nrow</span>(tm)))</span>
@@ -455,10 +477,13 @@ window.Quarto = {
 <span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">metrics</span>(tm<span class="sc">$</span>agb_kg, pred)[<span class="st">"rmse"</span>] <span class="sc">/</span> <span class="fu">metrics</span>(tm<span class="sc">$</span>agb_kg, p_cv)[<span class="st">"rmse"</span>], <span class="dv">4</span>)</span>
 <span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   rmse </span></span>
 <span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 0.9954</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
 </div>
 <p>The cross-validated error is essentially identical to the in-sample error, a ratio of 0.995. This is the honest result and it is worth dwelling on, because the reflex that cross-validation always exposes a worse number is wrong. Two parameters fitted to 6,681 observations cannot overfit; there is nothing to discover. Optimism is a function of model flexibility relative to sample size, not a tax on having been evaluated.</p>
 <p>Where it does bite is where forest data usually sits: a small sample and a model free enough to chase it. Take twenty-five trees and fit polynomials of rising degree, scoring each both in-sample and by leave-one-out:</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">7</span>)</span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>s <span class="ot">&lt;-</span> tm[<span class="fu">sample</span>(<span class="fu">nrow</span>(tm), <span class="dv">25</span>), ]</span>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>rmse <span class="ot">&lt;-</span> <span class="cf">function</span>(a, b) <span class="fu">sqrt</span>(<span class="fu">mean</span>((a <span class="sc">-</span> b)<span class="sc">^</span><span class="dv">2</span>))</span>
@@ -482,10 +507,13 @@ window.Quarto = {
 <span id="cb8-21"><a href="#cb8-21" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [6,]      6      89.9 160.0</span></span>
 <span id="cb8-22"><a href="#cb8-22" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [7,]      7      72.6 181.2</span></span>
 <span id="cb8-23"><a href="#cb8-23" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [8,]      8     100.1 398.7</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
 </div>
 <p>The two columns move in opposite directions. In-sample RMSE falls as the curve bends to meet the points; leave-one-out RMSE rises, and by degree eight it is more than three times the honest error of a straight line. Chosen on fit alone, the worst model looks the best. This is the entire argument for validating out of sample, and it is why the straight log-log line has survived a century of allometry.</p>
 <p>Which regime to use is a real choice. Leave-one-out fits <span class="math inline">\(n\)</span> models, is nearly unbiased, but has high variance and costs <span class="math inline">\(n\)</span> fits, which is fine at 25 trees and absurd at 6,681. Ten-fold costs ten fits and trades a little bias for much lower variance, and is the usual default. Monte Carlo cross-validation, also called repeated leave-group-out, draws a fresh random split many times, which decouples the number of repetitions from the sample size and, because every repetition gives a complete error estimate, yields a distribution rather than a point. For biomass work the split should be stratified by size class, so that a random draw cannot under-represent the large trees that dominate the total:</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">8787</span>)</span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>mc <span class="ot">&lt;-</span> <span class="fu">t</span>(<span class="fu">replicate</span>(<span class="dv">100</span>, {</span>
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>  tr <span class="ot">&lt;-</span> <span class="fu">unlist</span>(<span class="fu">lapply</span>(<span class="fu">split</span>(<span class="fu">seq_len</span>(<span class="fu">nrow</span>(tm)), tm<span class="sc">$</span>cls),</span>
@@ -501,12 +529,15 @@ window.Quarto = {
 <span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(stats<span class="sc">::</span><span class="fu">quantile</span>(mc[, <span class="st">"rel_rmse"</span>], <span class="fu">c</span>(<span class="fl">0.025</span>, <span class="fl">0.975</span>)), <span class="dv">2</span>)</span>
 <span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  2.5% 97.5% </span></span>
 <span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 17.97 26.75</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
 </div>
 <p>The mean relative RMSE agrees with the ten-fold figure, but the spread across repetitions is the extra information: the estimate is itself uncertain, and quoting it to three significant figures from a single split would overstate what is known. That distribution is the honest input to a deduction, and it is what the standards are asking for when they require an uncertainty estimate rather than a residual statistic.</p>
 <section id="metric-to-deduction" class="level4 unnumbered unlisted verification">
 <h4 class="unnumbered unlisted anchored" data-anchor-id="metric-to-deduction">Metric to Deduction</h4>
 <p>The crediting standards each convert a relative error into forgone credits, and they do it differently. ART-TREES scales the half-width of a 90 per cent interval:</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>art_deduction <span class="ot">&lt;-</span> <span class="cf">function</span>(rel_rmse_pct) {</span>
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>  <span class="dv">100</span> <span class="sc">*</span> <span class="fl">0.524417</span> <span class="sc">*</span> (rel_rmse_pct <span class="sc">/</span> <span class="dv">100</span>) <span class="sc">/</span> <span class="fl">1.645006</span></span>
 <span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>}</span>
@@ -515,6 +546,7 @@ window.Quarto = {
 <span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>        <span class="at">species   =</span> <span class="fu">art_deduction</span>(<span class="fu">metrics</span>(tm<span class="sc">$</span>agb_kg, pred_sp)[<span class="st">"rel_rmse"</span>])), <span class="dv">2</span>)</span>
 <span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; in_sample.rel_rmse          cross_val   species.rel_rmse </span></span>
 <span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;               7.08               6.99               3.58</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
 </div>
 <p>The deduction is roughly proportional to the relative RMSE, so halving the error by fitting per species roughly halves the credits forgone. Note also that the in-sample and cross-validated figures barely differ here, for the reason given above, and that a project quoting the in-sample number on a small dataset would be understating its own deduction.</p>
 </section>
@@ -523,6 +555,8 @@ window.Quarto = {
 <h4 class="unnumbered unlisted anchored" data-anchor-id="model-eligibility">Model Eligibility</h4>
 <p>Where a carbon estimate comes from a remotely sensed model rather than a field tally, ACR’s Framework for Remotely Sensed Quantification of Forest Carbon (v1.0, 2026) gates the model before any credit is calculated. Validation plots are installed independently of the calibration data, and the model must clear two tests: uncertainty computed from RMSE below 20 per cent, and uncertainty at the 90 per cent confidence interval at or below 10 per cent.</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>acr_eligibility <span class="ot">&lt;-</span> <span class="cf">function</span>(obs, prd) {</span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>  n    <span class="ot">&lt;-</span> <span class="fu">length</span>(obs); cbar <span class="ot">&lt;-</span> <span class="fu">mean</span>(obs)</span>
 <span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>  rmse <span class="ot">&lt;-</span> <span class="fu">sqrt</span>(<span class="fu">mean</span>((obs <span class="sc">-</span> prd)<span class="sc">^</span><span class="dv">2</span>))</span>
@@ -538,17 +572,23 @@ window.Quarto = {
 <span id="cb11-13"><a href="#cb11-13" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">acr_eligibility</span>(fp<span class="sc">$</span>carbon, fp<span class="sc">$</span>C_pred), <span class="dv">2</span>)</span>
 <span id="cb11-14"><a href="#cb11-14" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;        n     rmse unc_rmse   unc_ci </span></span>
 <span id="cb11-15"><a href="#cb11-15" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   140.00    28.25    17.43     2.42</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
 </div>
 <p>The two tests are not independent, and seeing why matters more than running them. Since the confidence interval is the RMSE divided by the root of the plot count, the second statistic is the first one rescaled:</p>
 <p><span class="math display">\[\text{UNC}_{CI} = \text{UNC}_{RMSE}\times\frac{1.645}{\sqrt{N}}\]</span></p>
 <p>The thresholds therefore bind equally when <span class="math inline">\(1.645/\sqrt{N} = 10/20\)</span>, which is <span class="math inline">\(N \approx 11\)</span> plots. Above about eleven validation plots the confidence-interval test is satisfied automatically whenever the RMSE test passes, so only one test is doing any work.</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>n_needed <span class="ot">&lt;-</span> <span class="cf">function</span>(unc_rmse) <span class="fu">ceiling</span>((unc_rmse <span class="sc">*</span> <span class="fl">1.645</span> <span class="sc">/</span> <span class="dv">10</span>)<span class="sc">^</span><span class="dv">2</span>)</span>
 <span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="fu">sapply</span>(<span class="fu">c</span>(<span class="dv">10</span>, <span class="dv">14</span>, <span class="dv">18</span>, <span class="dv">20</span>, <span class="dv">22</span>), n_needed)   <span class="co"># plots needed to clear the CI test</span></span>
 <span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1]  3  6  9 11 14</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
 </div>
 <p>A second property is less convenient. Run the same model through different draws of validation plots and eligibility itself moves:</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>sizes <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">10</span>, <span class="dv">15</span>, <span class="dv">20</span>, <span class="dv">30</span>)</span>
 <span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="fu">t</span>(<span class="fu">sapply</span>(sizes, <span class="cf">function</span>(n) {</span>
 <span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">set.seed</span>(n); i <span class="ot">&lt;-</span> <span class="fu">sample</span>(<span class="fu">nrow</span>(fp), n)</span>
@@ -561,6 +601,7 @@ window.Quarto = {
 <span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [2,] 15     20.9        0</span></span>
 <span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [3,] 20     17.0        1</span></span>
 <span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [4,] 30     14.0        1</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
 </div>
 <p>At fifteen plots this model fails and at twenty it passes, on nothing but which plots were drawn. Eligibility is a random variable, and a project that installs the minimum viable number of plots is buying a coin toss.</p>
 </section>
@@ -569,6 +610,8 @@ window.Quarto = {
 <h2 data-number="8.6" class="anchored" data-anchor-id="monte-carlo-propagation"><span class="header-section-number">8.6</span> Monte Carlo Propagation</h2>
 <p>Sampling error is only part of the story; the allometric model and the carbon fraction are uncertain too, and their errors compound. When error propagates through a non-linear function like <span class="math inline">\(a\,D^{b}\)</span>, the clean way to combine sources is Monte Carlo simulation: draw the uncertain inputs from their distributions many times, recompute the whole estimate each time, and read the spread of results <span class="citation" data-cites="ipcc2006gl">(<a href="../../archive/references/references.html#ref-ipcc2006gl" role="doc-biblioref">IPCC, 2006</a>)</span>. The <a href="../../A1-primers/markdowns/A1-primers.html">statistical primers appendix</a> explains why combining relative errors in quadrature is a special case, and how many iterations the simulation needs.</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">42</span>)</span>
 <span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>n_sim <span class="ot">&lt;-</span> <span class="dv">2000</span></span>
 <span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>sim <span class="ot">&lt;-</span> <span class="fu">numeric</span>(n_sim)</span>
@@ -582,15 +625,19 @@ window.Quarto = {
 <span id="cb14-11"><a href="#cb14-11" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">c</span>(<span class="at">mean =</span> <span class="fu">mean</span>(sim), <span class="at">lower =</span> mc_ci[<span class="dv">1</span>], <span class="at">upper =</span> mc_ci[<span class="dv">2</span>]), <span class="dv">1</span>)</span>
 <span id="cb14-12"><a href="#cb14-12" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;        mean  lower.2.5% upper.97.5% </span></span>
 <span id="cb14-13"><a href="#cb14-13" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;       113.9        74.3       165.6</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
 </div>
 <div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>graphics<span class="sc">::</span><span class="fu">hist</span>(sim, <span class="at">breaks =</span> <span class="dv">40</span>, <span class="at">col =</span> <span class="st">"grey80"</span>, <span class="at">border =</span> <span class="st">"white"</span>,</span>
 <span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>     <span class="at">main =</span> <span class="st">"Monte Carlo carbon density"</span>, <span class="at">xlab =</span> <span class="st">"MgC / ha"</span>)</span>
 <span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>graphics<span class="sc">::</span><span class="fu">abline</span>(<span class="at">v =</span> mc_ci, <span class="at">col =</span> <span class="st">"firebrick"</span>, <span class="at">lwd =</span> <span class="dv">2</span>, <span class="at">lty =</span> <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="08-uncertainty_files/figure-html/unnamed-chunk-15-1.png" class="img-fluid figure-img" width="2100"></p>
+<p><img src="08-uncertainty_files/figure-html/unnamed-chunk-16-1.png" class="img-fluid figure-img" width="2100"></p>
 </figure>
 </div>
 </div>
@@ -600,6 +647,8 @@ window.Quarto = {
 <h2 data-number="8.7" class="anchored" data-anchor-id="conservative-estimates"><span class="header-section-number">8.7</span> Conservative Estimates</h2>
 <p>The standards translate uncertainty into a deduction. A common rule is that when the half-width of the 90% or 95% interval exceeds a threshold (often 15% of the mean), credits are issued against the conservative lower bound rather than the mean. Computing the uncertainty percentage and the conservative estimate is a few lines:</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>half_width <span class="ot">&lt;-</span> (mc_ci[<span class="dv">2</span>] <span class="sc">-</span> mc_ci[<span class="dv">1</span>]) <span class="sc">/</span> <span class="dv">2</span></span>
 <span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>unc_pct    <span class="ot">&lt;-</span> <span class="dv">100</span> <span class="sc">*</span> half_width <span class="sc">/</span> <span class="fu">mean</span>(sim)</span>
 <span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>conservative <span class="ot">&lt;-</span> <span class="fu">mean</span>(sim) <span class="sc">-</span> half_width           <span class="co"># lower-bound crediting basis</span></span>
@@ -607,6 +656,7 @@ window.Quarto = {
 <span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>        <span class="at">mean =</span> <span class="fu">mean</span>(sim), <span class="at">conservative =</span> conservative), <span class="dv">1</span>)</span>
 <span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; uncertainty_pct.97.5%                  mean    conservative.97.5% </span></span>
 <span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;                  40.1                 113.9                  68.2</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
 </div>
 <p>If the uncertainty percentage clears the threshold, the gap between the mean and the conservative figure is credit the project forgoes for being imprecise, the direct financial incentive to measure better.</p>
 </section>
@@ -614,6 +664,8 @@ window.Quarto = {
 <h2 data-number="8.8" class="anchored" data-anchor-id="area-adjusted-estimation"><span class="header-section-number">8.8</span> Area-Adjusted Estimation</h2>
 <p>Land-cover mapping raises the same question for areas rather than carbon: a class area read straight off a map inherits the map’s classification errors, and good practice adjusts it and attaches a confidence interval <span class="citation" data-cites="olofsson2014gpg">(<a href="../../archive/references/references.html#ref-olofsson2014gpg" role="doc-biblioref">Olofsson et al., 2014</a>)</span>. This is the LULC counterpart of the carbon deduction, and it uses the confusion matrix from the disturbance chapter. We take mapped forest and non-forest areas and an error matrix, and compute the area-adjusted estimate:</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>A    <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">forest =</span> <span class="dv">18000</span>, <span class="at">nonforest =</span> <span class="dv">7000</span>)      <span class="co"># mapped area, ha</span></span>
 <span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>Atot <span class="ot">&lt;-</span> <span class="fu">sum</span>(A); W <span class="ot">&lt;-</span> A <span class="sc">/</span> Atot</span>
 <span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -633,6 +685,7 @@ window.Quarto = {
 <span id="cb17-17"><a href="#cb17-17" aria-hidden="true" tabindex="-1"></a>        <span class="at">ci_halfwidth_ha    =</span> ci_ha), <span class="dv">0</span>)</span>
 <span id="cb17-18"><a href="#cb17-18" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; mapped_forest_ha.forest      adjusted_forest_ha         ci_halfwidth_ha </span></span>
 <span id="cb17-19"><a href="#cb17-19" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;                   18000                   17940                     893</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
 </div>
 <p>The adjusted area differs from the mapped area because the map commits and omits forest at rates the reference sample reveals, and the confidence interval is the honest precision of the figure. A project that reports only the mapped area, with no adjustment and no interval, has reported a number no auditor can accept. A national workflow applies this class by class across the national legend; the estimator is the one above.</p>
 </section>
@@ -640,6 +693,8 @@ window.Quarto = {
 <h2 data-number="8.9" class="anchored" data-anchor-id="reported-and-adjusted"><span class="header-section-number">8.9</span> Reported and Adjusted</h2>
 <p>One year in isolation understates what this correction does. A crediting period runs for a decade, the adjustment is applied every year, and the interesting quantity is the gap between what a project reports and what it can defend. We run the same estimator across an eight-year record of mapped forest loss. Each year has its own reference sample and its own error rates, and both degrade towards the present, because recent imagery has had less interpretation effort and the map is harder to validate close to the reporting date.</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>years  <span class="ot">&lt;-</span> <span class="dv">2017</span><span class="sc">:</span><span class="dv">2024</span></span>
 <span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>Atot   <span class="ot">&lt;-</span> <span class="dv">250000</span>                              <span class="co"># ha in the accounting area</span></span>
 <span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>mapped <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1200</span>, <span class="dv">2400</span>, <span class="dv">4100</span>, <span class="dv">3300</span>, <span class="dv">3500</span>, <span class="dv">3700</span>, <span class="dv">6900</span>, <span class="dv">9200</span>)   <span class="co"># ha mapped as loss</span></span>
@@ -663,91 +718,15 @@ window.Quarto = {
 <span id="cb18-21"><a href="#cb18-21" aria-hidden="true" tabindex="-1"></a><span class="fu">data.frame</span>(<span class="at">year =</span> years, <span class="at">mapped =</span> mapped, <span class="at">adjusted =</span> <span class="fu">round</span>(adj),</span>
 <span id="cb18-22"><a href="#cb18-22" aria-hidden="true" tabindex="-1"></a>           <span class="at">lower =</span> <span class="fu">round</span>(adj <span class="sc">-</span> ci), <span class="at">upper =</span> <span class="fu">round</span>(adj <span class="sc">+</span> ci),</span>
 <span id="cb18-23"><a href="#cb18-23" aria-hidden="true" tabindex="-1"></a>           <span class="at">bias_pct =</span> <span class="fu">round</span>(<span class="dv">100</span> <span class="sc">*</span> (mapped <span class="sc">-</span> adj) <span class="sc">/</span> adj, <span class="dv">1</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
 <div class="cell-output-display">
-<div class="kable-table">
-<table class="caption-top table table-sm table-striped small">
-<thead>
-<tr class="header">
-<th style="text-align: right;">year</th>
-<th style="text-align: right;">mapped</th>
-<th style="text-align: right;">adjusted</th>
-<th style="text-align: right;">lower</th>
-<th style="text-align: right;">upper</th>
-<th style="text-align: right;">bias_pct</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: right;">2017</td>
-<td style="text-align: right;">1200</td>
-<td style="text-align: right;">1495</td>
-<td style="text-align: right;">729</td>
-<td style="text-align: right;">2261</td>
-<td style="text-align: right;">-19.8</td>
-</tr>
-<tr class="even">
-<td style="text-align: right;">2018</td>
-<td style="text-align: right;">2400</td>
-<td style="text-align: right;">2465</td>
-<td style="text-align: right;">1691</td>
-<td style="text-align: right;">3239</td>
-<td style="text-align: right;">-2.6</td>
-</tr>
-<tr class="odd">
-<td style="text-align: right;">2019</td>
-<td style="text-align: right;">4100</td>
-<td style="text-align: right;">3837</td>
-<td style="text-align: right;">2966</td>
-<td style="text-align: right;">4709</td>
-<td style="text-align: right;">6.8</td>
-</tr>
-<tr class="even">
-<td style="text-align: right;">2020</td>
-<td style="text-align: right;">3300</td>
-<td style="text-align: right;">3183</td>
-<td style="text-align: right;">2390</td>
-<td style="text-align: right;">3976</td>
-<td style="text-align: right;">3.7</td>
-</tr>
-<tr class="odd">
-<td style="text-align: right;">2021</td>
-<td style="text-align: right;">3500</td>
-<td style="text-align: right;">3406</td>
-<td style="text-align: right;">2529</td>
-<td style="text-align: right;">4283</td>
-<td style="text-align: right;">2.8</td>
-</tr>
-<tr class="even">
-<td style="text-align: right;">2022</td>
-<td style="text-align: right;">3700</td>
-<td style="text-align: right;">3489</td>
-<td style="text-align: right;">2579</td>
-<td style="text-align: right;">4400</td>
-<td style="text-align: right;">6.0</td>
-</tr>
-<tr class="odd">
-<td style="text-align: right;">2023</td>
-<td style="text-align: right;">6900</td>
-<td style="text-align: right;">5697</td>
-<td style="text-align: right;">4385</td>
-<td style="text-align: right;">7010</td>
-<td style="text-align: right;">21.1</td>
-</tr>
-<tr class="even">
-<td style="text-align: right;">2024</td>
-<td style="text-align: right;">9200</td>
-<td style="text-align: right;">7075</td>
-<td style="text-align: right;">5224</td>
-<td style="text-align: right;">8926</td>
-<td style="text-align: right;">30.0</td>
-</tr>
-</tbody>
-</table>
-</div>
+<div class="tabwid tabwid_left"><style>.cl-012bb927{table-layout:auto;}.cl-0b148ccc{font-family:'Arial';font-size:9pt;font-weight:normal;font-style:normal;text-decoration:none;color:rgba(0, 0, 0, 1.00);background-color:transparent;}.cl-bdccb39c{margin:0;text-align:right;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);padding-bottom:2pt;padding-top:2pt;padding-left:5pt;padding-right:5pt;line-height: 1.15;background-color:transparent;}.cl-b17086d4{background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 1.5pt solid rgba(102, 102, 102, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-212ffd11{background-color:transparent;vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-adaf0255{background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}</style><table data-quarto-disable-processing="true" class="cl-012bb927 no-shadow-dom"><thead><tr style="overflow-wrap:break-word;"><th class="cl-b17086d4"><p class="cl-bdccb39c"><span class="cl-0b148ccc">year</span></p></th><th class="cl-b17086d4"><p class="cl-bdccb39c"><span class="cl-0b148ccc">mapped</span></p></th><th class="cl-b17086d4"><p class="cl-bdccb39c"><span class="cl-0b148ccc">adjusted</span></p></th><th class="cl-b17086d4"><p class="cl-bdccb39c"><span class="cl-0b148ccc">lower</span></p></th><th class="cl-b17086d4"><p class="cl-bdccb39c"><span class="cl-0b148ccc">upper</span></p></th><th class="cl-b17086d4"><p class="cl-bdccb39c"><span class="cl-0b148ccc">bias_pct</span></p></th></tr></thead><tbody><tr style="overflow-wrap:break-word;"><td class="cl-212ffd11"><p class="cl-bdccb39c"><span class="cl-0b148ccc">2017</span></p></td><td class="cl-212ffd11"><p class="cl-bdccb39c"><span class="cl-0b148ccc">1200</span></p></td><td class="cl-212ffd11"><p class="cl-bdccb39c"><span class="cl-0b148ccc">1495</span></p></td><td class="cl-212ffd11"><p class="cl-bdccb39c"><span class="cl-0b148ccc">729</span></p></td><td class="cl-212ffd11"><p class="cl-bdccb39c"><span class="cl-0b148ccc">2261</span></p></td><td class="cl-212ffd11"><p class="cl-bdccb39c"><span class="cl-0b148ccc">-19.8</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-212ffd11"><p class="cl-bdccb39c"><span class="cl-0b148ccc">2018</span></p></td><td class="cl-212ffd11"><p class="cl-bdccb39c"><span class="cl-0b148ccc">2400</span></p></td><td class="cl-212ffd11"><p class="cl-bdccb39c"><span class="cl-0b148ccc">2465</span></p></td><td class="cl-212ffd11"><p class="cl-bdccb39c"><span class="cl-0b148ccc">1691</span></p></td><td class="cl-212ffd11"><p class="cl-bdccb39c"><span class="cl-0b148ccc">3239</span></p></td><td class="cl-212ffd11"><p class="cl-bdccb39c"><span class="cl-0b148ccc">-2.6</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-212ffd11"><p class="cl-bdccb39c"><span class="cl-0b148ccc">2019</span></p></td><td class="cl-212ffd11"><p class="cl-bdccb39c"><span class="cl-0b148ccc">4100</span></p></td><td class="cl-212ffd11"><p class="cl-bdccb39c"><span class="cl-0b148ccc">3837</span></p></td><td class="cl-212ffd11"><p class="cl-bdccb39c"><span class="cl-0b148ccc">2966</span></p></td><td class="cl-212ffd11"><p class="cl-bdccb39c"><span class="cl-0b148ccc">4709</span></p></td><td class="cl-212ffd11"><p class="cl-bdccb39c"><span class="cl-0b148ccc">6.8</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-212ffd11"><p class="cl-bdccb39c"><span class="cl-0b148ccc">2020</span></p></td><td class="cl-212ffd11"><p class="cl-bdccb39c"><span class="cl-0b148ccc">3300</span></p></td><td class="cl-212ffd11"><p class="cl-bdccb39c"><span class="cl-0b148ccc">3183</span></p></td><td class="cl-212ffd11"><p class="cl-bdccb39c"><span class="cl-0b148ccc">2390</span></p></td><td class="cl-212ffd11"><p class="cl-bdccb39c"><span class="cl-0b148ccc">3976</span></p></td><td class="cl-212ffd11"><p class="cl-bdccb39c"><span class="cl-0b148ccc">3.7</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-212ffd11"><p class="cl-bdccb39c"><span class="cl-0b148ccc">2021</span></p></td><td class="cl-212ffd11"><p class="cl-bdccb39c"><span class="cl-0b148ccc">3500</span></p></td><td class="cl-212ffd11"><p class="cl-bdccb39c"><span class="cl-0b148ccc">3406</span></p></td><td class="cl-212ffd11"><p class="cl-bdccb39c"><span class="cl-0b148ccc">2529</span></p></td><td class="cl-212ffd11"><p class="cl-bdccb39c"><span class="cl-0b148ccc">4283</span></p></td><td class="cl-212ffd11"><p class="cl-bdccb39c"><span class="cl-0b148ccc">2.8</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-212ffd11"><p class="cl-bdccb39c"><span class="cl-0b148ccc">2022</span></p></td><td class="cl-212ffd11"><p class="cl-bdccb39c"><span class="cl-0b148ccc">3700</span></p></td><td class="cl-212ffd11"><p class="cl-bdccb39c"><span class="cl-0b148ccc">3489</span></p></td><td class="cl-212ffd11"><p class="cl-bdccb39c"><span class="cl-0b148ccc">2579</span></p></td><td class="cl-212ffd11"><p class="cl-bdccb39c"><span class="cl-0b148ccc">4400</span></p></td><td class="cl-212ffd11"><p class="cl-bdccb39c"><span class="cl-0b148ccc">6.0</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-212ffd11"><p class="cl-bdccb39c"><span class="cl-0b148ccc">2023</span></p></td><td class="cl-212ffd11"><p class="cl-bdccb39c"><span class="cl-0b148ccc">6900</span></p></td><td class="cl-212ffd11"><p class="cl-bdccb39c"><span class="cl-0b148ccc">5697</span></p></td><td class="cl-212ffd11"><p class="cl-bdccb39c"><span class="cl-0b148ccc">4385</span></p></td><td class="cl-212ffd11"><p class="cl-bdccb39c"><span class="cl-0b148ccc">7010</span></p></td><td class="cl-212ffd11"><p class="cl-bdccb39c"><span class="cl-0b148ccc">21.1</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-adaf0255"><p class="cl-bdccb39c"><span class="cl-0b148ccc">2024</span></p></td><td class="cl-adaf0255"><p class="cl-bdccb39c"><span class="cl-0b148ccc">9200</span></p></td><td class="cl-adaf0255"><p class="cl-bdccb39c"><span class="cl-0b148ccc">7075</span></p></td><td class="cl-adaf0255"><p class="cl-bdccb39c"><span class="cl-0b148ccc">5224</span></p></td><td class="cl-adaf0255"><p class="cl-bdccb39c"><span class="cl-0b148ccc">8926</span></p></td><td class="cl-adaf0255"><p class="cl-bdccb39c"><span class="cl-0b148ccc">30.0</span></p></td></tr></tbody></table></div>
 </div>
 </div>
 <p>Plotting the two series together with the interval around the adjusted estimate is the single most useful figure a monitoring report can carry:</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>graphics<span class="sc">::</span><span class="fu">plot</span>(years, mapped, <span class="at">type =</span> <span class="st">"n"</span>, <span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fu">max</span>(adj <span class="sc">+</span> ci) <span class="sc">*</span> <span class="fl">1.05</span>),</span>
 <span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">""</span>, <span class="at">ylab =</span> <span class="st">"forest loss (ha)"</span>,</span>
 <span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>     <span class="at">main =</span> <span class="st">"Mapped against area-adjusted loss"</span>)</span>
@@ -758,10 +737,11 @@ window.Quarto = {
 <span id="cb19-8"><a href="#cb19-8" aria-hidden="true" tabindex="-1"></a>graphics<span class="sc">::</span><span class="fu">legend</span>(<span class="st">"topleft"</span>, <span class="fu">c</span>(<span class="st">"mapped (reported)"</span>, <span class="st">"area-adjusted"</span>, <span class="st">"95% interval"</span>),</span>
 <span id="cb19-9"><a href="#cb19-9" aria-hidden="true" tabindex="-1"></a>       <span class="at">col =</span> <span class="fu">c</span>(<span class="st">"#2f5d4e"</span>, <span class="st">"#a8481f"</span>, grDevices<span class="sc">::</span><span class="fu">adjustcolor</span>(<span class="st">"#c4703f"</span>, <span class="at">alpha.f =</span> <span class="fl">0.5</span>)),</span>
 <span id="cb19-10"><a href="#cb19-10" aria-hidden="true" tabindex="-1"></a>       <span class="at">lwd =</span> <span class="fu">c</span>(<span class="fl">2.2</span>, <span class="fl">2.2</span>, <span class="dv">8</span>), <span class="at">lty =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">1</span>), <span class="at">bty =</span> <span class="st">"n"</span>, <span class="at">cex =</span> <span class="fl">0.85</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="08-uncertainty_files/figure-html/unnamed-chunk-19-1.png" class="img-fluid figure-img" width="2100"></p>
+<p><img src="08-uncertainty_files/figure-html/unnamed-chunk-20-1.png" class="img-fluid figure-img" width="2100"></p>
 </figure>
 </div>
 </div>
@@ -769,6 +749,8 @@ window.Quarto = {
 <p>Read the two lines against each other. Early in the record the adjustment pushes the estimate <em>up</em>: the mapped loss area is small, so omitted change scattered through the vast stable stratum outweighs anything the map over-called, and the defensible figure exceeds the reported one. Late in the record the sign reverses. As the map’s user accuracy falls from 0.79 to 0.68, commission error dominates, and the reported figure overstates what the reference data support by thirty per cent in the final year.</p>
 <p>The direction of the correction is therefore not something you can guess, and the common assumption that adjustment always shrinks a claim is wrong. It depends on the balance between what the map missed and what it invented, weighted by stratum area, and only a reference sample can tell you which way it falls.</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">c</span>(<span class="at">mapped_total   =</span> <span class="fu">sum</span>(mapped),</span>
 <span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>        <span class="at">adjusted_total =</span> <span class="fu">sum</span>(adj),</span>
 <span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>        <span class="at">overstatement_pct =</span> <span class="dv">100</span> <span class="sc">*</span> (<span class="fu">sum</span>(mapped) <span class="sc">-</span> <span class="fu">sum</span>(adj)) <span class="sc">/</span> <span class="fu">sum</span>(adj),</span>
@@ -778,6 +760,7 @@ window.Quarto = {
 <span id="cb20-7"><a href="#cb20-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;            34300.0            30647.5               11.9            22492.4 </span></span>
 <span id="cb20-8"><a href="#cb20-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;        forgone_pct </span></span>
 <span id="cb20-9"><a href="#cb20-9" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;               26.6</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
 </div>
 <p>Over the whole period the reported total overstates the defensible total by around twelve per cent. That gap is the project’s exposure: it is the portion of the claim that would not survive a reference-based check. The conservative basis, summing the lower bounds, is lower again by about a quarter, and that second gap is the price of imprecision rather than of bias.</p>
 <p>Notice which of the two is easier to fix. The bias is corrected by the estimator itself, at the cost of running a reference sample, and once corrected it is gone. The interval width is set by how many reference points sit in each stratum, and it narrows only as the square root of that effort. The widening band in the last two years is not a modelling failure; it is a direct readout of thin reference data, and the only remedy is more interpretation. This is the whole argument of the chapter in one picture. Uncertainty is not a statistical afterthought appended to a result. It is a budget, it has line items, and each line has a known price.</p>
@@ -786,6 +769,8 @@ window.Quarto = {
 <h2 data-number="8.10" class="anchored" data-anchor-id="registry-deductions"><span class="header-section-number">8.10</span> Registry Deductions</h2>
 <p>You now have an uncertainty percentage estimated honestly. What it costs depends entirely on which registry the project is going to, and the differences are larger than most practitioners expect. Three rules cover most of the market.</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>acr_ifm   <span class="ot">&lt;-</span> <span class="cf">function</span>(u) <span class="fu">pmax</span>(<span class="dv">0</span>, u <span class="sc">-</span> <span class="dv">10</span>)                    <span class="co"># excess over threshold</span></span>
 <span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>art_trees <span class="ot">&lt;-</span> <span class="cf">function</span>(u) u <span class="sc">*</span> (<span class="fl">0.524417</span> <span class="sc">/</span> <span class="fl">1.645006</span>)          <span class="co"># risk-tolerance discount</span></span>
 <span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>vm0048    <span class="ot">&lt;-</span> <span class="cf">function</span>(u) <span class="fu">ifelse</span>(u <span class="sc">&lt;=</span> <span class="dv">10</span>, <span class="dv">0</span>, u <span class="sc">*</span> (<span class="fl">0.4307</span> <span class="sc">/</span> <span class="fl">1.6449</span>))</span>
@@ -795,61 +780,15 @@ window.Quarto = {
 <span id="cb21-7"><a href="#cb21-7" aria-hidden="true" tabindex="-1"></a>           <span class="at">ACR_IFM   =</span> <span class="fu">round</span>(<span class="fu">acr_ifm</span>(u), <span class="dv">2</span>),</span>
 <span id="cb21-8"><a href="#cb21-8" aria-hidden="true" tabindex="-1"></a>           <span class="at">ART_TREES =</span> <span class="fu">round</span>(<span class="fu">art_trees</span>(u), <span class="dv">2</span>),</span>
 <span id="cb21-9"><a href="#cb21-9" aria-hidden="true" tabindex="-1"></a>           <span class="at">VM0048    =</span> <span class="fu">round</span>(<span class="fu">vm0048</span>(u), <span class="dv">2</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
 <div class="cell-output-display">
-<div class="kable-table">
-<table class="caption-top table table-sm table-striped small">
-<thead>
-<tr class="header">
-<th style="text-align: right;">uncertainty_pct</th>
-<th style="text-align: right;">ACR_IFM</th>
-<th style="text-align: right;">ART_TREES</th>
-<th style="text-align: right;">VM0048</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: right;">5</td>
-<td style="text-align: right;">0</td>
-<td style="text-align: right;">1.59</td>
-<td style="text-align: right;">0.00</td>
-</tr>
-<tr class="even">
-<td style="text-align: right;">10</td>
-<td style="text-align: right;">0</td>
-<td style="text-align: right;">3.19</td>
-<td style="text-align: right;">0.00</td>
-</tr>
-<tr class="odd">
-<td style="text-align: right;">15</td>
-<td style="text-align: right;">5</td>
-<td style="text-align: right;">4.78</td>
-<td style="text-align: right;">3.93</td>
-</tr>
-<tr class="even">
-<td style="text-align: right;">20</td>
-<td style="text-align: right;">10</td>
-<td style="text-align: right;">6.38</td>
-<td style="text-align: right;">5.24</td>
-</tr>
-<tr class="odd">
-<td style="text-align: right;">30</td>
-<td style="text-align: right;">20</td>
-<td style="text-align: right;">9.56</td>
-<td style="text-align: right;">7.86</td>
-</tr>
-<tr class="even">
-<td style="text-align: right;">50</td>
-<td style="text-align: right;">40</td>
-<td style="text-align: right;">15.94</td>
-<td style="text-align: right;">13.09</td>
-</tr>
-</tbody>
-</table>
-</div>
+<div class="tabwid tabwid_left"><style>.cl-012bb927{table-layout:auto;}.cl-0b148ccc{font-family:'Arial';font-size:9pt;font-weight:normal;font-style:normal;text-decoration:none;color:rgba(0, 0, 0, 1.00);background-color:transparent;}.cl-bdccb39c{margin:0;text-align:right;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);padding-bottom:2pt;padding-top:2pt;padding-left:5pt;padding-right:5pt;line-height: 1.15;background-color:transparent;}.cl-b17086d4{background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 1.5pt solid rgba(102, 102, 102, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-212ffd11{background-color:transparent;vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-adaf0255{background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}</style><table data-quarto-disable-processing="true" class="cl-012bb927 no-shadow-dom"><thead><tr style="overflow-wrap:break-word;"><th class="cl-b17086d4"><p class="cl-bdccb39c"><span class="cl-0b148ccc">uncertainty_pct</span></p></th><th class="cl-b17086d4"><p class="cl-bdccb39c"><span class="cl-0b148ccc">ACR_IFM</span></p></th><th class="cl-b17086d4"><p class="cl-bdccb39c"><span class="cl-0b148ccc">ART_TREES</span></p></th><th class="cl-b17086d4"><p class="cl-bdccb39c"><span class="cl-0b148ccc">VM0048</span></p></th></tr></thead><tbody><tr style="overflow-wrap:break-word;"><td class="cl-212ffd11"><p class="cl-bdccb39c"><span class="cl-0b148ccc">5</span></p></td><td class="cl-212ffd11"><p class="cl-bdccb39c"><span class="cl-0b148ccc">0</span></p></td><td class="cl-212ffd11"><p class="cl-bdccb39c"><span class="cl-0b148ccc">1.59</span></p></td><td class="cl-212ffd11"><p class="cl-bdccb39c"><span class="cl-0b148ccc">0.00</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-212ffd11"><p class="cl-bdccb39c"><span class="cl-0b148ccc">10</span></p></td><td class="cl-212ffd11"><p class="cl-bdccb39c"><span class="cl-0b148ccc">0</span></p></td><td class="cl-212ffd11"><p class="cl-bdccb39c"><span class="cl-0b148ccc">3.19</span></p></td><td class="cl-212ffd11"><p class="cl-bdccb39c"><span class="cl-0b148ccc">0.00</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-212ffd11"><p class="cl-bdccb39c"><span class="cl-0b148ccc">15</span></p></td><td class="cl-212ffd11"><p class="cl-bdccb39c"><span class="cl-0b148ccc">5</span></p></td><td class="cl-212ffd11"><p class="cl-bdccb39c"><span class="cl-0b148ccc">4.78</span></p></td><td class="cl-212ffd11"><p class="cl-bdccb39c"><span class="cl-0b148ccc">3.93</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-212ffd11"><p class="cl-bdccb39c"><span class="cl-0b148ccc">20</span></p></td><td class="cl-212ffd11"><p class="cl-bdccb39c"><span class="cl-0b148ccc">10</span></p></td><td class="cl-212ffd11"><p class="cl-bdccb39c"><span class="cl-0b148ccc">6.38</span></p></td><td class="cl-212ffd11"><p class="cl-bdccb39c"><span class="cl-0b148ccc">5.24</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-212ffd11"><p class="cl-bdccb39c"><span class="cl-0b148ccc">30</span></p></td><td class="cl-212ffd11"><p class="cl-bdccb39c"><span class="cl-0b148ccc">20</span></p></td><td class="cl-212ffd11"><p class="cl-bdccb39c"><span class="cl-0b148ccc">9.56</span></p></td><td class="cl-212ffd11"><p class="cl-bdccb39c"><span class="cl-0b148ccc">7.86</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-adaf0255"><p class="cl-bdccb39c"><span class="cl-0b148ccc">50</span></p></td><td class="cl-adaf0255"><p class="cl-bdccb39c"><span class="cl-0b148ccc">40</span></p></td><td class="cl-adaf0255"><p class="cl-bdccb39c"><span class="cl-0b148ccc">15.94</span></p></td><td class="cl-adaf0255"><p class="cl-bdccb39c"><span class="cl-0b148ccc">13.09</span></p></td></tr></tbody></table></div>
 </div>
 </div>
 <p>Read the 30 per cent row. The same nominal statistic, at the same nominal 90 per cent confidence, costs a project twenty per cent of its credits under ACR and under eight per cent under VM0048. “Ninety per cent confidence” is not a comparable unit across registries, and a number lifted from one project’s report into another’s is close to meaningless.</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>uu <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">50</span>, <span class="fl">0.5</span>)</span>
 <span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>graphics<span class="sc">::</span><span class="fu">plot</span>(uu, <span class="fu">acr_ifm</span>(uu), <span class="at">type =</span> <span class="st">"l"</span>, <span class="at">lwd =</span> <span class="fl">2.2</span>, <span class="at">col =</span> <span class="st">"#b5342e"</span>,</span>
 <span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">"uncertainty (%)"</span>, <span class="at">ylab =</span> <span class="st">"credits forgone (%)"</span>,</span>
@@ -860,10 +799,11 @@ window.Quarto = {
 <span id="cb22-8"><a href="#cb22-8" aria-hidden="true" tabindex="-1"></a>graphics<span class="sc">::</span><span class="fu">legend</span>(<span class="st">"topleft"</span>, <span class="fu">c</span>(<span class="st">"ACR IFM"</span>, <span class="st">"ART-TREES"</span>, <span class="st">"Verra VM0048"</span>),</span>
 <span id="cb22-9"><a href="#cb22-9" aria-hidden="true" tabindex="-1"></a>       <span class="at">col =</span> <span class="fu">c</span>(<span class="st">"#b5342e"</span>, <span class="st">"#2f5d4e"</span>, <span class="st">"#4a7fb5"</span>),</span>
 <span id="cb22-10"><a href="#cb22-10" aria-hidden="true" tabindex="-1"></a>       <span class="at">lwd =</span> <span class="fl">2.2</span>, <span class="at">lty =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">2</span>), <span class="at">bty =</span> <span class="st">"n"</span>, <span class="at">cex =</span> <span class="fl">0.85</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="08-uncertainty_files/figure-html/unnamed-chunk-22-1.png" class="img-fluid figure-img" width="2100"></p>
+<p><img src="08-uncertainty_files/figure-html/unnamed-chunk-23-1.png" class="img-fluid figure-img" width="2100"></p>
 </figure>
 </div>
 </div>
@@ -871,21 +811,18 @@ window.Quarto = {
 <p>The shapes differ because the designs differ, and the split is not the one the market talk suggests. ART-TREES and modern Verra share a paradigm: multiply the uncertainty by a fixed discount that encodes how much risk of over-crediting the standard will tolerate, an approach traceable to <span class="citation" data-cites="neeff2021">Neeff (<a href="../../archive/references/references.html#ref-neeff2021" role="doc-biblioref">2021</a>)</span>. Both compute the same thing, a one-sided over a two-sided <em>t</em> value, and differ only in where they set the tolerance. ART is the stricter of the two and, unusually, has no threshold at all: a project with five per cent uncertainty still forfeits 1.6 per cent of its credits.</p>
 <p>ACR belongs to an older design, in which nothing is deducted below a threshold and the excess above it is forfeited one for one. That produces the crossing you can see in the figure:</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>uu <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">10</span>, <span class="dv">40</span>, <span class="fl">0.01</span>)</span>
 <span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(uu[<span class="fu">which</span>(<span class="fu">acr_ifm</span>(uu) <span class="sc">&gt;</span> <span class="fu">art_trees</span>(uu))[<span class="dv">1</span>]], <span class="dv">2</span>)   <span class="co"># where ACR becomes the harsher rule</span></span>
 <span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] 14.68</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
 </div>
 <p>Below about fifteen per cent uncertainty ACR is the most forgiving of the three and ART the least; above it the ordering reverses and ACR becomes much the harshest. A project choosing a registry on the strength of its uncertainty deduction needs to know which side of that line it sits on, and a verifier reading a comparison written by a project developer should check which side the developer assumed.</p>
 <section id="rule-sources" class="level4 unnumbered unlisted verification">
 <h4 class="unnumbered unlisted anchored" data-anchor-id="rule-sources">Rule Sources</h4>
 <p>Check the version before relying on any of this. Registry documents move, and several of these were revised in the last two years.</p>
 <table class="caption-top table">
-<colgroup>
-<col style="width: 25%">
-<col style="width: 25%">
-<col style="width: 25%">
-<col style="width: 25%">
-</colgroup>
 <thead>
 <tr class="header">
 <th></th>
