@@ -61,7 +61,27 @@ div.sourceCode
 @media screen {
 pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
-</style>
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
@@ -245,16 +265,17 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#input-data" id="toc-input-data" class="nav-link active" data-scroll-target="#input-data"><span class="header-section-number">1.1</span> Input Data</a></li>
-  <li><a href="#geometry-types" id="toc-geometry-types" class="nav-link" data-scroll-target="#geometry-types"><span class="header-section-number">1.2</span> Geometry Types</a></li>
-  <li><a href="#area-measurement" id="toc-area-measurement" class="nav-link" data-scroll-target="#area-measurement"><span class="header-section-number">1.3</span> Area Measurement</a></li>
-  <li><a href="#coordinate-reference-systems" id="toc-coordinate-reference-systems" class="nav-link" data-scroll-target="#coordinate-reference-systems"><span class="header-section-number">1.4</span> Coordinate Reference Systems</a></li>
-  <li><a href="#transformation-provenance" id="toc-transformation-provenance" class="nav-link" data-scroll-target="#transformation-provenance"><span class="header-section-number">1.5</span> Transformation Provenance</a></li>
-  <li><a href="#projection-distortion" id="toc-projection-distortion" class="nav-link" data-scroll-target="#projection-distortion"><span class="header-section-number">1.6</span> Projection Distortion</a></li>
-  <li><a href="#gnss-accuracy-assessment" id="toc-gnss-accuracy-assessment" class="nav-link" data-scroll-target="#gnss-accuracy-assessment"><span class="header-section-number">1.7</span> GNSS Accuracy Assessment</a></li>
-  <li><a href="#geometry-engines" id="toc-geometry-engines" class="nav-link" data-scroll-target="#geometry-engines"><span class="header-section-number">1.8</span> Geometry Engines</a></li>
-  <li><a href="#geoid-and-ellipsoid" id="toc-geoid-and-ellipsoid" class="nav-link" data-scroll-target="#geoid-and-ellipsoid"><span class="header-section-number">1.9</span> Geoid and Ellipsoid</a></li>
-  <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises"><span class="header-section-number">1.10</span> Exercises</a></li>
+  <li><a href="#open-source-foundations" id="toc-open-source-foundations" class="nav-link active" data-scroll-target="#open-source-foundations"><span class="header-section-number">1.1</span> Open Source Foundations</a></li>
+  <li><a href="#input-data" id="toc-input-data" class="nav-link" data-scroll-target="#input-data"><span class="header-section-number">1.2</span> Input Data</a></li>
+  <li><a href="#geometry-types" id="toc-geometry-types" class="nav-link" data-scroll-target="#geometry-types"><span class="header-section-number">1.3</span> Geometry Types</a></li>
+  <li><a href="#area-measurement" id="toc-area-measurement" class="nav-link" data-scroll-target="#area-measurement"><span class="header-section-number">1.4</span> Area Measurement</a></li>
+  <li><a href="#coordinate-reference-systems" id="toc-coordinate-reference-systems" class="nav-link" data-scroll-target="#coordinate-reference-systems"><span class="header-section-number">1.5</span> Coordinate Reference Systems</a></li>
+  <li><a href="#transformation-provenance" id="toc-transformation-provenance" class="nav-link" data-scroll-target="#transformation-provenance"><span class="header-section-number">1.6</span> Transformation Provenance</a></li>
+  <li><a href="#projection-distortion" id="toc-projection-distortion" class="nav-link" data-scroll-target="#projection-distortion"><span class="header-section-number">1.7</span> Projection Distortion</a></li>
+  <li><a href="#gnss-accuracy-assessment" id="toc-gnss-accuracy-assessment" class="nav-link" data-scroll-target="#gnss-accuracy-assessment"><span class="header-section-number">1.8</span> GNSS Accuracy Assessment</a></li>
+  <li><a href="#geometry-engines" id="toc-geometry-engines" class="nav-link" data-scroll-target="#geometry-engines"><span class="header-section-number">1.9</span> Geometry Engines</a></li>
+  <li><a href="#geoid-and-ellipsoid" id="toc-geoid-and-ellipsoid" class="nav-link" data-scroll-target="#geoid-and-ellipsoid"><span class="header-section-number">1.10</span> Geoid and Ellipsoid</a></li>
+  <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises"><span class="header-section-number">1.11</span> Exercises</a></li>
   </ul>
 </nav>
     </div>
@@ -280,37 +301,167 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
+<section id="open-source-foundations" class="level2" data-number="1.1">
+<h2 data-number="1.1" class="anchored" data-anchor-id="open-source-foundations"><span class="header-section-number">1.1</span> Open Source Foundations</h2>
+<p>Every area in this book is computed by open source software built on <em>Simple Features</em>, a standard of the Open Geospatial Consortium issued as ISO 19125-1 in 2004 <span class="citation" data-cites="herring2011sfa iso2004sfa">(<a href="../../archive/references/references.html#ref-herring2011sfa" role="doc-biblioref">Herring, 2011</a>; <a href="../../archive/references/references.html#ref-iso2004sfa" role="doc-biblioref">ISO, 2004</a>)</span>. The earlier package <code>sp</code> followed “how ESRI shapefiles are implemented” <span class="citation" data-cites="pebesma2015proposal">(<a href="../../archive/references/references.html#ref-pebesma2015proposal" role="doc-biblioref">Pebesma et al., 2015</a>)</span>, which left it with “a lack of discipline to register holes with their enclosing outer ring” <span class="citation" data-cites="pebesma2018sf">(<a href="../../archive/references/references.html#ref-pebesma2018sf" role="doc-biblioref">Pebesma, 2018, p. 439</a>)</span> and with a format that “supports only a very limited encoding of the CRS”, the coordinate reference system <span class="citation" data-cites="pebesma2023sds">(<a href="../../archive/references/references.html#ref-pebesma2023sds" role="doc-biblioref">Pebesma &amp; Bivand, 2023, Chapter 7</a>)</span>. Late in 2015, Pebesma and four colleagues proposed to “develop an R package that implements simple features in R” <span class="citation" data-cites="pebesma2015proposal">(<a href="../../archive/references/references.html#ref-pebesma2015proposal" role="doc-biblioref">Pebesma et al., 2015</a>)</span>. <a href="#tbl-milestones" class="quarto-xref">Table&nbsp;<span>1.1</span></a> gives the milestones before and after that proposal, with the source to cite for each. The spatial packages among them pass their calculations to the open source libraries GDAL, GEOS, PROJ, S2 and liblwgeom <span class="citation" data-cites="gdal2026 geos2023 proj2026 postgis2021">(<a href="../../archive/references/references.html#ref-proj2026" role="doc-biblioref">Evenden et al., 2026</a>; <a href="../../archive/references/references.html#ref-postgis2021" role="doc-biblioref">McKenna &amp; PostGIS Team, 2021</a>; <a href="../../archive/references/references.html#ref-gdal2026" role="doc-biblioref"><span class="nocase">Rouault et al.</span>, 2026</a>; <a href="../../archive/references/references.html#ref-geos2023" role="doc-biblioref">Santilli et al., 2023</a>)</span>. This book could not have been written without the people who wrote and maintain all of them.</p>
+<div id="tbl-milestones" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-milestones-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;1.1: Milestones of open source spatial software. ISO, International Organization for Standardization.
+</figcaption>
+<div aria-describedby="tbl-milestones-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>2001 to 2005</th>
+<th>2009</th>
+<th>2016 to 2018</th>
+<th>2019 to 2022</th>
+<th>2023</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>PostGIS, ISO 19125-1, <code>gstat</code> kriging, <code>sp</code> classes</td>
+<td>liblwgeom made an independent library</td>
+<td><code>sf</code> feature table, <code>lwgeom</code> geodetic measures, <code>stars</code> array</td>
+<td><code>gdalcubes</code> data cube, <code>terra</code> raster, sphere by default in <code>sf</code>, <code>sits</code> image cube</td>
+<td><code>rgdal</code>, <code>rgeos</code> and <code>maptools</code> retired</td>
+</tr>
+<tr class="even">
+<td><span class="citation" data-cites="postgis2021">McKenna &amp; PostGIS Team (<a href="../../archive/references/references.html#ref-postgis2021" role="doc-biblioref">2021</a>)</span>; <span class="citation" data-cites="iso2004sfa">ISO (<a href="../../archive/references/references.html#ref-iso2004sfa" role="doc-biblioref">2004</a>)</span>; <span class="citation" data-cites="pebesma2004gstat">Pebesma (<a href="../../archive/references/references.html#ref-pebesma2004gstat" role="doc-biblioref">2004</a>)</span>; <span class="citation" data-cites="pebesma2005sp">Pebesma &amp; Bivand (<a href="../../archive/references/references.html#ref-pebesma2005sp" role="doc-biblioref">2005</a>)</span></td>
+<td><span class="citation" data-cites="postgis2021">McKenna &amp; PostGIS Team (<a href="../../archive/references/references.html#ref-postgis2021" role="doc-biblioref">2021</a>)</span></td>
+<td><span class="citation" data-cites="pebesma2018sf">Pebesma (<a href="../../archive/references/references.html#ref-pebesma2018sf" role="doc-biblioref">2018</a>)</span>; <span class="citation" data-cites="pebesma2026lwgeom">Pebesma (<a href="../../archive/references/references.html#ref-pebesma2026lwgeom" role="doc-biblioref">2026</a>)</span>; <span class="citation" data-cites="pebesma2023sds">Pebesma &amp; Bivand (<a href="../../archive/references/references.html#ref-pebesma2023sds" role="doc-biblioref">2023</a>)</span></td>
+<td><span class="citation" data-cites="appel2019gdalcubes">Appel &amp; Pebesma (<a href="../../archive/references/references.html#ref-appel2019gdalcubes" role="doc-biblioref">2019</a>)</span>; <span class="citation" data-cites="hijmans2026terra">Hijmans et al. (<a href="../../archive/references/references.html#ref-hijmans2026terra" role="doc-biblioref">2026</a>)</span>; <span class="citation" data-cites="dunnington2026s2">Dunnington et al. (<a href="../../archive/references/references.html#ref-dunnington2026s2" role="doc-biblioref">2026</a>)</span>; <span class="citation" data-cites="simoes2021sits">Simões et al. (<a href="../../archive/references/references.html#ref-simoes2021sits" role="doc-biblioref">2021</a>)</span></td>
+<td><span class="citation" data-cites="rspatial2023evolution"><span class="nocase">r-spatial</span> (<a href="../../archive/references/references.html#ref-rspatial2023evolution" role="doc-biblioref">2023</a>)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>The data cube in that table is “a four-dimensional array with dimensions x (longitude or easting), y (latitude or northing), time, and bands” <span class="citation" data-cites="appel2019gdalcubes">(<a href="../../archive/references/references.html#ref-appel2019gdalcubes" role="doc-biblioref">Appel &amp; Pebesma, 2019, p. 3</a>)</span>. The function <code>sits::sits_regularize()</code> builds such cubes with <code>gdalcubes</code>, and <code>sits</code> classifies the image time series they hold <span class="citation" data-cites="simoes2021sits">(<a href="../../archive/references/references.html#ref-simoes2021sits" role="doc-biblioref">Simões et al., 2021</a>)</span>. This book works mainly with <code>sf</code> tables, <code>terra</code> rasters and <code>sits</code> cubes.</p>
+<p>The demonstration starts from a shapefile, the county boundaries of North Carolina that ship with <code>sf</code> in the <code>shape</code> folder of the package. A shapefile is a set of files that share one name, with the geometry in <code>nc.shp</code>, the attributes in <code>nc.dbf</code> and the reference system in <code>nc.prj</code>.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(sf)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(lwgeom)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>shape_dir <span class="ot">&lt;-</span> <span class="fu">system.file</span>(<span class="st">"shape"</span>, <span class="at">package =</span> <span class="st">"sf"</span>)</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">list.files</span>(shape_dir, <span class="at">pattern =</span> <span class="st">"^nc</span><span class="sc">\\</span><span class="st">."</span>)</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] "nc.dbf" "nc.prj" "nc.shp" "nc.shx"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>The function <code>sf::read_sf()</code> reads those files through GDAL and returns a simple feature table, “a data.frame (or tbl_df) with one or more geometry list-columns” <span class="citation" data-cites="pebesma2018sf">(<a href="../../archive/references/references.html#ref-pebesma2018sf" role="doc-biblioref">Pebesma, 2018, p. 440</a>)</span>.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>nc   <span class="ot">&lt;-</span> sf<span class="sc">::</span><span class="fu">read_sf</span>(<span class="fu">file.path</span>(shape_dir, <span class="st">"nc.shp"</span>))</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>ashe <span class="ot">&lt;-</span> nc[nc<span class="sc">$</span>NAME <span class="sc">==</span> <span class="st">"Ashe"</span>, <span class="fu">c</span>(<span class="st">"NAME"</span>, <span class="st">"FIPS"</span>)]</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(ashe)</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Simple feature collection with 1 feature and 2 fields</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Geometry type: MULTIPOLYGON</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Dimension:     XY</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Bounding box:  xmin: -81.74107 ymin: 36.23436 xmax: -81.23989 ymax: 36.58965</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Geodetic CRS:  NAD27</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; # A tibble: 1 × 3</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   NAME  FIPS                                                            geometry</span></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   &lt;chr&gt; &lt;chr&gt;                                                 &lt;MULTIPOLYGON [°]&gt;</span></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1 Ashe  37009 (((-81.47276 36.23436, -81.54084 36.27251, -81.56198 36.27359, -8…</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>The header of the printed table states the geometry type, the coordinate dimension, the bounding box and the coordinate reference system, here the North American Datum of 1927. The earlier package <code>sp</code> stored “spatial geometries separately from associated attribute data, matching by order”, and it did “internally not distinguish between <code>POLYGON</code> and <code>MULTIPOLYGON</code>” <span class="citation" data-cites="pebesma2015proposal">(<a href="../../archive/references/references.html#ref-pebesma2015proposal" role="doc-biblioref">Pebesma et al., 2015</a>)</span>. In the table above, each geometry is stored on the row of its attributes and carries its type. The files themselves were once read through <code>rgdal</code>, which the Comprehensive R Archive Network (CRAN) archived on 16 October 2023 with <code>rgeos</code> and <code>maptools</code> <span class="citation" data-cites="rspatial2023evolution">(<a href="../../archive/references/references.html#ref-rspatial2023evolution" role="doc-biblioref"><span class="nocase">r-spatial</span>, 2023</a>)</span>.</p>
+<p>For longitude and latitude, <span class="citation" data-cites="pebesma2019global">Pebesma (<a href="../../archive/references/references.html#ref-pebesma2019global" role="doc-biblioref">2019, p. 2</a>)</span> showed two cases in which <code>sf</code> assumed planar coordinates, where “warnings are emitted, but answers are plainly wrong”. Since version 1.0-0 of June 2021, <code>sf</code> has measured such coordinates on the sphere by default, through the package <code>s2</code> <span class="citation" data-cites="pebesma2023sds dunnington2026s2">(<a href="../../archive/references/references.html#ref-dunnington2026s2" role="doc-biblioref">Dunnington et al., 2026</a>; <a href="../../archive/references/references.html#ref-pebesma2023sds" role="doc-biblioref">Pebesma &amp; Bivand, 2023, Chapter 7</a>)</span>.</p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Scope
+<span class="screen-reader-only">Note</span>Four Areas
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Cut from fifteen sections to eight on 6 September 2026 and refocused on one question, what a geospatial object is and how well its position on the Earth is known. Three recently revised standards carry it, ISO 19125-1 on what a point, a line and a polygon are, ISO 19111:2019 on how coordinates are referenced, and ISO 19157 on how positional accuracy is stated.</p>
-<p>The reader is the one the accepted proposal names. The main text is for graduate students in forestry, environmental science and remote sensing and for analysts arriving from a neighbouring field, and it assumes introductory statistics and no prior geographic information systems. Registry material sits in tinted verification tracks, and skipping every one of them still leaves a complete chapter.</p>
-</div>
-</div>
+<p>The same boundary has four areas, depending on the surface it is measured on. The code runs wherever <code>sf</code> and <code>lwgeom</code> are installed.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(sf)</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(lwgeom)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>ashe_wgs <span class="ot">&lt;-</span> sf<span class="sc">::</span><span class="fu">st_transform</span>(ashe, <span class="dv">4326</span>)</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>area_ha <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">sphere       =</span> <span class="fu">as.numeric</span>(sf<span class="sc">::</span><span class="fu">st_area</span>(ashe_wgs)),</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">ellipsoid    =</span> <span class="fu">as.numeric</span>(lwgeom<span class="sc">::</span><span class="fu">st_geod_area</span>(ashe_wgs)),</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">utm_plane    =</span> <span class="fu">as.numeric</span>(sf<span class="sc">::</span><span class="fu">st_area</span>(sf<span class="sc">::</span><span class="fu">st_transform</span>(ashe_wgs, <span class="dv">32617</span>))),</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">web_mercator =</span> <span class="fu">as.numeric</span>(sf<span class="sc">::</span><span class="fu">st_area</span>(sf<span class="sc">::</span><span class="fu">st_transform</span>(ashe_wgs, <span class="dv">3857</span>)))</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>) <span class="sc">/</span> <span class="fl">1e4</span></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a><span class="fu">data.frame</span>(</span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>  <span class="at">surface       =</span> <span class="fu">c</span>(<span class="st">"sphere"</span>, <span class="st">"ellipsoid"</span>, <span class="st">"UTM zone 17N plane"</span>, <span class="st">"Web Mercator plane"</span>),</span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>  <span class="at">engine        =</span> <span class="fu">c</span>(<span class="st">"s2"</span>, <span class="st">"liblwgeom"</span>, <span class="st">"GDAL"</span>, <span class="st">"GDAL"</span>),</span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>  <span class="at">area_ha       =</span> <span class="fu">round</span>(area_ha, <span class="dv">1</span>),</span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>  <span class="at">difference_ha =</span> <span class="fu">round</span>(area_ha <span class="sc">-</span> area_ha[<span class="st">"ellipsoid"</span>], <span class="dv">1</span>),</span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>  <span class="at">row.names     =</span> <span class="cn">NULL</span></span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div class="kable-table">
+<table class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">surface</th>
+<th style="text-align: left;">engine</th>
+<th style="text-align: right;">area_ha</th>
+<th style="text-align: right;">difference_ha</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">sphere</td>
+<td style="text-align: left;">s2</td>
+<td style="text-align: right;">113712.1</td>
+<td style="text-align: right;">-28.1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">ellipsoid</td>
+<td style="text-align: left;">liblwgeom</td>
+<td style="text-align: right;">113740.2</td>
+<td style="text-align: right;">0.0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">UTM zone 17N plane</td>
+<td style="text-align: left;">GDAL</td>
+<td style="text-align: right;">113655.1</td>
+<td style="text-align: right;">-85.1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Web Mercator plane</td>
+<td style="text-align: left;">GDAL</td>
+<td style="text-align: right;">176023.1</td>
+<td style="text-align: right;">62282.8</td>
+</tr>
+</tbody>
+</table>
 </div>
-<section id="input-data" class="level2" data-number="1.1">
-<h2 data-number="1.1" class="anchored" data-anchor-id="input-data"><span class="header-section-number">1.1</span> Input Data</h2>
+</div>
+</div>
+<p>On the ellipsoid, the county covers 113,740.2 hectares. The sphere gives 28.1 hectares less and the Universal Transverse Mercator (UTM) plane 85.1 less, while the Web Mercator plane gives 62,282.8 more, an excess of 54.8%. None of the four calls raises a warning.</p>
+</div>
+</div>
+<p>A credit sale depends on how many tonnes of carbon stood on which hectares at which date. Those hectares are computed with the objects above, and the sections below measure how far they change with the geometry, the reference system and the engine.</p>
+</section>
+<section id="input-data" class="level2" data-number="1.2">
+<h2 data-number="1.2" class="anchored" data-anchor-id="input-data"><span class="header-section-number">1.2</span> Input Data</h2>
 <p>The Smithsonian Conservation Biology Institute forest dynamics plot near Front Royal, Virginia, is a 400 by 640 metre rectangle of oak and hickory forest in which every stem has been tagged, mapped and measured. Positions are recorded on a local grid in metres from one corner. The plot serves this chapter because its nominal area, 25.6 hectares, follows from those grid dimensions and is therefore known independently of any area computed from its coordinates.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>stems <span class="ot">&lt;-</span> utils<span class="sc">::</span><span class="fu">read.csv</span>(<span class="st">"../data/scbi_stems.csv"</span>) <span class="sc">|&gt;</span></span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  sf<span class="sc">::</span><span class="fu">st_as_sf</span>(<span class="at">coords =</span> <span class="fu">c</span>(<span class="st">"lon"</span>, <span class="st">"lat"</span>), <span class="at">crs =</span> <span class="dv">4326</span>)</span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>sf<span class="sc">::</span><span class="fu">st_crs</span>(stems)<span class="sc">$</span>epsg</span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] 4326</span></span>
-<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>sf<span class="sc">::</span><span class="fu">st_bbox</span>(stems)</span>
-<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;      xmin      ymin      xmax      ymax </span></span>
-<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; -78.14540  38.89350 -78.14078  38.89925</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>stems <span class="ot">&lt;-</span> utils<span class="sc">::</span><span class="fu">read.csv</span>(<span class="st">"../data/scbi_stems.csv"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  sf<span class="sc">::</span><span class="fu">st_as_sf</span>(<span class="at">coords =</span> <span class="fu">c</span>(<span class="st">"lon"</span>, <span class="st">"lat"</span>), <span class="at">crs =</span> <span class="dv">4326</span>)</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>sf<span class="sc">::</span><span class="fu">st_crs</span>(stems)<span class="sc">$</span>epsg</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] 4326</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>sf<span class="sc">::</span><span class="fu">st_bbox</span>(stems)</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;      xmin      ymin      xmax      ymax </span></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; -78.14540  38.89350 -78.14078  38.89925</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="callout callout-style-default callout-important callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -327,22 +478,22 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <p>The census holds 38,517 stems of 52 species, and the grid spans 400 metres by 640 metres, giving the nominal 25.6 hectares against which the measurements below are compared.</p>
 </section>
-<section id="geometry-types" class="level2" data-number="1.2">
-<h2 data-number="1.2" class="anchored" data-anchor-id="geometry-types"><span class="header-section-number">1.2</span> Geometry Types</h2>
+<section id="geometry-types" class="level2" data-number="1.3">
+<h2 data-number="1.3" class="anchored" data-anchor-id="geometry-types"><span class="header-section-number">1.3</span> Geometry Types</h2>
 <p>Everything in a forest carbon project is one of three shapes, and the whole software stack agrees on what those three are.</p>
 <p>A point is a single position. A plot centre is a point, and so is a tree, a control monument and a soil pit. A line, or LineString, is an ordered list of points. A road is a line, so is a stream, and so is the traverse a surveyor walks round a parcel. A polygon is a closed ring of points with the inside declared, optionally with further rings punched out of it as holes. A project boundary is a polygon. So is a stratum, a harvest unit and a lake.</p>
 <p>That agreement has a name and a document behind it. The model is called <em>Simple Features</em>, standardised as ISO 19125-1, and it is not one implementation you can choose to avoid. It sits underneath shapefiles, GeoJSON, GeoPackage, PostGIS, QGIS, and the R package used throughout this book, whose name <code>sf</code> is the standard’s initials. When you meet a function beginning <code>st_</code>, you are looking at Simple Features.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>pt   <span class="ot">&lt;-</span> sf<span class="sc">::</span><span class="fu">st_sfc</span>(sf<span class="sc">::</span><span class="fu">st_point</span>(<span class="fu">c</span>(<span class="sc">-</span><span class="fl">78.144</span>, <span class="fl">38.895</span>)), <span class="at">crs =</span> <span class="dv">4326</span>)</span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>line <span class="ot">&lt;-</span> sf<span class="sc">::</span><span class="fu">st_sfc</span>(sf<span class="sc">::</span><span class="fu">st_linestring</span>(<span class="fu">rbind</span>(<span class="fu">c</span>(<span class="sc">-</span><span class="fl">78.145</span>, <span class="fl">38.894</span>), <span class="fu">c</span>(<span class="sc">-</span><span class="fl">78.141</span>, <span class="fl">38.899</span>))),</span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>               <span class="at">crs =</span> <span class="dv">4326</span>)</span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>poly <span class="ot">&lt;-</span> sf<span class="sc">::</span><span class="fu">st_as_sfc</span>(sf<span class="sc">::</span><span class="fu">st_bbox</span>(stems))</span>
-<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="fu">data.frame</span>(<span class="at">object   =</span> <span class="fu">c</span>(<span class="st">"plot centre"</span>, <span class="st">"access track"</span>, <span class="st">"plot boundary"</span>),</span>
-<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>           <span class="at">type     =</span> <span class="fu">c</span>(sf<span class="sc">::</span><span class="fu">st_geometry_type</span>(pt), sf<span class="sc">::</span><span class="fu">st_geometry_type</span>(line),</span>
-<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>                        sf<span class="sc">::</span><span class="fu">st_geometry_type</span>(poly)),</span>
-<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>           <span class="at">vertices =</span> <span class="fu">c</span>(<span class="fu">nrow</span>(sf<span class="sc">::</span><span class="fu">st_coordinates</span>(pt)), <span class="fu">nrow</span>(sf<span class="sc">::</span><span class="fu">st_coordinates</span>(line)),</span>
-<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>                        <span class="fu">nrow</span>(sf<span class="sc">::</span><span class="fu">st_coordinates</span>(poly))))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>pt   <span class="ot">&lt;-</span> sf<span class="sc">::</span><span class="fu">st_sfc</span>(sf<span class="sc">::</span><span class="fu">st_point</span>(<span class="fu">c</span>(<span class="sc">-</span><span class="fl">78.144</span>, <span class="fl">38.895</span>)), <span class="at">crs =</span> <span class="dv">4326</span>)</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>line <span class="ot">&lt;-</span> sf<span class="sc">::</span><span class="fu">st_sfc</span>(sf<span class="sc">::</span><span class="fu">st_linestring</span>(<span class="fu">rbind</span>(<span class="fu">c</span>(<span class="sc">-</span><span class="fl">78.145</span>, <span class="fl">38.894</span>), <span class="fu">c</span>(<span class="sc">-</span><span class="fl">78.141</span>, <span class="fl">38.899</span>))),</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>               <span class="at">crs =</span> <span class="dv">4326</span>)</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>poly <span class="ot">&lt;-</span> sf<span class="sc">::</span><span class="fu">st_as_sfc</span>(sf<span class="sc">::</span><span class="fu">st_bbox</span>(stems))</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a><span class="fu">data.frame</span>(<span class="at">object   =</span> <span class="fu">c</span>(<span class="st">"plot centre"</span>, <span class="st">"access track"</span>, <span class="st">"plot boundary"</span>),</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>           <span class="at">type     =</span> <span class="fu">c</span>(sf<span class="sc">::</span><span class="fu">st_geometry_type</span>(pt), sf<span class="sc">::</span><span class="fu">st_geometry_type</span>(line),</span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>                        sf<span class="sc">::</span><span class="fu">st_geometry_type</span>(poly)),</span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>           <span class="at">vertices =</span> <span class="fu">c</span>(<span class="fu">nrow</span>(sf<span class="sc">::</span><span class="fu">st_coordinates</span>(pt)), <span class="fu">nrow</span>(sf<span class="sc">::</span><span class="fu">st_coordinates</span>(line)),</span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>                        <span class="fu">nrow</span>(sf<span class="sc">::</span><span class="fu">st_coordinates</span>(poly))))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div class="kable-table">
 <table class="caption-top table table-sm table-striped small">
@@ -379,38 +530,38 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>Simple Features is a grammar for shapes. It tells you what a well-formed sentence looks like. It does not tell you which language you are speaking, so feed it degrees and it parses perfectly while meaning something other than you intended.</p>
 <p>The cost is measurable. Take two vertices on the same parallel, a hundred kilometres apart at 50 degrees north, and compare the edge Simple Features draws between them with the path a surveyor would actually walk.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>edge <span class="ot">&lt;-</span> sf<span class="sc">::</span><span class="fu">st_sfc</span>(sf<span class="sc">::</span><span class="fu">st_linestring</span>(<span class="fu">rbind</span>(<span class="fu">c</span>(<span class="sc">-</span><span class="fl">126.0</span>, <span class="dv">50</span>), <span class="fu">c</span>(<span class="sc">-</span><span class="fl">124.6</span>, <span class="dv">50</span>))), <span class="at">crs =</span> <span class="dv">4326</span>)</span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="co"># the great-circle path between the same two vertices, densified</span></span>
-<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>gc  <span class="ot">&lt;-</span> sf<span class="sc">::</span><span class="fu">st_cast</span>(sf<span class="sc">::</span><span class="fu">st_segmentize</span>(edge, <span class="at">dfMaxLength =</span> <span class="dv">1000</span>), <span class="st">"POINT"</span>)</span>
-<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>co  <span class="ot">&lt;-</span> sf<span class="sc">::</span><span class="fu">st_coordinates</span>(gc)</span>
-<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>mid <span class="ot">&lt;-</span> co[<span class="fu">round</span>(<span class="fu">nrow</span>(co) <span class="sc">/</span> <span class="dv">2</span>), <span class="fu">c</span>(<span class="st">"X"</span>, <span class="st">"Y"</span>)]</span>
-<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">simple_features_midpoint_lat =</span> <span class="dv">50</span>,</span>
-<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>  <span class="at">great_circle_midpoint_lat    =</span> <span class="fu">round</span>(mid[[<span class="st">"Y"</span>]], <span class="dv">5</span>),</span>
-<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>  <span class="at">divergence_metres            =</span> <span class="fu">round</span>((mid[[<span class="st">"Y"</span>]] <span class="sc">-</span> <span class="dv">50</span>) <span class="sc">*</span> <span class="dv">111320</span>, <span class="dv">1</span>))</span>
-<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; simple_features_midpoint_lat    great_circle_midpoint_lat </span></span>
-<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;                     50.00000                     50.00211 </span></span>
-<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;            divergence_metres </span></span>
-<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;                    234.30000</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>edge <span class="ot">&lt;-</span> sf<span class="sc">::</span><span class="fu">st_sfc</span>(sf<span class="sc">::</span><span class="fu">st_linestring</span>(<span class="fu">rbind</span>(<span class="fu">c</span>(<span class="sc">-</span><span class="fl">126.0</span>, <span class="dv">50</span>), <span class="fu">c</span>(<span class="sc">-</span><span class="fl">124.6</span>, <span class="dv">50</span>))), <span class="at">crs =</span> <span class="dv">4326</span>)</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="co"># the great-circle path between the same two vertices, densified</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>gc  <span class="ot">&lt;-</span> sf<span class="sc">::</span><span class="fu">st_cast</span>(sf<span class="sc">::</span><span class="fu">st_segmentize</span>(edge, <span class="at">dfMaxLength =</span> <span class="dv">1000</span>), <span class="st">"POINT"</span>)</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>co  <span class="ot">&lt;-</span> sf<span class="sc">::</span><span class="fu">st_coordinates</span>(gc)</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>mid <span class="ot">&lt;-</span> co[<span class="fu">round</span>(<span class="fu">nrow</span>(co) <span class="sc">/</span> <span class="dv">2</span>), <span class="fu">c</span>(<span class="st">"X"</span>, <span class="st">"Y"</span>)]</span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">simple_features_midpoint_lat =</span> <span class="dv">50</span>,</span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>  <span class="at">great_circle_midpoint_lat    =</span> <span class="fu">round</span>(mid[[<span class="st">"Y"</span>]], <span class="dv">5</span>),</span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>  <span class="at">divergence_metres            =</span> <span class="fu">round</span>((mid[[<span class="st">"Y"</span>]] <span class="sc">-</span> <span class="dv">50</span>) <span class="sc">*</span> <span class="dv">111320</span>, <span class="dv">1</span>))</span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; simple_features_midpoint_lat    great_circle_midpoint_lat </span></span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;                     50.00000                     50.00211 </span></span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;            divergence_metres </span></span>
+<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;                    234.30000</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>The two paths part company by 234.3 metres at the midpoint. The vertices agree exactly. The polygon between them does not, and along a long east to west boundary that difference changes an area. This is why a boundary quoted as a list of corner coordinates is an incomplete description of a parcel until you also say what the edges are.</p>
 </section>
-<section id="area-measurement" class="level2" data-number="1.3">
-<h2 data-number="1.3" class="anchored" data-anchor-id="area-measurement"><span class="header-section-number">1.3</span> Area Measurement</h2>
+<section id="area-measurement" class="level2" data-number="1.4">
+<h2 data-number="1.4" class="anchored" data-anchor-id="area-measurement"><span class="header-section-number">1.4</span> Area Measurement</h2>
 <p>The plot claims 25.6 hectares. Measure it two ways and neither answer is that.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>stems_utm <span class="ot">&lt;-</span> sf<span class="sc">::</span><span class="fu">st_transform</span>(stems, <span class="dv">32617</span>)   <span class="co"># UTM zone 17N, metres</span></span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>bbox_ha <span class="ot">&lt;-</span> <span class="fu">as.numeric</span>(sf<span class="sc">::</span><span class="fu">st_area</span>(sf<span class="sc">::</span><span class="fu">st_as_sfc</span>(sf<span class="sc">::</span><span class="fu">st_bbox</span>(stems_utm)))) <span class="sc">/</span> <span class="fl">1e4</span></span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>hull_ha <span class="ot">&lt;-</span> <span class="fu">as.numeric</span>(sf<span class="sc">::</span><span class="fu">st_area</span>(sf<span class="sc">::</span><span class="fu">st_convex_hull</span>(sf<span class="sc">::</span><span class="fu">st_union</span>(stems_utm)))) <span class="sc">/</span> <span class="fl">1e4</span></span>
-<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="fu">data.frame</span>(</span>
-<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">geometry      =</span> <span class="fu">c</span>(<span class="st">"bounding box"</span>, <span class="st">"convex hull"</span>),</span>
-<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">measured_ha   =</span> <span class="fu">round</span>(<span class="fu">c</span>(bbox_ha, hull_ha), <span class="dv">2</span>),</span>
-<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>  <span class="at">difference_ha =</span> <span class="fu">round</span>(<span class="fu">c</span>(bbox_ha, hull_ha) <span class="sc">-</span> claimed_ha, <span class="dv">2</span>),</span>
-<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>  <span class="at">pct_error     =</span> <span class="fu">round</span>(<span class="dv">100</span> <span class="sc">*</span> (<span class="fu">c</span>(bbox_ha, hull_ha) <span class="sc">-</span> claimed_ha) <span class="sc">/</span> claimed_ha, <span class="dv">1</span>)</span>
-<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>stems_utm <span class="ot">&lt;-</span> sf<span class="sc">::</span><span class="fu">st_transform</span>(stems, <span class="dv">32617</span>)   <span class="co"># UTM zone 17N, metres</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>bbox_ha <span class="ot">&lt;-</span> <span class="fu">as.numeric</span>(sf<span class="sc">::</span><span class="fu">st_area</span>(sf<span class="sc">::</span><span class="fu">st_as_sfc</span>(sf<span class="sc">::</span><span class="fu">st_bbox</span>(stems_utm)))) <span class="sc">/</span> <span class="fl">1e4</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>hull_ha <span class="ot">&lt;-</span> <span class="fu">as.numeric</span>(sf<span class="sc">::</span><span class="fu">st_area</span>(sf<span class="sc">::</span><span class="fu">st_convex_hull</span>(sf<span class="sc">::</span><span class="fu">st_union</span>(stems_utm)))) <span class="sc">/</span> <span class="fl">1e4</span></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a><span class="fu">data.frame</span>(</span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">geometry      =</span> <span class="fu">c</span>(<span class="st">"bounding box"</span>, <span class="st">"convex hull"</span>),</span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">measured_ha   =</span> <span class="fu">round</span>(<span class="fu">c</span>(bbox_ha, hull_ha), <span class="dv">2</span>),</span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>  <span class="at">difference_ha =</span> <span class="fu">round</span>(<span class="fu">c</span>(bbox_ha, hull_ha) <span class="sc">-</span> claimed_ha, <span class="dv">2</span>),</span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>  <span class="at">pct_error     =</span> <span class="fu">round</span>(<span class="dv">100</span> <span class="sc">*</span> (<span class="fu">c</span>(bbox_ha, hull_ha) <span class="sc">-</span> claimed_ha) <span class="sc">/</span> claimed_ha, <span class="dv">1</span>)</span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div class="kable-table">
 <table class="caption-top table table-sm table-striped small">
@@ -444,29 +595,29 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>Two new words, both of them shapes from the previous section. A <em>bounding box</em> is the smallest upright rectangle containing every point, upright meaning its sides run along the grid axes. A <em>convex hull</em> is the polygon you would get by stretching an elastic band round the outermost stems. Wrapping an upright box round a tilted rectangle is like putting a tilted book into an upright carton. The carton has to be bigger than the book, and the more the book is tilted the more air you pay for.</p>
 <p>Be exact about what has been demonstrated and what has not. The angle can be recovered from the data.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>rot_fit <span class="ot">&lt;-</span> stats<span class="sc">::</span><span class="fu">lm</span>(sf<span class="sc">::</span><span class="fu">st_coordinates</span>(stems_utm)[, <span class="dv">1</span>] <span class="sc">~</span> raw<span class="sc">$</span>gx <span class="sc">+</span> raw<span class="sc">$</span>gy)</span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>rot_deg <span class="ot">&lt;-</span> <span class="fu">abs</span>(<span class="fu">atan2</span>(stats<span class="sc">::</span><span class="fu">coef</span>(rot_fit)[<span class="dv">3</span>], stats<span class="sc">::</span><span class="fu">coef</span>(rot_fit)[<span class="dv">2</span>]) <span class="sc">*</span> <span class="dv">180</span> <span class="sc">/</span> pi)</span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(rot_deg, <span class="dv">2</span>)</span>
-<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; raw$gy </span></span>
-<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   1.79</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>rot_fit <span class="ot">&lt;-</span> stats<span class="sc">::</span><span class="fu">lm</span>(sf<span class="sc">::</span><span class="fu">st_coordinates</span>(stems_utm)[, <span class="dv">1</span>] <span class="sc">~</span> raw<span class="sc">$</span>gx <span class="sc">+</span> raw<span class="sc">$</span>gy)</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>rot_deg <span class="ot">&lt;-</span> <span class="fu">abs</span>(<span class="fu">atan2</span>(stats<span class="sc">::</span><span class="fu">coef</span>(rot_fit)[<span class="dv">3</span>], stats<span class="sc">::</span><span class="fu">coef</span>(rot_fit)[<span class="dv">2</span>]) <span class="sc">*</span> <span class="dv">180</span> <span class="sc">/</span> pi)</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(rot_deg, <span class="dv">2</span>)</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; raw$gy </span></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   1.79</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>That returns 1.79 degrees, and it is not a finding. It is the constant <code>data/prepare-scbi-data.R</code> used to build the coordinates, recovered by fitting a line through its own output. The hull’s shortfall of 0.16 per cent is the same story, because the scale factors in that script, 1.001149 and 0.997105, predict 25.555 hectares against the 25.559 measured.</p>
 <p>An analysis that recovers the number it was given has shown nothing about the world, and this book will point out several more, because they are the commonest way a carbon inventory reassures itself. What the comparison does show is real. The gap between a box and a hull is set by how far the shape is turned relative to the grid, which is a fact about geometry rather than about this plot, and any boundary not running north to south loses area the same way.</p>
 <p>Neither figure is a survey error. Both are correct measurements of different things, so when a claimed area and a mapped area disagree the first question is not whether the survey is wrong. It is whether the thing being measured is the boundary or a box drawn round it.</p>
 </section>
-<section id="coordinate-reference-systems" class="level2" data-number="1.4">
-<h2 data-number="1.4" class="anchored" data-anchor-id="coordinate-reference-systems"><span class="header-section-number">1.4</span> Coordinate Reference Systems</h2>
+<section id="coordinate-reference-systems" class="level2" data-number="1.5">
+<h2 data-number="1.5" class="anchored" data-anchor-id="coordinate-reference-systems"><span class="header-section-number">1.5</span> Coordinate Reference Systems</h2>
 <p>A coordinate is not a fact about the ground. It is a claim about a model of the Earth and about a date, and it is only as good as both.</p>
 <p>The number 38.9 means nothing alone. It means something once you say it is degrees of latitude on WGS 84, a particular mathematical model of the Earth’s shape. A <em>coordinate reference system</em> is that model paired with the rules for turning positions on it into numbers, and every one in common use carries a code from the EPSG registry, a public catalogue that now conforms to ISO 19111:2019.</p>
 <p>Three kinds cover almost all forest carbon work. Geographic systems give latitude and longitude on an ellipsoid, and that is the storage and exchange convention. Projected systems give a flat grid in metres, and that is for display and for area computation. Geocentric systems give three distances from the Earth’s centre, and that is what a satellite receiver actually solves before anything converts it. Errors enter at the junctions between these, not inside any one of them.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>codes <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">4326</span>, <span class="dv">32617</span>, <span class="dv">3005</span>, <span class="dv">3157</span>)</span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="fu">data.frame</span>(</span>
-<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">epsg =</span> codes,</span>
-<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">name =</span> <span class="fu">vapply</span>(codes, <span class="cf">function</span>(x) sf<span class="sc">::</span><span class="fu">st_crs</span>(x)<span class="sc">$</span>Name, <span class="fu">character</span>(<span class="dv">1</span>)),</span>
-<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">units =</span> <span class="fu">vapply</span>(codes, <span class="cf">function</span>(x) {</span>
-<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>    u <span class="ot">&lt;-</span> sf<span class="sc">::</span><span class="fu">st_crs</span>(x)<span class="sc">$</span>units_gdal; <span class="cf">if</span> (<span class="fu">is.null</span>(u)) <span class="cn">NA_character_</span> <span class="cf">else</span> u }, <span class="fu">character</span>(<span class="dv">1</span>))</span>
-<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>codes <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">4326</span>, <span class="dv">32617</span>, <span class="dv">3005</span>, <span class="dv">3157</span>)</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="fu">data.frame</span>(</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">epsg =</span> codes,</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">name =</span> <span class="fu">vapply</span>(codes, <span class="cf">function</span>(x) sf<span class="sc">::</span><span class="fu">st_crs</span>(x)<span class="sc">$</span>Name, <span class="fu">character</span>(<span class="dv">1</span>)),</span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">units =</span> <span class="fu">vapply</span>(codes, <span class="cf">function</span>(x) {</span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>    u <span class="ot">&lt;-</span> sf<span class="sc">::</span><span class="fu">st_crs</span>(x)<span class="sc">$</span>units_gdal; <span class="cf">if</span> (<span class="fu">is.null</span>(u)) <span class="cn">NA_character_</span> <span class="cf">else</span> u }, <span class="fu">character</span>(<span class="dv">1</span>))</span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div class="kable-table">
 <table class="caption-top table table-sm table-striped small">
@@ -506,59 +657,59 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>The date is the half almost every dataset omits, and it is not decoration. The ground moves. On the Pacific coast of North America the crust drifts one to two centimetres a year relative to the whole Earth, so a latitude and longitude without a date is incomplete in the way a share price without a date is incomplete. Two dates are involved and confusing them is common. The <em>frame reference epoch</em> is when the reference frame itself is defined, and ITRF2014 has one of 2010.0. The <em>coordinate epoch</em> is when your particular measurement was valid, so a post surveyed in June 2016 has a coordinate epoch of 2016.47.</p>
 <p>That is also why two national frames drift apart. A <em>dynamic</em> frame is fixed to the whole Earth, so the coordinates of a fixed post change over time. A <em>static</em> frame moves with the tectonic plate, so those coordinates stay roughly constant within the plate and drift relative to the globe. The International Terrestrial Reference Frame is dynamic and the Canadian realisation of the North American Datum of 1983 is plate-fixed, they differ by more than a metre on the west coast, and the gap widens every year.</p>
 </section>
-<section id="transformation-provenance" class="level2" data-number="1.5">
-<h2 data-number="1.5" class="anchored" data-anchor-id="transformation-provenance"><span class="header-section-number">1.5</span> Transformation Provenance</h2>
+<section id="transformation-provenance" class="level2" data-number="1.6">
+<h2 data-number="1.6" class="anchored" data-anchor-id="transformation-provenance"><span class="header-section-number">1.6</span> Transformation Provenance</h2>
 <p>These two words are used interchangeably in speech and they name completely different operations. ISO 19111:2019 draws the line precisely, and it is the most useful distinction in this chapter.</p>
 <p>A conversion changes the coordinate system and not the datum. Latitude and longitude on WGS 84 to Universal Transverse Mercator zone 17 north on WGS 84 is a conversion. It is defined by an exact formula, it reverses to the limits of floating point arithmetic, and it has no uncertainty of its own. Nothing moves on the ground.</p>
 <p>A transformation changes the datum. The Canadian realisation of the North American Datum of 1983 to WGS 84 realisation G1762 is a transformation. It is estimated from observations, so it carries a published accuracy. It is not unique, so several valid transformations exist between the same pair of datums and they give different answers. It often depends on a grid shift file, an external data product with its own version. The choice among them moves positions on the ground by metres. Both are <em>coordinate operations</em> when you need one word for the pair.</p>
 <p>The practical test is one line. <strong>If the operation has an accuracy figure attached it is a transformation, and you must record which one you used. If it does not, it is a conversion, and it is not your problem.</strong></p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co"># A hundred stems is enough, and st_distance needs by_element or it builds</span></span>
-<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="co"># a full n by n matrix, which on 38,000 points does not finish.</span></span>
-<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>sample <span class="ot">&lt;-</span> stems[<span class="fu">seq</span>(<span class="dv">1</span>, <span class="fu">nrow</span>(stems), <span class="at">length.out =</span> <span class="dv">100</span>), ]</span>
-<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a><span class="co"># A conversion. Same datum, new grid. Round-trip and see what is lost.</span></span>
-<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>back <span class="ot">&lt;-</span> sf<span class="sc">::</span><span class="fu">st_transform</span>(sf<span class="sc">::</span><span class="fu">st_transform</span>(sample, <span class="dv">32617</span>), <span class="dv">4326</span>)</span>
-<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>conv_max_m <span class="ot">&lt;-</span> <span class="fu">max</span>(sf<span class="sc">::</span><span class="fu">st_distance</span>(sample, back, <span class="at">by_element =</span> <span class="cn">TRUE</span>))</span>
-<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a><span class="co"># A transformation. Different datum. Coordinates move.</span></span>
-<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>nad83 <span class="ot">&lt;-</span> sf<span class="sc">::</span><span class="fu">st_transform</span>(sample, <span class="dv">4269</span>)          <span class="co"># NAD83 geographic</span></span>
-<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a>trans_max_m <span class="ot">&lt;-</span> <span class="fu">max</span>(sf<span class="sc">::</span><span class="fu">st_distance</span>(sample, sf<span class="sc">::</span><span class="fu">st_transform</span>(nad83, <span class="dv">4326</span>),</span>
-<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a>                               <span class="at">by_element =</span> <span class="cn">TRUE</span>))</span>
-<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">c</span>(<span class="at">conversion_roundtrip_m =</span> <span class="fu">as.numeric</span>(conv_max_m),</span>
-<span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a>        <span class="at">transformation_shift_m =</span> <span class="fu">as.numeric</span>(trans_max_m)), <span class="dv">6</span>)</span>
-<span id="cb8-16"><a href="#cb8-16" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; conversion_roundtrip_m transformation_shift_m </span></span>
-<span id="cb8-17"><a href="#cb8-17" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;                      0                      0</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co"># A hundred stems is enough, and st_distance needs by_element or it builds</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="co"># a full n by n matrix, which on 38,000 points does not finish.</span></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>sample <span class="ot">&lt;-</span> stems[<span class="fu">seq</span>(<span class="dv">1</span>, <span class="fu">nrow</span>(stems), <span class="at">length.out =</span> <span class="dv">100</span>), ]</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a><span class="co"># A conversion. Same datum, new grid. Round-trip and see what is lost.</span></span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>back <span class="ot">&lt;-</span> sf<span class="sc">::</span><span class="fu">st_transform</span>(sf<span class="sc">::</span><span class="fu">st_transform</span>(sample, <span class="dv">32617</span>), <span class="dv">4326</span>)</span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>conv_max_m <span class="ot">&lt;-</span> <span class="fu">max</span>(sf<span class="sc">::</span><span class="fu">st_distance</span>(sample, back, <span class="at">by_element =</span> <span class="cn">TRUE</span>))</span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a><span class="co"># A transformation. Different datum. Coordinates move.</span></span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a>nad83 <span class="ot">&lt;-</span> sf<span class="sc">::</span><span class="fu">st_transform</span>(sample, <span class="dv">4269</span>)          <span class="co"># NAD83 geographic</span></span>
+<span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a>trans_max_m <span class="ot">&lt;-</span> <span class="fu">max</span>(sf<span class="sc">::</span><span class="fu">st_distance</span>(sample, sf<span class="sc">::</span><span class="fu">st_transform</span>(nad83, <span class="dv">4326</span>),</span>
+<span id="cb11-12"><a href="#cb11-12" aria-hidden="true" tabindex="-1"></a>                               <span class="at">by_element =</span> <span class="cn">TRUE</span>))</span>
+<span id="cb11-13"><a href="#cb11-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-14"><a href="#cb11-14" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">c</span>(<span class="at">conversion_roundtrip_m =</span> <span class="fu">as.numeric</span>(conv_max_m),</span>
+<span id="cb11-15"><a href="#cb11-15" aria-hidden="true" tabindex="-1"></a>        <span class="at">transformation_shift_m =</span> <span class="fu">as.numeric</span>(trans_max_m)), <span class="dv">6</span>)</span>
+<span id="cb11-16"><a href="#cb11-16" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; conversion_roundtrip_m transformation_shift_m </span></span>
+<span id="cb11-17"><a href="#cb11-17" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;                      0                      0</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>The conversion round-trip loses 2e-09 metres, which is floating point noise. Whether the transformation moved anything depends on which operation the software chose. The question to ask is which transformation was used.</p>
 </section>
-<section id="projection-distortion" class="level2" data-number="1.6">
-<h2 data-number="1.6" class="anchored" data-anchor-id="projection-distortion"><span class="header-section-number">1.6</span> Projection Distortion</h2>
+<section id="projection-distortion" class="level2" data-number="1.7">
+<h2 data-number="1.7" class="anchored" data-anchor-id="projection-distortion"><span class="header-section-number">1.7</span> Projection Distortion</h2>
 <p>Every book says a projection distorts. Almost none says by how much, in hectares, on ground a reader works on. Here it is measured twice.</p>
 <p>Start with what a projection is doing. Peel an orange and press the skin flat and it tears, because a curved surface will not lie on a plane without being cut or stretched. A projection makes the same compromise deliberately, choosing which property to preserve and which to sacrifice. Universal Transverse Mercator, the system most forest work arrives in, preserves shape and sacrifices area, and it limits the damage by cutting the world into sixty north to south strips six degrees wide and treating each one separately.</p>
 <p>Inside a strip the stretch is not uniform. Each strip has a <em>central meridian</em>, a line of longitude down its middle, and along that line the system deliberately shrinks everything by a factor of 0.9996. That sounds like a mistake and it is not. Shrinking the middle means the strip can grow towards its edges without the error at the edge being any larger than the error in the middle, in the way a tailor takes in a seam so the garment sits evenly rather than pulling on one side.</p>
 <p>So the error depends on where in the strip you are standing. Take one block of 500 hectares and slide it from the central meridian out to the edge of the zone, measuring it each time both on the ellipsoid and on the projected grid.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>square_500ha <span class="ot">&lt;-</span> <span class="cf">function</span>(lon, lat, <span class="at">ha =</span> <span class="dv">500</span>) {</span>
-<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>  d <span class="ot">&lt;-</span> <span class="fu">sqrt</span>(ha <span class="sc">*</span> <span class="fl">1e4</span>)</span>
-<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>  dlat <span class="ot">&lt;-</span> d <span class="sc">/</span> <span class="dv">111320</span></span>
-<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>  dlon <span class="ot">&lt;-</span> d <span class="sc">/</span> (<span class="dv">111320</span> <span class="sc">*</span> <span class="fu">cos</span>(lat <span class="sc">*</span> pi <span class="sc">/</span> <span class="dv">180</span>))</span>
-<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>  sf<span class="sc">::</span><span class="fu">st_sfc</span>(sf<span class="sc">::</span><span class="fu">st_polygon</span>(<span class="fu">list</span>(<span class="fu">rbind</span>(<span class="fu">c</span>(lon, lat), <span class="fu">c</span>(lon <span class="sc">+</span> dlon, lat),</span>
-<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>                               <span class="fu">c</span>(lon <span class="sc">+</span> dlon, lat <span class="sc">+</span> dlat), <span class="fu">c</span>(lon, lat <span class="sc">+</span> dlat),</span>
-<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>                               <span class="fu">c</span>(lon, lat)))), <span class="at">crs =</span> <span class="dv">4326</span>)</span>
-<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>sweep <span class="ot">&lt;-</span> <span class="fu">lapply</span>(<span class="fu">c</span>(<span class="sc">-</span><span class="dv">123</span>, <span class="sc">-</span><span class="dv">124</span>, <span class="sc">-</span><span class="dv">125</span>, <span class="sc">-</span><span class="dv">126</span>), <span class="cf">function</span>(lon) {</span>
-<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>  p <span class="ot">&lt;-</span> <span class="fu">square_500ha</span>(lon, <span class="fl">49.5</span>)</span>
-<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a>  g <span class="ot">&lt;-</span> <span class="fu">as.numeric</span>(lwgeom<span class="sc">::</span><span class="fu">st_geod_area</span>(p)) <span class="sc">/</span> <span class="fl">1e4</span></span>
-<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a>  u <span class="ot">&lt;-</span> <span class="fu">as.numeric</span>(sf<span class="sc">::</span><span class="fu">st_area</span>(sf<span class="sc">::</span><span class="fu">st_transform</span>(p, <span class="dv">32610</span>))) <span class="sc">/</span> <span class="fl">1e4</span></span>
-<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">data.frame</span>(<span class="at">deg_from_central_meridian =</span> <span class="fu">abs</span>(lon <span class="sc">+</span> <span class="dv">123</span>),</span>
-<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a>             <span class="at">geodesic_ha =</span> <span class="fu">round</span>(g, <span class="dv">3</span>), <span class="at">utm_ha =</span> <span class="fu">round</span>(u, <span class="dv">3</span>),</span>
-<span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a>             <span class="at">error_ha =</span> <span class="fu">round</span>(u <span class="sc">-</span> g, <span class="dv">3</span>), <span class="at">error_pct =</span> <span class="fu">round</span>(<span class="dv">100</span> <span class="sc">*</span> (u <span class="sc">-</span> g) <span class="sc">/</span> g, <span class="dv">3</span>))</span>
-<span id="cb9-17"><a href="#cb9-17" aria-hidden="true" tabindex="-1"></a>}) <span class="sc">|&gt;</span> dplyr<span class="sc">::</span><span class="fu">bind_rows</span>()</span>
-<span id="cb9-18"><a href="#cb9-18" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-19"><a href="#cb9-19" aria-hidden="true" tabindex="-1"></a>sweep</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>square_500ha <span class="ot">&lt;-</span> <span class="cf">function</span>(lon, lat, <span class="at">ha =</span> <span class="dv">500</span>) {</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>  d <span class="ot">&lt;-</span> <span class="fu">sqrt</span>(ha <span class="sc">*</span> <span class="fl">1e4</span>)</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>  dlat <span class="ot">&lt;-</span> d <span class="sc">/</span> <span class="dv">111320</span></span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>  dlon <span class="ot">&lt;-</span> d <span class="sc">/</span> (<span class="dv">111320</span> <span class="sc">*</span> <span class="fu">cos</span>(lat <span class="sc">*</span> pi <span class="sc">/</span> <span class="dv">180</span>))</span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>  sf<span class="sc">::</span><span class="fu">st_sfc</span>(sf<span class="sc">::</span><span class="fu">st_polygon</span>(<span class="fu">list</span>(<span class="fu">rbind</span>(<span class="fu">c</span>(lon, lat), <span class="fu">c</span>(lon <span class="sc">+</span> dlon, lat),</span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>                               <span class="fu">c</span>(lon <span class="sc">+</span> dlon, lat <span class="sc">+</span> dlat), <span class="fu">c</span>(lon, lat <span class="sc">+</span> dlat),</span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>                               <span class="fu">c</span>(lon, lat)))), <span class="at">crs =</span> <span class="dv">4326</span>)</span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a>sweep <span class="ot">&lt;-</span> <span class="fu">lapply</span>(<span class="fu">c</span>(<span class="sc">-</span><span class="dv">123</span>, <span class="sc">-</span><span class="dv">124</span>, <span class="sc">-</span><span class="dv">125</span>, <span class="sc">-</span><span class="dv">126</span>), <span class="cf">function</span>(lon) {</span>
+<span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a>  p <span class="ot">&lt;-</span> <span class="fu">square_500ha</span>(lon, <span class="fl">49.5</span>)</span>
+<span id="cb12-12"><a href="#cb12-12" aria-hidden="true" tabindex="-1"></a>  g <span class="ot">&lt;-</span> <span class="fu">as.numeric</span>(lwgeom<span class="sc">::</span><span class="fu">st_geod_area</span>(p)) <span class="sc">/</span> <span class="fl">1e4</span></span>
+<span id="cb12-13"><a href="#cb12-13" aria-hidden="true" tabindex="-1"></a>  u <span class="ot">&lt;-</span> <span class="fu">as.numeric</span>(sf<span class="sc">::</span><span class="fu">st_area</span>(sf<span class="sc">::</span><span class="fu">st_transform</span>(p, <span class="dv">32610</span>))) <span class="sc">/</span> <span class="fl">1e4</span></span>
+<span id="cb12-14"><a href="#cb12-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">data.frame</span>(<span class="at">deg_from_central_meridian =</span> <span class="fu">abs</span>(lon <span class="sc">+</span> <span class="dv">123</span>),</span>
+<span id="cb12-15"><a href="#cb12-15" aria-hidden="true" tabindex="-1"></a>             <span class="at">geodesic_ha =</span> <span class="fu">round</span>(g, <span class="dv">3</span>), <span class="at">utm_ha =</span> <span class="fu">round</span>(u, <span class="dv">3</span>),</span>
+<span id="cb12-16"><a href="#cb12-16" aria-hidden="true" tabindex="-1"></a>             <span class="at">error_ha =</span> <span class="fu">round</span>(u <span class="sc">-</span> g, <span class="dv">3</span>), <span class="at">error_pct =</span> <span class="fu">round</span>(<span class="dv">100</span> <span class="sc">*</span> (u <span class="sc">-</span> g) <span class="sc">/</span> g, <span class="dv">3</span>))</span>
+<span id="cb12-17"><a href="#cb12-17" aria-hidden="true" tabindex="-1"></a>}) <span class="sc">|&gt;</span> dplyr<span class="sc">::</span><span class="fu">bind_rows</span>()</span>
+<span id="cb12-18"><a href="#cb12-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-19"><a href="#cb12-19" aria-hidden="true" tabindex="-1"></a>sweep</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div class="kable-table">
 <table class="caption-top table table-sm table-striped small">
@@ -619,16 +770,16 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="callout-body-container callout-body">
 <p>A block straddling the boundary between two Universal Transverse Mercator zones is often expected to measure differently in each. It does not, and the reason identifies what the choice of projection actually costs.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>p <span class="ot">&lt;-</span> <span class="fu">square_500ha</span>(<span class="sc">-</span><span class="fl">126.02</span>, <span class="fl">49.5</span>)</span>
-<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>z9  <span class="ot">&lt;-</span> <span class="fu">as.numeric</span>(sf<span class="sc">::</span><span class="fu">st_area</span>(sf<span class="sc">::</span><span class="fu">st_transform</span>(p, <span class="dv">32609</span>))) <span class="sc">/</span> <span class="fl">1e4</span></span>
-<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>z10 <span class="ot">&lt;-</span> <span class="fu">as.numeric</span>(sf<span class="sc">::</span><span class="fu">st_area</span>(sf<span class="sc">::</span><span class="fu">st_transform</span>(p, <span class="dv">32610</span>))) <span class="sc">/</span> <span class="fl">1e4</span></span>
-<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>alb <span class="ot">&lt;-</span> <span class="fu">as.numeric</span>(sf<span class="sc">::</span><span class="fu">st_area</span>(sf<span class="sc">::</span><span class="fu">st_transform</span>(p, <span class="dv">3005</span>)))  <span class="sc">/</span> <span class="fl">1e4</span></span>
-<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>geo <span class="ot">&lt;-</span> <span class="fu">as.numeric</span>(lwgeom<span class="sc">::</span><span class="fu">st_geod_area</span>(p)) <span class="sc">/</span> <span class="fl">1e4</span></span>
-<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a><span class="fu">data.frame</span>(<span class="at">basis =</span> <span class="fu">c</span>(<span class="st">"geodesic on the ellipsoid"</span>, <span class="st">"UTM zone 9N"</span>,</span>
-<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>                     <span class="st">"UTM zone 10N"</span>, <span class="st">"BC Albers, equal area"</span>),</span>
-<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>           <span class="at">ha =</span> <span class="fu">round</span>(<span class="fu">c</span>(geo, z9, z10, alb), <span class="dv">3</span>),</span>
-<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a>           <span class="at">error_ha =</span> <span class="fu">round</span>(<span class="fu">c</span>(<span class="dv">0</span>, z9, z10, alb) <span class="sc">-</span> <span class="fu">c</span>(<span class="dv">0</span>, geo, geo, geo), <span class="dv">3</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>p <span class="ot">&lt;-</span> <span class="fu">square_500ha</span>(<span class="sc">-</span><span class="fl">126.02</span>, <span class="fl">49.5</span>)</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>z9  <span class="ot">&lt;-</span> <span class="fu">as.numeric</span>(sf<span class="sc">::</span><span class="fu">st_area</span>(sf<span class="sc">::</span><span class="fu">st_transform</span>(p, <span class="dv">32609</span>))) <span class="sc">/</span> <span class="fl">1e4</span></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>z10 <span class="ot">&lt;-</span> <span class="fu">as.numeric</span>(sf<span class="sc">::</span><span class="fu">st_area</span>(sf<span class="sc">::</span><span class="fu">st_transform</span>(p, <span class="dv">32610</span>))) <span class="sc">/</span> <span class="fl">1e4</span></span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>alb <span class="ot">&lt;-</span> <span class="fu">as.numeric</span>(sf<span class="sc">::</span><span class="fu">st_area</span>(sf<span class="sc">::</span><span class="fu">st_transform</span>(p, <span class="dv">3005</span>)))  <span class="sc">/</span> <span class="fl">1e4</span></span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>geo <span class="ot">&lt;-</span> <span class="fu">as.numeric</span>(lwgeom<span class="sc">::</span><span class="fu">st_geod_area</span>(p)) <span class="sc">/</span> <span class="fl">1e4</span></span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a><span class="fu">data.frame</span>(<span class="at">basis =</span> <span class="fu">c</span>(<span class="st">"geodesic on the ellipsoid"</span>, <span class="st">"UTM zone 9N"</span>,</span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>                     <span class="st">"UTM zone 10N"</span>, <span class="st">"BC Albers, equal area"</span>),</span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a>           <span class="at">ha =</span> <span class="fu">round</span>(<span class="fu">c</span>(geo, z9, z10, alb), <span class="dv">3</span>),</span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a>           <span class="at">error_ha =</span> <span class="fu">round</span>(<span class="fu">c</span>(<span class="dv">0</span>, z9, z10, alb) <span class="sc">-</span> <span class="fu">c</span>(<span class="dv">0</span>, geo, geo, geo), <span class="dv">3</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div class="kable-table">
 <table class="caption-top table table-sm table-striped small">
@@ -670,32 +821,32 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </section>
-<section id="gnss-accuracy-assessment" class="level2" data-number="1.7">
-<h2 data-number="1.7" class="anchored" data-anchor-id="gnss-accuracy-assessment"><span class="header-section-number">1.7</span> GNSS Accuracy Assessment</h2>
+<section id="gnss-accuracy-assessment" class="level2" data-number="1.8">
+<h2 data-number="1.8" class="anchored" data-anchor-id="gnss-accuracy-assessment"><span class="header-section-number">1.8</span> GNSS Accuracy Assessment</h2>
 <p>Now the quantity this chapter is named for, and the reason the previous two sections had to come first.</p>
 <p>WGS 84, as most software resolves it, is not a datum at all. It is an ensemble, defined in ISO 19111:2019 as a set of successive realisations treated as interchangeable for approximate work, and the register states its accuracy inside the definition. Do not take that on trust. Print what your own machine returns, because the answer changes between library versions and that is itself the point.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>wkt <span class="ot">&lt;-</span> sf<span class="sc">::</span><span class="fu">st_crs</span>(<span class="dv">4326</span>)<span class="sc">$</span>wkt</span>
-<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>members <span class="ot">&lt;-</span> <span class="fu">gsub</span>(<span class="st">'MEMBER</span><span class="sc">\\</span><span class="st">["|"$'</span>, <span class="st">""</span>,</span>
-<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>                <span class="fu">regmatches</span>(wkt, <span class="fu">gregexpr</span>(<span class="st">'MEMBER</span><span class="sc">\\</span><span class="st">["[^"]+"'</span>, wkt))[[<span class="dv">1</span>]])</span>
-<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>accuracy <span class="ot">&lt;-</span> <span class="fu">regmatches</span>(wkt, <span class="fu">regexpr</span>(<span class="st">"ENSEMBLEACCURACY</span><span class="sc">\\</span><span class="st">[[0-9.]+</span><span class="sc">\\</span><span class="st">]"</span>, wkt))</span>
-<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a><span class="fu">length</span>(members)</span>
-<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] 8</span></span>
-<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>members</span>
-<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] "World Geodetic System 1984 (Transit)"</span></span>
-<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [2] "World Geodetic System 1984 (G730)"   </span></span>
-<span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [3] "World Geodetic System 1984 (G873)"   </span></span>
-<span id="cb11-12"><a href="#cb11-12" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [4] "World Geodetic System 1984 (G1150)"  </span></span>
-<span id="cb11-13"><a href="#cb11-13" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [5] "World Geodetic System 1984 (G1674)"  </span></span>
-<span id="cb11-14"><a href="#cb11-14" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [6] "World Geodetic System 1984 (G1762)"  </span></span>
-<span id="cb11-15"><a href="#cb11-15" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [7] "World Geodetic System 1984 (G2139)"  </span></span>
-<span id="cb11-16"><a href="#cb11-16" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [8] "World Geodetic System 1984 (G2296)"</span></span>
-<span id="cb11-17"><a href="#cb11-17" aria-hidden="true" tabindex="-1"></a>accuracy</span>
-<span id="cb11-18"><a href="#cb11-18" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] "ENSEMBLEACCURACY[2.0]"</span></span>
-<span id="cb11-19"><a href="#cb11-19" aria-hidden="true" tabindex="-1"></a>sf<span class="sc">::</span><span class="fu">sf_extSoftVersion</span>()[<span class="fu">c</span>(<span class="st">"GEOS"</span>, <span class="st">"GDAL"</span>, <span class="st">"proj.4"</span>)]</span>
-<span id="cb11-20"><a href="#cb11-20" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;     GEOS     GDAL   proj.4 </span></span>
-<span id="cb11-21"><a href="#cb11-21" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; "3.12.1"  "3.8.4"  "9.4.0"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>wkt <span class="ot">&lt;-</span> sf<span class="sc">::</span><span class="fu">st_crs</span>(<span class="dv">4326</span>)<span class="sc">$</span>wkt</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>members <span class="ot">&lt;-</span> <span class="fu">gsub</span>(<span class="st">'MEMBER</span><span class="sc">\\</span><span class="st">["|"$'</span>, <span class="st">""</span>,</span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>                <span class="fu">regmatches</span>(wkt, <span class="fu">gregexpr</span>(<span class="st">'MEMBER</span><span class="sc">\\</span><span class="st">["[^"]+"'</span>, wkt))[[<span class="dv">1</span>]])</span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>accuracy <span class="ot">&lt;-</span> <span class="fu">regmatches</span>(wkt, <span class="fu">regexpr</span>(<span class="st">"ENSEMBLEACCURACY</span><span class="sc">\\</span><span class="st">[[0-9.]+</span><span class="sc">\\</span><span class="st">]"</span>, wkt))</span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a><span class="fu">length</span>(members)</span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] 8</span></span>
+<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a>members</span>
+<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] "World Geodetic System 1984 (Transit)"</span></span>
+<span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [2] "World Geodetic System 1984 (G730)"   </span></span>
+<span id="cb14-11"><a href="#cb14-11" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [3] "World Geodetic System 1984 (G873)"   </span></span>
+<span id="cb14-12"><a href="#cb14-12" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [4] "World Geodetic System 1984 (G1150)"  </span></span>
+<span id="cb14-13"><a href="#cb14-13" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [5] "World Geodetic System 1984 (G1674)"  </span></span>
+<span id="cb14-14"><a href="#cb14-14" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [6] "World Geodetic System 1984 (G1762)"  </span></span>
+<span id="cb14-15"><a href="#cb14-15" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [7] "World Geodetic System 1984 (G2139)"  </span></span>
+<span id="cb14-16"><a href="#cb14-16" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [8] "World Geodetic System 1984 (G2296)"</span></span>
+<span id="cb14-17"><a href="#cb14-17" aria-hidden="true" tabindex="-1"></a>accuracy</span>
+<span id="cb14-18"><a href="#cb14-18" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] "ENSEMBLEACCURACY[2.0]"</span></span>
+<span id="cb14-19"><a href="#cb14-19" aria-hidden="true" tabindex="-1"></a>sf<span class="sc">::</span><span class="fu">sf_extSoftVersion</span>()[<span class="fu">c</span>(<span class="st">"GEOS"</span>, <span class="st">"GDAL"</span>, <span class="st">"proj.4"</span>)]</span>
+<span id="cb14-20"><a href="#cb14-20" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;     GEOS     GDAL   proj.4 </span></span>
+<span id="cb14-21"><a href="#cb14-21" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; "3.12.1"  "3.8.4"  "9.4.0"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>8 realisations, treated as one, with the accuracy figure printed above and PROJ 9.4.0 doing the resolving. Every coordinate in the course dataset inherits that.</p>
 <p>ISO 19157, the standard on data quality, gives the vocabulary for saying so without either accepting or rejecting the data. Positional accuracy is not one quantity but several. Absolute external accuracy is how far the positions sit from truth. Relative internal accuracy is how well the vertices agree among themselves. The ensemble damages the first and leaves the second untouched, which is why the honest statement about a boundary like this one is that it is internally excellent and externally uncertain to about two metres, rather than that it is good or bad.</p>
@@ -716,13 +867,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </section>
-<section id="geometry-engines" class="level2" data-number="1.8">
-<h2 data-number="1.8" class="anchored" data-anchor-id="geometry-engines"><span class="header-section-number">1.8</span> Geometry Engines</h2>
+<section id="geometry-engines" class="level2" data-number="1.9">
+<h2 data-number="1.9" class="anchored" data-anchor-id="geometry-engines"><span class="header-section-number">1.9</span> Geometry Engines</h2>
 <p>Two analysts measure the same polygon and get different areas. Neither has made a mistake, and this is not a rare event.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>sf<span class="sc">::</span><span class="fu">sf_extSoftVersion</span>()[<span class="fu">c</span>(<span class="st">"GEOS"</span>, <span class="st">"GDAL"</span>, <span class="st">"proj.4"</span>)]</span>
-<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;     GEOS     GDAL   proj.4 </span></span>
-<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; "3.12.1"  "3.8.4"  "9.4.0"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>sf<span class="sc">::</span><span class="fu">sf_extSoftVersion</span>()[<span class="fu">c</span>(<span class="st">"GEOS"</span>, <span class="st">"GDAL"</span>, <span class="st">"proj.4"</span>)]</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;     GEOS     GDAL   proj.4 </span></span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; "3.12.1"  "3.8.4"  "9.4.0"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Almost every geographic information system in use, commercial or free, sits on the same three open source libraries. GEOS does the geometry, meaning intersections, unions and validity checks. GDAL reads and writes the file formats. PROJ does the coordinate operations. Commercial desktop packages run their own engine over GDAL, and R, Python and QGIS call the libraries directly. Each ships whichever versions it happened to be built against, which is why the three numbers printed above are a property of your machine rather than of your analysis.</p>
 <p>Those versions matter because PROJ changed its architecture, and the change moved numbers rather than only interfaces.</p>
@@ -754,19 +905,19 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </section>
-<section id="geoid-and-ellipsoid" class="level2" data-number="1.9">
-<h2 data-number="1.9" class="anchored" data-anchor-id="geoid-and-ellipsoid"><span class="header-section-number">1.9</span> Geoid and Ellipsoid</h2>
+<section id="geoid-and-ellipsoid" class="level2" data-number="1.10">
+<h2 data-number="1.10" class="anchored" data-anchor-id="geoid-and-ellipsoid"><span class="header-section-number">1.10</span> Geoid and Ellipsoid</h2>
 <p>Everything above reduces to three rules. Geometry is computed on the globe, measurements are made on the ellipsoid and maps are drawn on the plane.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>hull <span class="ot">&lt;-</span> sf<span class="sc">::</span><span class="fu">st_convex_hull</span>(sf<span class="sc">::</span><span class="fu">st_union</span>(stems))</span>
-<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>sf<span class="sc">::</span><span class="fu">sf_use_s2</span>(<span class="cn">TRUE</span>);  sphere <span class="ot">&lt;-</span> <span class="fu">as.numeric</span>(sf<span class="sc">::</span><span class="fu">st_area</span>(hull)) <span class="sc">/</span> <span class="fl">1e4</span></span>
-<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>sf<span class="sc">::</span><span class="fu">sf_use_s2</span>(<span class="cn">FALSE</span>); ellips <span class="ot">&lt;-</span> <span class="fu">as.numeric</span>(sf<span class="sc">::</span><span class="fu">st_area</span>(hull)) <span class="sc">/</span> <span class="fl">1e4</span></span>
-<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>sf<span class="sc">::</span><span class="fu">sf_use_s2</span>(<span class="cn">TRUE</span>)</span>
-<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a><span class="fu">data.frame</span>(<span class="at">surface =</span> <span class="fu">c</span>(<span class="st">"sphere, radius 6371010 m"</span>, <span class="st">"ellipsoid, geodesic"</span>,</span>
-<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>                       <span class="st">"plane, UTM zone 17N"</span>),</span>
-<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a>           <span class="at">area_ha =</span> <span class="fu">round</span>(<span class="fu">c</span>(sphere, ellips, hull_ha), <span class="dv">4</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>hull <span class="ot">&lt;-</span> sf<span class="sc">::</span><span class="fu">st_convex_hull</span>(sf<span class="sc">::</span><span class="fu">st_union</span>(stems))</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>sf<span class="sc">::</span><span class="fu">sf_use_s2</span>(<span class="cn">TRUE</span>);  sphere <span class="ot">&lt;-</span> <span class="fu">as.numeric</span>(sf<span class="sc">::</span><span class="fu">st_area</span>(hull)) <span class="sc">/</span> <span class="fl">1e4</span></span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>sf<span class="sc">::</span><span class="fu">sf_use_s2</span>(<span class="cn">FALSE</span>); ellips <span class="ot">&lt;-</span> <span class="fu">as.numeric</span>(sf<span class="sc">::</span><span class="fu">st_area</span>(hull)) <span class="sc">/</span> <span class="fl">1e4</span></span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>sf<span class="sc">::</span><span class="fu">sf_use_s2</span>(<span class="cn">TRUE</span>)</span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a><span class="fu">data.frame</span>(<span class="at">surface =</span> <span class="fu">c</span>(<span class="st">"sphere, radius 6371010 m"</span>, <span class="st">"ellipsoid, geodesic"</span>,</span>
+<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a>                       <span class="st">"plane, UTM zone 17N"</span>),</span>
+<span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a>           <span class="at">area_ha =</span> <span class="fu">round</span>(<span class="fu">c</span>(sphere, ellips, hull_ha), <span class="dv">4</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div class="kable-table">
 <table class="caption-top table table-sm table-striped small">
@@ -800,8 +951,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>Now rank them, because the instinct on meeting a new source of error is to fear all of them equally. The sphere and the ellipsoid differ by a relative 8.1e-04. The bounding box and the convex hull differed by 6.8 per cent, roughly 84 times larger. Choosing the wrong shape for your boundary cost a hectare and a half. Choosing the wrong Earth model cost a few square metres.</p>
 <p>So the closing rule. A position is a claim about a geometry, a datum, an epoch and an operation, and an area reported without all four is not reproducible whatever its magnitude. The next chapter takes the same question to attributes and joins, and asks what a value attached to one of these shapes actually refers to.</p>
 </section>
-<section id="exercises" class="level2" data-number="1.10">
-<h2 data-number="1.10" class="anchored" data-anchor-id="exercises"><span class="header-section-number">1.10</span> Exercises</h2>
+<section id="exercises" class="level2" data-number="1.11">
+<h2 data-number="1.11" class="anchored" data-anchor-id="exercises"><span class="header-section-number">1.11</span> Exercises</h2>
 <ol type="1">
 <li>Build a LineString between two vertices 200 kilometres apart at 60 degrees north and repeat the midpoint comparison in this chapter. Report the divergence in metres and say how it scales with latitude.</li>
 <li>Reproject the stems to a geographic system other than WGS 84 and back again. Report the largest distance any stem moved, and say whether the operation was a conversion or a transformation.</li>
@@ -812,6 +963,62 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </ol>
 
 
+<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" data-line-spacing="2" role="list" style="display: none">
+<div id="ref-appel2019gdalcubes" class="csl-entry" role="listitem">
+Appel, M., &amp; Pebesma, E. (2019). On-demand processing of data cubes from satellite image collections with the gdalcubes library. <em>Data</em>, <em>4</em>(3), 92. <a href="https://doi.org/10.3390/data4030092">https://doi.org/10.3390/data4030092</a>
+</div>
+<div id="ref-dunnington2026s2" class="csl-entry" role="listitem">
+Dunnington, D., Pebesma, E., &amp; Rubak, E. (2026). <em><span class="nocase">s2</span>: Spherical geometry operators using the <span>S2</span> geometry library</em>. <a href="https://r-spatial.github.io/s2/">https://r-spatial.github.io/s2/</a>
+</div>
+<div id="ref-proj2026" class="csl-entry" role="listitem">
+Evenden, G. I., Rouault, E., Warmerdam, F., Evers, K., Knudsen, T., Butler, H., Taves, M. W., Schwehr, K., Sales de Andrade, E., Karney, C., Couwenberg, S., Dawson, N., Snow, A. D., &amp; Jimenez Shaw, J. (2026). <em><span>PROJ</span></em>. Zenodo. <a href="https://doi.org/10.5281/zenodo.5884394">https://doi.org/10.5281/zenodo.5884394</a>
+</div>
+<div id="ref-herring2011sfa" class="csl-entry" role="listitem">
+Herring, J. R. (2011). <em><span>OpenGIS</span> implementation standard for geographic information – simple feature access – part 1: Common architecture (<span>OGC</span> 06-103r4)</em>. Open Geospatial Consortium. <a href="https://www.ogc.org/standards/sfa/">https://www.ogc.org/standards/sfa/</a>
+</div>
+<div id="ref-hijmans2026terra" class="csl-entry" role="listitem">
+Hijmans, R. J., Brown, A., Barbosa, A. M., Cordano, E., &amp; Dyba, K. (2026). <em><span class="nocase">terra</span>: Spatial data analysis</em>. <a href="https://rspatial.org/">https://rspatial.org/</a>
+</div>
+<div id="ref-iso2004sfa" class="csl-entry" role="listitem">
+ISO. (2004). <em>Geographic information – simple feature access – part 1: Common architecture (<span>ISO</span> 19125-1:2004)</em>. International Organization for Standardization. <a href="https://www.iso.org/standard/40114.html">https://www.iso.org/standard/40114.html</a>
+</div>
+<div id="ref-postgis2021" class="csl-entry" role="listitem">
+McKenna, J., &amp; PostGIS Team. (2021). <em><span>PostGIS</span> 3.2.0, the <span>O</span>livier <span>C</span>ourtin release</em>. Zenodo. <a href="https://doi.org/10.5281/zenodo.5879631">https://doi.org/10.5281/zenodo.5879631</a>
+</div>
+<div id="ref-pebesma2004gstat" class="csl-entry" role="listitem">
+Pebesma, E. (2004). Multivariable geostatistics in <span>S</span>: The gstat package. <em>Computers &amp; Geosciences</em>, <em>30</em>(7), 683–691. <a href="https://doi.org/10.1016/j.cageo.2004.03.012">https://doi.org/10.1016/j.cageo.2004.03.012</a>
+</div>
+<div id="ref-pebesma2018sf" class="csl-entry" role="listitem">
+Pebesma, E. (2018). Simple features for <span>R</span>: Standardized support for spatial vector data. <em>The R Journal</em>, <em>10</em>(1), 439–446. <a href="https://doi.org/10.32614/RJ-2018-009">https://doi.org/10.32614/RJ-2018-009</a>
+</div>
+<div id="ref-pebesma2019global" class="csl-entry" role="listitem">
+Pebesma, E. (2019). <em><span>R</span>-global: Analysing spatial data globally</em>. Proposal, 29 March 2019. <a href="https://github.com/r-spatial/global">https://github.com/r-spatial/global</a>
+</div>
+<div id="ref-pebesma2026lwgeom" class="csl-entry" role="listitem">
+Pebesma, E. (2026). <em><span class="nocase">lwgeom</span>: Bindings to selected ’liblwgeom’ functions for simple features</em>. <a href="https://r-spatial.github.io/lwgeom/">https://r-spatial.github.io/lwgeom/</a>
+</div>
+<div id="ref-pebesma2005sp" class="csl-entry" role="listitem">
+Pebesma, E., &amp; Bivand, R. (2005). Classes and methods for spatial data in <span>R</span>. <em>R News</em>, <em>5</em>(2), 9–13. <a href="https://CRAN.R-project.org/doc/Rnews/">https://CRAN.R-project.org/doc/Rnews/</a>
+</div>
+<div id="ref-pebesma2023sds" class="csl-entry" role="listitem">
+Pebesma, E., &amp; Bivand, R. (2023). <em>Spatial data science: With applications in <span>R</span></em>. <span>Chapman and Hall/CRC</span>. <a href="https://doi.org/10.1201/9780429459016">https://doi.org/10.1201/9780429459016</a>
+</div>
+<div id="ref-pebesma2015proposal" class="csl-entry" role="listitem">
+Pebesma, E., Bivand, R., Sumner, M., Hijmans, R., &amp; Gómez-Rubio, V. (2015). <em>Simple features for <span>R</span></em>. Proposal, file PROPOSAL.md of the sf repository. <a href="https://github.com/r-spatial/sf/blob/main/PROPOSAL.md">https://github.com/r-spatial/sf/blob/main/PROPOSAL.md</a>
+</div>
+<div id="ref-gdal2026" class="csl-entry" role="listitem">
+<span class="nocase">Rouault, E., Warmerdam, F., Schwehr, K., Kiselev, A., Butler, H., Łoskot, M., Szekeres, T., Tourigny, E., Landa, M., Miara, I., Elliston, B., Chaitanya, K., Plesea, L., Morissette, D., Jolma, A., Dawson, N., Baston, D., de Stigter, C., &amp; Miura, H.</span> (2026). <em><span>GDAL</span></em>. Zenodo. <a href="https://doi.org/10.5281/zenodo.5884351">https://doi.org/10.5281/zenodo.5884351</a>
+</div>
+<div id="ref-rspatial2023evolution" class="csl-entry" role="listitem">
+<span class="nocase">r-spatial</span>. (2023). <em>Preparing <span>CRAN</span> for the retirement of rgdal, rgeos and maptools</em>. <a href="https://github.com/r-spatial/evolution">https://github.com/r-spatial/evolution</a>
+</div>
+<div id="ref-geos2023" class="csl-entry" role="listitem">
+Santilli, S., Ramsey, P., Baston, D., Łoskot, M., Davis, M., Obe, R., Savage, C., Bychkov, Y., Rouault, E., &amp; Toews, M. (2023). <em><span>GEOS</span> (<span>G</span>eometry <span>E</span>ngine, <span>O</span>pen <span>S</span>ource)</em>. Zenodo. <a href="https://doi.org/10.5281/zenodo.11396894">https://doi.org/10.5281/zenodo.11396894</a>
+</div>
+<div id="ref-simoes2021sits" class="csl-entry" role="listitem">
+Simões, R., Camara, G., Queiroz, G., Souza, F., Andrade, P. R., Santos, L., Carvalho, A., &amp; Ferreira, K. (2021). Satellite image time series analysis for big earth observation data. <em>Remote Sensing</em>, <em>13</em>(13), 2428. <a href="https://doi.org/10.3390/rs13132428">https://doi.org/10.3390/rs13132428</a>
+</div>
+</div>
 </section>
 
 </main> <!-- /main -->
