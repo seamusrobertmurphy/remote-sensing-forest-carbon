@@ -171,12 +171,8 @@ round a parcel. A polygon is a closed ring of points with the inside
 declared, optionally with further rings punched out of it as holes. A project
 boundary is a polygon. So is a stratum, a harvest unit and a lake.
 
-That agreement has a name and a document behind it. The model is called *Simple
-Features*, standardised as ISO 19125-1, and it is not one implementation you can
-choose to avoid. It sits underneath shapefiles, GeoJSON, GeoPackage, PostGIS,
-QGIS, and the R package used throughout this book, whose name `sf` is the
-standard's initials. When you meet a function beginning `st_`, you are looking at
-Simple Features.
+That agreement is the *Simple Features* standard introduced at the opening of
+this chapter, and the `sf` functions that apply it begin with `st_`.
 
 ```{r geometry-types}
 pt   <- sf::st_sfc(sf::st_point(c(-78.144, 38.895)), crs = 4326)
