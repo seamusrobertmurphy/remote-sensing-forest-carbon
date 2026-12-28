@@ -31,7 +31,21 @@ The data cube in that table is "a four-dimensional array with dimensions x
 [@appel2019gdalcubes, p. 3]. The function `sits::sits_regularize()` builds such
 cubes with `gdalcubes`, and `sits` classifies the image time series they hold
 [@simoes2021sits]. This book works mainly with `sf` tables, `terra` rasters and
-`sits` cubes.
+`sits` cubes. @tbl-packages lists the package and object used at each step.
+
+::: {#tbl-packages}
+
+| Step | Package | Object | Source |
+|---|---|---|---|
+| Boundaries and area | `sf`, `s2`, `lwgeom` | `sf` table | @pebesma2018sf; @dunnington2026s2; @pebesma2026lwgeom |
+| Stem patterns | `spatstat` | `ppp` point pattern | @baddeley2015spatstat |
+| Image cubes | `gdalcubes`, `sits`, `stars` | regular cube, `stars` array | @appel2019gdalcubes; @simoes2021sits; @pebesma2023sds |
+| Raster layers | `terra` | `SpatRaster` | @hijmans2026terra |
+| Interpolation | `gstat` | variogram model | @pebesma2004gstat |
+
+Packages and objects at each step of the calculation.
+
+:::
 
 The demonstration starts from a shapefile, the county boundaries of North
 Carolina that ship with `sf` in the `shape` folder of the package. A shapefile is
@@ -116,7 +130,7 @@ data.frame(
 )
 ```
 
-```{r four-areas-numbers, echo=FALSE}
+```{r four-areas-numbers}
 fmt_ha <- function(x) format(round(x, 1), big.mark = ",", nsmall = 1)
 d_area <- area_ha - area_ha["ellipsoid"]
 ```
@@ -172,7 +186,7 @@ stems <- utils::read.csv("../data/scbi_stems.csv") |>
 sf::st_crs(stems)$epsg
 sf::st_bbox(stems)
 ```
-```{r plot-facts, echo=FALSE}
+```{r plot-facts}
 raw <- utils::read.csv("../data/scbi_stems.csv")
 n_stems <- nrow(raw)
 n_spp   <- length(unique(raw$species))
@@ -295,7 +309,7 @@ tmap::tm_shape(paths, bbox = mid_window) + tmap::tm_basemap(c("Esri.WorldImagery
 The straight edge and the great-circle path at the midpoint of the edge. Basemap, Esri.
 :::
 
-```{r si-numbers, echo=FALSE}
+```{r si-numbers}
 sf_div <- round((mid[["Y"]] - 50) * 111320, 1)
 ```
 The two paths part company by `r abs(sf_div)` metres at the midpoint. The
@@ -342,7 +356,7 @@ tmap::tm_shape(stems_utm) + tmap::tm_dots(fill = "grey60", size = 0.02) +
 Bounding box and convex hull of the stems on the UTM zone 17N plane. UTM, Universal Transverse Mercator.
 :::
 
-```{r area-numbers, echo=FALSE}
+```{r area-numbers}
 box_pct  <- 100 * (bbox_ha - claimed_ha) / claimed_ha
 hull_pct <- 100 * (hull_ha - claimed_ha) / claimed_ha
 ```
@@ -485,7 +499,7 @@ tmap::tm_shape(sample) + tmap::tm_basemap(c("Esri.WorldImagery", "Esri.WorldTopo
 The `r nrow(sample)` stems used for the round trip. Basemap, Esri.
 :::
 
-```{r cvt-numbers, echo=FALSE}
+```{r cvt-numbers}
 cm <- as.numeric(conv_max_m); tm <- as.numeric(trans_max_m)
 ```
 The conversion round-trip loses `r format(signif(cm, 2), scientific = TRUE)`
@@ -562,7 +576,7 @@ tmap::tm_shape(meridians) + tmap::tm_basemap(c("Esri.WorldImagery", "Esri.WorldT
 Area error of four blocks across UTM zone 10N, with its central meridian and its western edge. Basemap, Esri. UTM, Universal Transverse Mercator.
 :::
 
-```{r utm-numbers, echo=FALSE}
+```{r utm-numbers}
 e_cm   <- sweep$error_ha[sweep$deg_from_central_meridian == 0]
 e_edge <- sweep$error_ha[sweep$deg_from_central_meridian == 3]
 swing  <- e_edge - e_cm
@@ -614,7 +628,7 @@ tmap::tm_shape(p) + tmap::tm_basemap(c("Esri.WorldImagery", "Esri.WorldTopoMap")
 The block, in white, across the boundary of UTM zones 9N and 10N, in yellow. Basemap, Esri. UTM, Universal Transverse Mercator.
 :::
 
-```{r straddle-numbers, echo=FALSE}
+```{r straddle-numbers}
 z_gap <- abs(z9 - z10)
 ```
 
@@ -652,7 +666,7 @@ members
 accuracy
 sf::sf_extSoftVersion()[c("GEOS", "GDAL", "proj.4")]
 ```
-```{r ensemble-numbers, echo=FALSE}
+```{r ensemble-numbers}
 n_mem <- length(members)
 proj_v <- unname(sf::sf_extSoftVersion()["proj.4"])
 ```
@@ -810,7 +824,7 @@ tmap::tm_shape(hull) + tmap::tm_basemap(c("Esri.WorldImagery", "Esri.WorldTopoMa
 Convex hull of the stems. Basemap, Esri.
 :::
 
-```{r surface-numbers, echo=FALSE}
+```{r surface-numbers}
 s2_rel  <- abs((ellips - sphere) / sphere)
 box_rel <- abs(bbox_ha - hull_ha) / hull_ha
 ```

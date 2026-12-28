@@ -72,7 +72,8 @@ engine: knitr
 
 knitr:
   opts_chunk:
-    collapse: true
+    collapse: false    # console output prints below the folded code, so it shows without a click
+    results: hold      # one code panel per chunk, with all of its output after it
     comment: "#>"
     dev: "png"
     dpi: 300
