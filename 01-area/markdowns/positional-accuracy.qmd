@@ -20,7 +20,7 @@ library(sf)
 library(dplyr)
 library(lwgeom)
 ```
-## Study Data
+## Input Data
 
 The Smithsonian Conservation Biology Institute forest dynamics plot near Front
 Royal, Virginia, is a 400 by 640 metre rectangle of oak and hickory forest in

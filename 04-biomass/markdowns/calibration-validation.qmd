@@ -33,7 +33,7 @@ form <- as.formula(paste("ba_ha ~", paste(predictors, collapse = " + ")))
 rmse <- function(observed, predicted) sqrt(mean((observed - predicted)^2))
 ```
 
-### Study Data
+### Input Data
 
 The Smithsonian Conservation Biology Institute plot in Front Royal, Virginia,
 carries the census the plot design chapter sampled, and the United States Geological

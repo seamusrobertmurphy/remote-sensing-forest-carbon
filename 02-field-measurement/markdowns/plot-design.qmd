@@ -26,7 +26,7 @@ H <- 640      # plot height in metres
 census_ha <- W * H / 1e4
 ```
 
-### Study Data
+### Input Data
 
 The Smithsonian Conservation Biology Institute plot sits in Front Royal,
 Virginia, and every woody stem inside its 400 by 640 metre rectangle was
