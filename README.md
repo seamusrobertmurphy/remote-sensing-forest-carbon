@@ -1,7 +1,5 @@
 # Remote Sensing of Forest Carbon Accounting
 
-*Building and verifying a forest carbon inventory from remote sensing and field data*
-
 *Table 1 Chapters of the book and their scope.*
 
 <table>
