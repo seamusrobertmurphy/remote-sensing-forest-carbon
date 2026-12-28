@@ -25,13 +25,21 @@ for f in $listed; do
   fi
   files="$files $f"
   for inc in $(sed -n 's/.*{{< include \([^ ]*\) >}}.*/\1/p' "$f"); do
-    p="$(dirname "$f")/$inc"
+    # A path that opens with a slash is read from the top folder, as Quarto reads it
+    case "$inc" in
+      /*) p="${inc#/}" ;;
+      *)  p="$(dirname "$f")/$inc" ;;
+    esac
     if [ ! -f "$p" ]; then
       echo "MISSING $p, included by $f"
       missing=$((missing + 1))
       continue
     fi
-    files="$files $p"
+    # A file several chapters include is checked once
+    case " $files " in
+      *" $p "*) ;;
+      *) files="$files $p" ;;
+    esac
   done
 done
 

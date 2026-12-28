@@ -2,6 +2,8 @@
 title: "Emissions"
 ---
 
+{{< include /archive/style/_tables.qmd >}}
+
 {{< include time-series.qmd >}}
 
 {{< include emission-factors.qmd >}}

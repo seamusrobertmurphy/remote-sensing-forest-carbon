@@ -214,3 +214,40 @@ pre code {
 .leaflet-control-attribution {
   display: none !important;
 }
+
+/* Tables sit left and fit their content. A wide table scrolls inside its own box. */
+main table.table {
+  width: auto;
+  margin-left: 0;
+  margin-right: auto;
+  text-align: left;
+  font-size: 9pt;
+  border-top: 1.5pt solid #666666;
+  border-bottom: 1.5pt solid #666666;
+}
+
+main table.table th,
+main table.table td {
+  padding: 2pt 5pt;
+  border-bottom-width: 0;
+}
+
+main table.table thead th {
+  border-bottom: 1.5pt solid #666666;
+  font-weight: 400;
+}
+
+/* A table caption sits left, above its table */
+main .table-caption,
+main caption,
+main figure.quarto-float-tbl figcaption.quarto-float-caption-top {
+  text-align: left;
+}
+
+.tabwid {
+  overflow-x: auto;
+}
+
+.tabwid table span {
+  font-family: inherit !important;
+}

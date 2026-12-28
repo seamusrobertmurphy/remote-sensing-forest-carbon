@@ -2,6 +2,8 @@
 title: "Statistical Primers"
 ---
 
+{{< include /archive/style/_tables.qmd >}}
+
 The chapters assume you can read a standard error, combine two uncertainties, and
 say what a Monte Carlo simulation is doing. If any of that has gone rusty, this
 appendix is where to repair it. It is deliberately short and it teaches only what

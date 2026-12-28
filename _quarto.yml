@@ -57,12 +57,16 @@ format:
       - default
       - archive/style/styles.scss
     code-overflow: wrap
+    code-fold: true
+    code-summary: "Code"
     df-print: kable
+    tbl-colwidths: false
   docx:
     toc: true
     reference-doc: archive/style/reference.docx
     highlight-style: github
     df-print: kable
+    tbl-colwidths: false
 
 engine: knitr
 

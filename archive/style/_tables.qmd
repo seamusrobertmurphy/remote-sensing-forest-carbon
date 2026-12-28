@@ -1,0 +1,22 @@
+```{r}
+#| include: false
+# Book table style. Every table a chunk prints is drawn by flextable, set left and fitted to its content.
+flextable::set_flextable_defaults(font.family = "Arial", font.size = 9, padding.top = 2, padding.bottom = 2)
+# The text of each cell is taken from knitr::kable, so every number keeps the digits R prints
+book_table <- function(x, ...) {
+    k <- if (inherits(x, "knitr_kable")) x else knitr::kable(as.data.frame(x), format = "pipe")
+    if (!identical(attr(k, "format"), "pipe")) return(knitr::asis_output(paste(k, collapse = "\n")))
+    rows <- lapply(strsplit(gsub("^\\||\\|$", "", grep("^\\|", k, value = TRUE)), "|", fixed = TRUE), function(r) gsub("&#124;", "|", trimws(r), fixed = TRUE))
+    body <- as.data.frame(do.call(rbind, lapply(rows[-(1:2)], `length<-`, length(rows[[1]]))))
+    side <- ifelse(grepl(":$", rows[[2]]), "right", "left")
+    ft <- flextable::set_header_labels(flextable::flextable(body), values = stats::setNames(as.list(rows[[1]]), names(body)))
+    ft <- flextable::align(flextable::align(ft, j = which(side == "right"), align = "right", part = "all"), j = which(side == "left"), align = "left", part = "all")
+    # The table stays in the page, not in flextable's isolated box, so the book stylesheet reaches it
+    ft <- flextable::set_table_properties(ft, layout = "autofit", align = "left", opts_html = list(extra_class = "no-shadow-dom"))
+    out <- knitr::knit_print(ft, ...)
+    caption <- sub("^Table: ", "", grep("^Table: ", k, value = TRUE))
+    if (length(caption)) out <- knitr::asis_output(paste0("\n\n::: {.table-caption custom-style=\"Table Caption\"}\n", caption[1], "\n:::\n\n", out), meta = attr(out, "knit_meta"))
+    out
+}
+knitr::opts_chunk$set(render = function(x, ...) if (inherits(x, "knitr_kable") || is.data.frame(x)) book_table(x, ...) else knitr::knit_print(x, ...))
+```

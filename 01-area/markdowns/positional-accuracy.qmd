@@ -385,7 +385,7 @@ things, so when a claimed area and a mapped area disagree the first question is
 not whether the survey is wrong. It is whether the thing being measured is the
 boundary or a box drawn round it.
 
-## Coordinate Reference Systems
+## Coordinate Systems
 
 A coordinate is not a fact about the ground. It is a claim about a model of the
 Earth and about a date, and it is only as good as both.
@@ -629,7 +629,7 @@ to three decimal places, because preserving area is the property it was built to
 preserve and the property Universal Transverse Mercator gave away.
 :::
 
-## GNSS Accuracy Assessment
+## GNSS Assessment
 
 Now the quantity this chapter is named for, and the reason the previous two
 sections had to come first.

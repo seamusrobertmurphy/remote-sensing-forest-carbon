@@ -2,6 +2,8 @@
 title: "Biomass"
 ---
 
+{{< include /archive/style/_tables.qmd >}}
+
 {{< include allometry.qmd >}}
 
 {{< include calibration-validation.qmd >}}

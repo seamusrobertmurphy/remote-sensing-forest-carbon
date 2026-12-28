@@ -2,8 +2,11 @@
 title: "Classification"
 ---
 
+{{< include /archive/style/_tables.qmd >}}
+
 {{< include case-studies.qmd >}}
 
 {{< include reflectance.qmd >}}
 
 {{< include activity-data.qmd >}}
+
