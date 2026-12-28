@@ -2,17 +2,23 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.7.33">
+<meta name="generator" content="quarto-1.11.9">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
 <title>4&nbsp; Biomass – Remote Sensing of Forest Carbon Accounting</title>
 <style>
-code{white-space: pre-wrap;}
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -89,14 +95,15 @@ div.csl-indent {
 <link href="../../03-classification/markdowns/03-classification.html" rel="prev">
 <script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="../../site_libs/quarto-html/popper.min.js"></script>
 <script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-ea385d0e468b0dd5ea5bf0780b1290d9.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-f648728ee90d5112e1097bcdcace535a.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-025f863fb754419f94293777109bda3d.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -128,7 +135,7 @@ div.csl-indent {
 <script src="../../site_libs/tabwid-1.1.3/tabwid.js"></script>
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
 
 <script type="text/javascript">
 const typesetMath = (el) => {
@@ -141,7 +148,7 @@ const typesetMath = (el) => {
     var macros = [];
     for (var i = 0; i < mathElements.length; i++) {
       var texText = mathElements[i].firstChild;
-      if (mathElements[i].tagName == "SPAN") {
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
         window.katex.render(texText.data, mathElements[i], {
           displayMode: mathElements[i].classList.contains('display'),
           throwOnError: false,
@@ -159,17 +166,17 @@ window.Quarto = {
 
 </head>
 
-<body class="nav-sidebar floating quarto-light">
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-  <nav class="quarto-secondary-nav">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
     <div class="container-fluid d-flex">
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../04-biomass/markdowns/04-biomass.html"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Biomass</span></a></li></ol></nav>
-        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../04-biomass/markdowns/04-biomass.html"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Biomass</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
         <i class="bi bi-search"></i>
@@ -180,7 +187,7 @@ window.Quarto = {
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
     <div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
       <a href="../../">Remote Sensing of Forest Carbon Accounting</a> 
@@ -255,13 +262,10 @@ window.Quarto = {
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
- <span class="menu-text">Appendices</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../A1-primers/markdowns/A1-primers.html" class="sidebar-item-text sidebar-link">
@@ -288,7 +292,7 @@ window.Quarto = {
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
@@ -314,7 +318,7 @@ window.Quarto = {
 </nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content">
+<main class="content" id="quarto-document-content" tabindex="-1">
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
@@ -357,9 +361,9 @@ window.Quarto = {
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>eq <span class="ot">&lt;-</span> utils<span class="sc">::</span><span class="fu">read.csv</span>(<span class="st">"../data/eq_tab_acer.csv"</span>)</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>eq <span class="ot">&lt;-</span> utils<span class="sc">::</span><span class="fu">read.csv</span>(<span class="st">"../data/eq_tab_acer.csv"</span>)</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">equations =</span> <span class="fu">nrow</span>(eq), <span class="at">taxa =</span> <span class="fu">length</span>(<span class="fu">unique</span>(eq<span class="sc">$</span>equation_taxa)))</span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">table</span>(eq<span class="sc">$</span>allometry_specificity)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">table</span>(eq<span class="sc">$</span>allometry_specificity)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>#&gt; equations      taxa 
@@ -372,21 +376,21 @@ window.Quarto = {
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(utils<span class="sc">::</span><span class="fu">head</span>(eq[, <span class="fu">c</span>(<span class="st">"equation_taxa"</span>, <span class="st">"equation_allometry"</span>,</span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>                         <span class="st">"dbh_min_cm"</span>, <span class="st">"dbh_max_cm"</span>, <span class="st">"sample_size"</span>)], <span class="dv">5</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(utils<span class="sc">::</span><span class="fu">head</span>(eq[, <span class="fu">c</span>(<span class="st">"equation_taxa"</span>, <span class="st">"equation_allometry"</span>,</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>                         <span class="st">"dbh_min_cm"</span>, <span class="st">"dbh_max_cm"</span>, <span class="st">"sample_size"</span>)], <span class="dv">5</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
-<div class="tabwid tabwid_left"><style>.cl-8137eb32{table-layout:auto;}.cl-812e8506{font-family:'Arial';font-size:9pt;font-weight:normal;font-style:normal;text-decoration:none;color:rgba(0, 0, 0, 1.00);background-color:transparent;}.cl-8132a000{margin:0;text-align:left;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);padding-bottom:2pt;padding-top:2pt;padding-left:5pt;padding-right:5pt;line-height: 1;background-color:transparent;}.cl-8132a00a{margin:0;text-align:right;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);padding-bottom:2pt;padding-top:2pt;padding-left:5pt;padding-right:5pt;line-height: 1;background-color:transparent;}.cl-8132c788{background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 1.5pt solid rgba(102, 102, 102, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-8132c792{background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 1.5pt solid rgba(102, 102, 102, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-8132c793{background-color:transparent;vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-8132c794{background-color:transparent;vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-8132c79c{background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-8132c79d{background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}</style><table data-quarto-disable-processing="true" class="cl-8137eb32 no-shadow-dom"><thead><tr style="overflow-wrap:break-word;"><th class="cl-8132c788"><p class="cl-8132a000"><span class="cl-812e8506">equation_taxa</span></p></th><th class="cl-8132c788"><p class="cl-8132a000"><span class="cl-812e8506">equation_allometry</span></p></th><th class="cl-8132c792"><p class="cl-8132a00a"><span class="cl-812e8506">dbh_min_cm</span></p></th><th class="cl-8132c792"><p class="cl-8132a00a"><span class="cl-812e8506">dbh_max_cm</span></p></th><th class="cl-8132c792"><p class="cl-8132a00a"><span class="cl-812e8506">sample_size</span></p></th></tr></thead><tbody><tr style="overflow-wrap:break-word;"><td class="cl-8132c793"><p class="cl-8132a000"><span class="cl-812e8506">Acer saccharum</span></p></td><td class="cl-8132c793"><p class="cl-8132a000"><span class="cl-812e8506">exp(-2.192-0.011*dbh+2.67*(log(dbh)))</span></p></td><td class="cl-8132c794"><p class="cl-8132a00a"><span class="cl-812e8506">2.80</span></p></td><td class="cl-8132c794"><p class="cl-8132a00a"><span class="cl-812e8506">69.50</span></p></td><td class="cl-8132c794"><p class="cl-8132a00a"><span class="cl-812e8506">18</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-8132c793"><p class="cl-8132a000"><span class="cl-812e8506">Acer rubrum</span></p></td><td class="cl-8132c793"><p class="cl-8132a000"><span class="cl-812e8506">2.02338*(dbh^2)^1.27612</span></p></td><td class="cl-8132c794"><p class="cl-8132a00a"><span class="cl-812e8506">12.95</span></p></td><td class="cl-8132c794"><p class="cl-8132a00a"><span class="cl-812e8506">27.18</span></p></td><td class="cl-8132c794"><p class="cl-8132a00a"><span class="cl-812e8506">18</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-8132c793"><p class="cl-8132a000"><span class="cl-812e8506">Acer rubrum</span></p></td><td class="cl-8132c793"><p class="cl-8132a000"><span class="cl-812e8506">5.2879*(dbh^2)^1.07581</span></p></td><td class="cl-8132c794"><p class="cl-8132a00a"><span class="cl-812e8506">30.48</span></p></td><td class="cl-8132c794"><p class="cl-8132a00a"><span class="cl-812e8506">42.67</span></p></td><td class="cl-8132c794"><p class="cl-8132a00a"><span class="cl-812e8506">12</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-8132c793"><p class="cl-8132a000"><span class="cl-812e8506">Acer pseudoplatanus</span></p></td><td class="cl-8132c793"><p class="cl-8132a000"><span class="cl-812e8506">exp(-5.644074+(2.5189*(log(pi*dbh))))</span></p></td><td class="cl-8132c794"><p class="cl-8132a00a"><span class="cl-812e8506">11.50</span></p></td><td class="cl-8132c794"><p class="cl-8132a00a"><span class="cl-812e8506">96.50</span></p></td><td class="cl-8132c794"><p class="cl-8132a00a"><span class="cl-812e8506">10</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-8132c79c"><p class="cl-8132a000"><span class="cl-812e8506">Acer mandshuricum</span></p></td><td class="cl-8132c79c"><p class="cl-8132a000"><span class="cl-812e8506">0.0335*(dbh)^1.606+0.0026*(dbh)^3.323+0.1222*(dbh)^2.310</span></p></td><td class="cl-8132c79d"><p class="cl-8132a00a"><span class="cl-812e8506">7.80</span></p></td><td class="cl-8132c79d"><p class="cl-8132a00a"><span class="cl-812e8506">35.90</span></p></td><td class="cl-8132c79d"><p class="cl-8132a00a"><span class="cl-812e8506">10</span></p></td></tr></tbody></table></div>
+<div class="tabwid tabwid_left"><style>.cl-012bb927{table-layout:auto;}.cl-0b148ccc{font-family:'Arial';font-size:9pt;font-weight:normal;font-style:normal;text-decoration:none;color:rgba(0, 0, 0, 1.00);background-color:transparent;}.cl-1d30df47{margin:0;text-align:left;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);padding-bottom:2pt;padding-top:2pt;padding-left:5pt;padding-right:5pt;line-height: 1.15;background-color:transparent;}.cl-bdccb39c{margin:0;text-align:right;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);padding-bottom:2pt;padding-top:2pt;padding-left:5pt;padding-right:5pt;line-height: 1.15;background-color:transparent;}.cl-205c961f{background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 1.5pt solid rgba(102, 102, 102, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-b17086d4{background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 1.5pt solid rgba(102, 102, 102, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-5f23df5d{background-color:transparent;vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-212ffd11{background-color:transparent;vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-13e067dc{background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-adaf0255{background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}</style><table data-quarto-disable-processing="true" class="cl-012bb927 no-shadow-dom"><thead><tr style="overflow-wrap:break-word;"><th class="cl-205c961f"><p class="cl-1d30df47"><span class="cl-0b148ccc">equation_taxa</span></p></th><th class="cl-205c961f"><p class="cl-1d30df47"><span class="cl-0b148ccc">equation_allometry</span></p></th><th class="cl-b17086d4"><p class="cl-bdccb39c"><span class="cl-0b148ccc">dbh_min_cm</span></p></th><th class="cl-b17086d4"><p class="cl-bdccb39c"><span class="cl-0b148ccc">dbh_max_cm</span></p></th><th class="cl-b17086d4"><p class="cl-bdccb39c"><span class="cl-0b148ccc">sample_size</span></p></th></tr></thead><tbody><tr style="overflow-wrap:break-word;"><td class="cl-5f23df5d"><p class="cl-1d30df47"><span class="cl-0b148ccc">Acer saccharum</span></p></td><td class="cl-5f23df5d"><p class="cl-1d30df47"><span class="cl-0b148ccc">exp(-2.192-0.011*dbh+2.67*(log(dbh)))</span></p></td><td class="cl-212ffd11"><p class="cl-bdccb39c"><span class="cl-0b148ccc">2.80</span></p></td><td class="cl-212ffd11"><p class="cl-bdccb39c"><span class="cl-0b148ccc">69.50</span></p></td><td class="cl-212ffd11"><p class="cl-bdccb39c"><span class="cl-0b148ccc">18</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-5f23df5d"><p class="cl-1d30df47"><span class="cl-0b148ccc">Acer rubrum</span></p></td><td class="cl-5f23df5d"><p class="cl-1d30df47"><span class="cl-0b148ccc">2.02338*(dbh^2)^1.27612</span></p></td><td class="cl-212ffd11"><p class="cl-bdccb39c"><span class="cl-0b148ccc">12.95</span></p></td><td class="cl-212ffd11"><p class="cl-bdccb39c"><span class="cl-0b148ccc">27.18</span></p></td><td class="cl-212ffd11"><p class="cl-bdccb39c"><span class="cl-0b148ccc">18</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-5f23df5d"><p class="cl-1d30df47"><span class="cl-0b148ccc">Acer rubrum</span></p></td><td class="cl-5f23df5d"><p class="cl-1d30df47"><span class="cl-0b148ccc">5.2879*(dbh^2)^1.07581</span></p></td><td class="cl-212ffd11"><p class="cl-bdccb39c"><span class="cl-0b148ccc">30.48</span></p></td><td class="cl-212ffd11"><p class="cl-bdccb39c"><span class="cl-0b148ccc">42.67</span></p></td><td class="cl-212ffd11"><p class="cl-bdccb39c"><span class="cl-0b148ccc">12</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-5f23df5d"><p class="cl-1d30df47"><span class="cl-0b148ccc">Acer pseudoplatanus</span></p></td><td class="cl-5f23df5d"><p class="cl-1d30df47"><span class="cl-0b148ccc">exp(-5.644074+(2.5189*(log(pi*dbh))))</span></p></td><td class="cl-212ffd11"><p class="cl-bdccb39c"><span class="cl-0b148ccc">11.50</span></p></td><td class="cl-212ffd11"><p class="cl-bdccb39c"><span class="cl-0b148ccc">96.50</span></p></td><td class="cl-212ffd11"><p class="cl-bdccb39c"><span class="cl-0b148ccc">10</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-13e067dc"><p class="cl-1d30df47"><span class="cl-0b148ccc">Acer mandshuricum</span></p></td><td class="cl-13e067dc"><p class="cl-1d30df47"><span class="cl-0b148ccc">0.0335*(dbh)^1.606+0.0026*(dbh)^3.323+0.1222*(dbh)^2.310</span></p></td><td class="cl-adaf0255"><p class="cl-bdccb39c"><span class="cl-0b148ccc">7.80</span></p></td><td class="cl-adaf0255"><p class="cl-bdccb39c"><span class="cl-0b148ccc">35.90</span></p></td><td class="cl-adaf0255"><p class="cl-bdccb39c"><span class="cl-0b148ccc">10</span></p></td></tr></tbody></table></div>
 </div>
 </div>
 <p>Four questions decide it. Does the equation match the taxon, at species or at least genus level? Was it fitted in a comparable environment, since the same species allocates biomass differently in a dense stand than an open one? How many trees was it fitted on? Over what diameter range was it fitted? That fourth question is the one most often neglected.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(eq<span class="sc">$</span>sample_size)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(eq<span class="sc">$</span>sample_size)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
-<pre><code>#&gt;    Min. 1st Qu.  Median    Mean 3rd Qu.    Max.    NA's 
+<pre><code>#&gt;    Min. 1st Qu.  Median    Mean 3rd Qu.    Max.     NAs 
 #&gt;    9.00   10.25   13.00   25.95   35.50  150.00       2</code></pre>
 </div>
 </div>
@@ -398,13 +402,13 @@ window.Quarto = {
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>q <span class="ot">&lt;-</span> utils<span class="sc">::</span><span class="fu">read.csv2</span>(<span class="st">"../data/scbi_quercus.csv"</span>)</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>q <span class="ot">&lt;-</span> utils<span class="sc">::</span><span class="fu">read.csv2</span>(<span class="st">"../data/scbi_quercus.csv"</span>)</span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (v <span class="cf">in</span> <span class="fu">grep</span>(<span class="st">"^agb"</span>, <span class="fu">names</span>(q), <span class="at">value =</span> <span class="cn">TRUE</span>)) q[[v]] <span class="ot">&lt;-</span> <span class="fu">as.numeric</span>(q[[v]])</span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>totals <span class="ot">&lt;-</span> <span class="fu">colSums</span>(q[, <span class="fu">grep</span>(<span class="st">"^agb"</span>, <span class="fu">names</span>(q))]) <span class="sc">/</span> <span class="dv">1000</span>     <span class="co"># tonnes</span></span>
 <span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(totals, <span class="dv">2</span>)</span>
 <span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">c</span>(<span class="at">ratio =</span> <span class="fu">max</span>(totals) <span class="sc">/</span> <span class="fu">min</span>(totals),</span>
-<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>        <span class="at">spread_pct =</span> <span class="dv">100</span> <span class="sc">*</span> (<span class="fu">max</span>(totals) <span class="sc">-</span> <span class="fu">min</span>(totals)) <span class="sc">/</span> <span class="fu">min</span>(totals)), <span class="dv">2</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>        <span class="at">spread_pct =</span> <span class="dv">100</span> <span class="sc">*</span> (<span class="fu">max</span>(totals) <span class="sc">-</span> <span class="fu">min</span>(totals)) <span class="sc">/</span> <span class="fu">min</span>(totals)), <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>#&gt;   agb_species     agb_genus agb_chave2014 agb_chave2005 agb_brown1997 
@@ -417,8 +421,8 @@ window.Quarto = {
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>carbon_ha <span class="ot">&lt;-</span> totals <span class="sc">*</span> <span class="fl">0.47</span> <span class="sc">/</span> <span class="fl">25.6</span></span>
-<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(carbon_ha, <span class="dv">2</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>carbon_ha <span class="ot">&lt;-</span> totals <span class="sc">*</span> <span class="fl">0.47</span> <span class="sc">/</span> <span class="fl">25.6</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(carbon_ha, <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>#&gt;   agb_species     agb_genus agb_chave2014 agb_chave2005 agb_brown1997 
@@ -430,12 +434,12 @@ window.Quarto = {
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>graphics<span class="sc">::</span><span class="fu">plot</span>(q<span class="sc">$</span>dbh, q<span class="sc">$</span>agb_species, <span class="at">log =</span> <span class="st">"xy"</span>, <span class="at">pch =</span> <span class="dv">19</span>, <span class="at">cex =</span> <span class="fl">0.6</span>, <span class="at">col =</span> <span class="st">"#2f5d4e"</span>,</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>graphics<span class="sc">::</span><span class="fu">plot</span>(q<span class="sc">$</span>dbh, q<span class="sc">$</span>agb_species, <span class="at">log =</span> <span class="st">"xy"</span>, <span class="at">pch =</span> <span class="dv">19</span>, <span class="at">cex =</span> <span class="fl">0.6</span>, <span class="at">col =</span> <span class="st">"#2f5d4e"</span>,</span>
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">"DBH (cm)"</span>, <span class="at">ylab =</span> <span class="st">"AGB (kg)"</span>, <span class="at">main =</span> <span class="st">"Five equations, 84 oaks"</span>)</span>
 <span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>graphics<span class="sc">::</span><span class="fu">points</span>(q<span class="sc">$</span>dbh, q<span class="sc">$</span>agb_chave2014, <span class="at">pch =</span> <span class="dv">19</span>, <span class="at">cex =</span> <span class="fl">0.6</span>, <span class="at">col =</span> <span class="st">"#b5342e"</span>)</span>
 <span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>graphics<span class="sc">::</span><span class="fu">points</span>(q<span class="sc">$</span>dbh, q<span class="sc">$</span>agb_brown1997, <span class="at">pch =</span> <span class="dv">19</span>, <span class="at">cex =</span> <span class="fl">0.6</span>, <span class="at">col =</span> <span class="st">"#4a7fb5"</span>)</span>
 <span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>graphics<span class="sc">::</span><span class="fu">legend</span>(<span class="st">"topleft"</span>, <span class="fu">c</span>(<span class="st">"species-specific"</span>, <span class="st">"Chave 2014"</span>, <span class="st">"Brown 1997"</span>),</span>
-<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>       <span class="at">col =</span> <span class="fu">c</span>(<span class="st">"#2f5d4e"</span>, <span class="st">"#b5342e"</span>, <span class="st">"#4a7fb5"</span>), <span class="at">pch =</span> <span class="dv">19</span>, <span class="at">bty =</span> <span class="st">"n"</span>, <span class="at">cex =</span> <span class="fl">0.8</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>       <span class="at">col =</span> <span class="fu">c</span>(<span class="st">"#2f5d4e"</span>, <span class="st">"#b5342e"</span>, <span class="st">"#4a7fb5"</span>), <span class="at">pch =</span> <span class="dv">19</span>, <span class="at">bty =</span> <span class="st">"n"</span>, <span class="at">cex =</span> <span class="fl">0.8</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <div>
@@ -453,14 +457,14 @@ window.Quarto = {
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>stems <span class="ot">&lt;-</span> utils<span class="sc">::</span><span class="fu">read.csv</span>(<span class="st">"../data/scbi_stem1.csv"</span>)</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>stems <span class="ot">&lt;-</span> utils<span class="sc">::</span><span class="fu">read.csv</span>(<span class="st">"../data/scbi_stem1.csv"</span>)</span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>acer  <span class="ot">&lt;-</span> stems[stems<span class="sc">$</span>genus <span class="sc">==</span> <span class="st">"Acer"</span> <span class="sc">&amp;</span> <span class="sc">!</span><span class="fu">is.na</span>(stems<span class="sc">$</span>dbh), ]</span>
 <span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">stems =</span> <span class="fu">nrow</span>(acer), <span class="at">min_dbh =</span> <span class="fu">min</span>(acer<span class="sc">$</span>dbh), <span class="at">max_dbh =</span> <span class="fu">max</span>(acer<span class="sc">$</span>dbh))</span>
 <span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>has_range <span class="ot">&lt;-</span> <span class="sc">!</span><span class="fu">is.na</span>(eq<span class="sc">$</span>dbh_min_cm) <span class="sc">&amp;</span> <span class="sc">!</span><span class="fu">is.na</span>(eq<span class="sc">$</span>dbh_max_cm)</span>
 <span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>in_range  <span class="ot">&lt;-</span> <span class="fu">sapply</span>(<span class="fu">which</span>(has_range), <span class="cf">function</span>(i)</span>
 <span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>  <span class="dv">100</span> <span class="sc">*</span> <span class="fu">mean</span>(acer<span class="sc">$</span>dbh <span class="sc">&gt;=</span> eq<span class="sc">$</span>dbh_min_cm[i] <span class="sc">&amp;</span> acer<span class="sc">$</span>dbh <span class="sc">&lt;=</span> eq<span class="sc">$</span>dbh_max_cm[i]))</span>
-<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">summary</span>(in_range), <span class="dv">1</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">summary</span>(in_range), <span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>#&gt;   stems min_dbh max_dbh 
@@ -473,12 +477,12 @@ window.Quarto = {
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>w <span class="ot">&lt;-</span> <span class="fu">exp</span>(<span class="sc">-</span><span class="fl">2.48</span> <span class="sc">+</span> <span class="fl">2.4835</span> <span class="sc">*</span> <span class="fu">log</span>(acer<span class="sc">$</span>dbh))          <span class="co"># approximate stem biomass</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>w <span class="ot">&lt;-</span> <span class="fu">exp</span>(<span class="sc">-</span><span class="fl">2.48</span> <span class="sc">+</span> <span class="fl">2.4835</span> <span class="sc">*</span> <span class="fu">log</span>(acer<span class="sc">$</span>dbh))          <span class="co"># approximate stem biomass</span></span>
 <span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>in_range_c <span class="ot">&lt;-</span> <span class="fu">sapply</span>(<span class="fu">which</span>(has_range), <span class="cf">function</span>(i) {</span>
 <span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>  ins <span class="ot">&lt;-</span> acer<span class="sc">$</span>dbh <span class="sc">&gt;=</span> eq<span class="sc">$</span>dbh_min_cm[i] <span class="sc">&amp;</span> acer<span class="sc">$</span>dbh <span class="sc">&lt;=</span> eq<span class="sc">$</span>dbh_max_cm[i]</span>
 <span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>  <span class="dv">100</span> <span class="sc">*</span> <span class="fu">sum</span>(w[ins]) <span class="sc">/</span> <span class="fu">sum</span>(w)</span>
 <span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>})</span>
-<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">summary</span>(in_range_c), <span class="dv">1</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">summary</span>(in_range_c), <span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>#&gt;    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
@@ -489,10 +493,10 @@ window.Quarto = {
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>big <span class="ot">&lt;-</span> <span class="fu">max</span>(acer<span class="sc">$</span>dbh)</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>big <span class="ot">&lt;-</span> <span class="fu">max</span>(acer<span class="sc">$</span>dbh)</span>
 <span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">largest_stem_cm =</span> <span class="fu">round</span>(big, <span class="dv">1</span>),</span>
 <span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">equations_valid_that_high =</span> <span class="fu">sum</span>(eq<span class="sc">$</span>dbh_max_cm <span class="sc">&gt;=</span> big, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
-<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">of_total =</span> <span class="fu">sum</span>(has_range))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">of_total =</span> <span class="fu">sum</span>(has_range))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>#&gt;           largest_stem_cm equations_valid_that_high                  of_total 
@@ -507,11 +511,11 @@ window.Quarto = {
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>q<span class="sc">$</span>WD <span class="ot">&lt;-</span> <span class="fu">as.numeric</span>(q<span class="sc">$</span>WD)</span>
-<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="fu">unique</span>(q[, <span class="fu">c</span>(<span class="st">"species"</span>, <span class="st">"WD"</span>)]), <span class="at">row.names =</span> <span class="cn">FALSE</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>q<span class="sc">$</span>WD <span class="ot">&lt;-</span> <span class="fu">as.numeric</span>(q<span class="sc">$</span>WD)</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="fu">unique</span>(q[, <span class="fu">c</span>(<span class="st">"species"</span>, <span class="st">"WD"</span>)]), <span class="at">row.names =</span> <span class="cn">FALSE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
-<div class="tabwid tabwid_left"><style>.cl-81c2f5a6{table-layout:auto;}.cl-81bc2ece{font-family:'Arial';font-size:9pt;font-weight:normal;font-style:normal;text-decoration:none;color:rgba(0, 0, 0, 1.00);background-color:transparent;}.cl-81bf1e54{margin:0;text-align:left;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);padding-bottom:2pt;padding-top:2pt;padding-left:5pt;padding-right:5pt;line-height: 1;background-color:transparent;}.cl-81bf1e68{margin:0;text-align:right;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);padding-bottom:2pt;padding-top:2pt;padding-left:5pt;padding-right:5pt;line-height: 1;background-color:transparent;}.cl-81bf3dda{background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 1.5pt solid rgba(102, 102, 102, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-81bf3de4{background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 1.5pt solid rgba(102, 102, 102, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-81bf3dee{background-color:transparent;vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-81bf3def{background-color:transparent;vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-81bf3df8{background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-81bf3e02{background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}</style><table data-quarto-disable-processing="true" class="cl-81c2f5a6 no-shadow-dom"><thead><tr style="overflow-wrap:break-word;"><th class="cl-81bf3dda"><p class="cl-81bf1e54"><span class="cl-81bc2ece">species</span></p></th><th class="cl-81bf3de4"><p class="cl-81bf1e68"><span class="cl-81bc2ece">WD</span></p></th></tr></thead><tbody><tr style="overflow-wrap:break-word;"><td class="cl-81bf3dee"><p class="cl-81bf1e54"><span class="cl-81bc2ece">alba</span></p></td><td class="cl-81bf3def"><p class="cl-81bf1e68"><span class="cl-81bc2ece">0.6300</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-81bf3dee"><p class="cl-81bf1e54"><span class="cl-81bc2ece">michauxii</span></p></td><td class="cl-81bf3def"><p class="cl-81bf1e68"><span class="cl-81bc2ece">0.6515</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-81bf3dee"><p class="cl-81bf1e54"><span class="cl-81bc2ece">prinus</span></p></td><td class="cl-81bf3def"><p class="cl-81bf1e68"><span class="cl-81bc2ece">0.5700</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-81bf3dee"><p class="cl-81bf1e54"><span class="cl-81bc2ece">rubra</span></p></td><td class="cl-81bf3def"><p class="cl-81bf1e68"><span class="cl-81bc2ece">0.5600</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-81bf3df8"><p class="cl-81bf1e54"><span class="cl-81bc2ece">velutina</span></p></td><td class="cl-81bf3e02"><p class="cl-81bf1e68"><span class="cl-81bc2ece">0.5600</span></p></td></tr></tbody></table></div>
+<div class="tabwid tabwid_left"><style>.cl-012bb927{table-layout:auto;}.cl-0b148ccc{font-family:'Arial';font-size:9pt;font-weight:normal;font-style:normal;text-decoration:none;color:rgba(0, 0, 0, 1.00);background-color:transparent;}.cl-1d30df47{margin:0;text-align:left;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);padding-bottom:2pt;padding-top:2pt;padding-left:5pt;padding-right:5pt;line-height: 1.15;background-color:transparent;}.cl-bdccb39c{margin:0;text-align:right;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);padding-bottom:2pt;padding-top:2pt;padding-left:5pt;padding-right:5pt;line-height: 1.15;background-color:transparent;}.cl-205c961f{background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 1.5pt solid rgba(102, 102, 102, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-b17086d4{background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 1.5pt solid rgba(102, 102, 102, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-5f23df5d{background-color:transparent;vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-212ffd11{background-color:transparent;vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-13e067dc{background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-adaf0255{background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}</style><table data-quarto-disable-processing="true" class="cl-012bb927 no-shadow-dom"><thead><tr style="overflow-wrap:break-word;"><th class="cl-205c961f"><p class="cl-1d30df47"><span class="cl-0b148ccc">species</span></p></th><th class="cl-b17086d4"><p class="cl-bdccb39c"><span class="cl-0b148ccc">WD</span></p></th></tr></thead><tbody><tr style="overflow-wrap:break-word;"><td class="cl-5f23df5d"><p class="cl-1d30df47"><span class="cl-0b148ccc">alba</span></p></td><td class="cl-212ffd11"><p class="cl-bdccb39c"><span class="cl-0b148ccc">0.6300</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-5f23df5d"><p class="cl-1d30df47"><span class="cl-0b148ccc">michauxii</span></p></td><td class="cl-212ffd11"><p class="cl-bdccb39c"><span class="cl-0b148ccc">0.6515</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-5f23df5d"><p class="cl-1d30df47"><span class="cl-0b148ccc">prinus</span></p></td><td class="cl-212ffd11"><p class="cl-bdccb39c"><span class="cl-0b148ccc">0.5700</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-5f23df5d"><p class="cl-1d30df47"><span class="cl-0b148ccc">rubra</span></p></td><td class="cl-212ffd11"><p class="cl-bdccb39c"><span class="cl-0b148ccc">0.5600</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-13e067dc"><p class="cl-1d30df47"><span class="cl-0b148ccc">velutina</span></p></td><td class="cl-adaf0255"><p class="cl-bdccb39c"><span class="cl-0b148ccc">0.5600</span></p></td></tr></tbody></table></div>
 </div>
 </div>
 <p>Five oak species carry four distinct density values, spanning 0.56 to 0.65, a range of about sixteen per cent. Since biomass is roughly proportional to density in these models, getting the species wrong costs less than getting the equation wrong, which is the argument for generic models: they trade one kind of error for another, being applicable far more widely and less accurate anywhere in particular. Note too that the densities are themselves look-ups from a reference database rather than measurements from these trees, so the covariate that is supposed to absorb between-species variation carries its own error.</p>
@@ -522,12 +526,12 @@ window.Quarto = {
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>agb_kg   <span class="ot">&lt;-</span> <span class="fu">exp</span>(<span class="sc">-</span><span class="fl">2.48</span> <span class="sc">+</span> <span class="fl">2.4835</span> <span class="sc">*</span> <span class="fu">log</span>(stems<span class="sc">$</span>dbh[<span class="sc">!</span><span class="fu">is.na</span>(stems<span class="sc">$</span>dbh)]))</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>agb_kg   <span class="ot">&lt;-</span> <span class="fu">exp</span>(<span class="sc">-</span><span class="fl">2.48</span> <span class="sc">+</span> <span class="fl">2.4835</span> <span class="sc">*</span> <span class="fu">log</span>(stems<span class="sc">$</span>dbh[<span class="sc">!</span><span class="fu">is.na</span>(stems<span class="sc">$</span>dbh)]))</span>
 <span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>plot_ha  <span class="ot">&lt;-</span> <span class="fl">25.6</span></span>
 <span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>carbon_density <span class="ot">&lt;-</span> <span class="fu">sum</span>(agb_kg) <span class="sc">/</span> <span class="dv">1000</span> <span class="sc">*</span> <span class="fl">0.47</span> <span class="sc">/</span> plot_ha</span>
 <span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">c</span>(<span class="at">stems =</span> <span class="fu">length</span>(agb_kg),</span>
 <span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a>        <span class="at">agb_t =</span> <span class="fu">sum</span>(agb_kg) <span class="sc">/</span> <span class="dv">1000</span>,</span>
-<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a>        <span class="at">MgC_per_ha =</span> carbon_density), <span class="dv">2</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a>        <span class="at">MgC_per_ha =</span> carbon_density), <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>#&gt;      stems      agb_t MgC_per_ha 
@@ -561,7 +565,7 @@ window.Quarto = {
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-Scope
+<span class="screen-reader-only">Note</span>Scope
 </div>
 </div>
 <div class="callout-body-container callout-body">
@@ -571,7 +575,7 @@ Scope
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ranger)</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ranger)</span>
 <span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(blockCV)</span>
 <span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(CAST)</span>
 <span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(sf)</span>
@@ -586,7 +590,7 @@ Scope
 <span id="cb20-13"><a href="#cb20-13" aria-hidden="true" tabindex="-1"></a>predictors <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"h_mean"</span>, <span class="st">"h_max"</span>, <span class="st">"h_p95"</span>, <span class="st">"h_sd"</span>, <span class="st">"cover"</span>)</span>
 <span id="cb20-14"><a href="#cb20-14" aria-hidden="true" tabindex="-1"></a>form <span class="ot">&lt;-</span> stats<span class="sc">::</span><span class="fu">as.formula</span>(<span class="fu">paste</span>(<span class="st">"ba_ha ~"</span>, <span class="fu">paste</span>(predictors, <span class="at">collapse =</span> <span class="st">" + "</span>)))</span>
 <span id="cb20-15"><a href="#cb20-15" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-16"><a href="#cb20-16" aria-hidden="true" tabindex="-1"></a>rmse <span class="ot">&lt;-</span> <span class="cf">function</span>(observed, predicted) <span class="fu">sqrt</span>(<span class="fu">mean</span>((observed <span class="sc">-</span> predicted)<span class="sc">^</span><span class="dv">2</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb20-16"><a href="#cb20-16" aria-hidden="true" tabindex="-1"></a>rmse <span class="ot">&lt;-</span> <span class="cf">function</span>(observed, predicted) <span class="fu">sqrt</span>(<span class="fu">mean</span>((observed <span class="sc">-</span> predicted)<span class="sc">^</span><span class="dv">2</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <section id="input-data" class="level3" data-number="4.2.1">
@@ -596,24 +600,24 @@ Scope
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>n_quadrats <span class="ot">&lt;-</span> <span class="fu">nrow</span>(scbi)</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>n_quadrats <span class="ot">&lt;-</span> <span class="fu">nrow</span>(scbi)</span>
 <span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>ba_mean <span class="ot">&lt;-</span> <span class="fu">mean</span>(scbi<span class="sc">$</span>ba_ha)</span>
 <span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>ba_sd <span class="ot">&lt;-</span> stats<span class="sc">::</span><span class="fu">sd</span>(scbi<span class="sc">$</span>ba_ha)</span>
 <span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a>ba_cv <span class="ot">&lt;-</span> <span class="dv">100</span> <span class="sc">*</span> ba_sd <span class="sc">/</span> ba_mean</span>
 <span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a>h_range <span class="ot">&lt;-</span> <span class="fu">range</span>(scbi<span class="sc">$</span>h_p95)</span>
-<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a>r_p95 <span class="ot">&lt;-</span> stats<span class="sc">::</span><span class="fu">cor</span>(scbi<span class="sc">$</span>ba_ha, scbi<span class="sc">$</span>h_p95)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a>r_p95 <span class="ot">&lt;-</span> stats<span class="sc">::</span><span class="fu">cor</span>(scbi<span class="sc">$</span>ba_ha, scbi<span class="sc">$</span>h_p95)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <p>The 640 quadrats held a mean basal area of 34.4 square metres per hectare with a standard deviation of 14.3, a coefficient of variation of 41.7 per cent. The 95th percentile of canopy height ran from 22 to 44.8 metres. Its correlation with basal area was 0.16.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>ggplot2<span class="sc">::</span><span class="fu">ggplot</span>(scbi, ggplot2<span class="sc">::</span><span class="fu">aes</span>(h_p95, ba_ha)) <span class="sc">+</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>ggplot2<span class="sc">::</span><span class="fu">ggplot</span>(scbi, ggplot2<span class="sc">::</span><span class="fu">aes</span>(h_p95, ba_ha)) <span class="sc">+</span></span>
 <span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(<span class="at">alpha =</span> <span class="fl">0.4</span>, <span class="at">size =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
 <span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">"lm"</span>, <span class="at">se =</span> <span class="cn">FALSE</span>, <span class="at">colour =</span> <span class="st">"firebrick"</span>) <span class="sc">+</span></span>
 <span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"95th percentile of canopy height (m)"</span>,</span>
 <span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a>       <span class="at">y =</span> <span class="fu">expression</span>(<span class="st">"Basal area ("</span> <span class="sc">*</span> m<span class="sc">^</span><span class="dv">2</span> <span class="sc">*</span> <span class="st">" "</span> <span class="sc">*</span> ha<span class="sc">^-</span><span class="dv">1</span> <span class="sc">*</span> <span class="st">")"</span>)) <span class="sc">+</span></span>
-<span id="cb22-6"><a href="#cb22-6" aria-hidden="true" tabindex="-1"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_minimal</span>(<span class="at">base_size =</span> <span class="dv">11</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb22-6"><a href="#cb22-6" aria-hidden="true" tabindex="-1"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_minimal</span>(<span class="at">base_size =</span> <span class="dv">11</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
@@ -631,14 +635,14 @@ Scope
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>rf_all <span class="ot">&lt;-</span> ranger<span class="sc">::</span><span class="fu">ranger</span>(form, <span class="at">data =</span> scbi, <span class="at">num.trees =</span> <span class="dv">500</span>, <span class="at">seed =</span> <span class="dv">2026</span>)</span>
-<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>in_sample <span class="ot">&lt;-</span> <span class="fu">rmse</span>(scbi<span class="sc">$</span>ba_ha, stats<span class="sc">::</span><span class="fu">predict</span>(rf_all, scbi)<span class="sc">$</span>predictions)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>rf_all <span class="ot">&lt;-</span> ranger<span class="sc">::</span><span class="fu">ranger</span>(form, <span class="at">data =</span> scbi, <span class="at">num.trees =</span> <span class="dv">500</span>, <span class="at">seed =</span> <span class="dv">2026</span>)</span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>in_sample <span class="ot">&lt;-</span> <span class="fu">rmse</span>(scbi<span class="sc">$</span>ba_ha, stats<span class="sc">::</span><span class="fu">predict</span>(rf_all, scbi)<span class="sc">$</span>predictions)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>folds <span class="ot">&lt;-</span> <span class="fu">sample</span>(<span class="fu">rep</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">10</span>, <span class="at">length.out =</span> <span class="fu">nrow</span>(scbi)))</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>folds <span class="ot">&lt;-</span> <span class="fu">sample</span>(<span class="fu">rep</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">10</span>, <span class="at">length.out =</span> <span class="fu">nrow</span>(scbi)))</span>
 <span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>pred_rf <span class="ot">&lt;-</span> <span class="fu">numeric</span>(<span class="fu">nrow</span>(scbi))</span>
 <span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>pred_lm <span class="ot">&lt;-</span> <span class="fu">numeric</span>(<span class="fu">nrow</span>(scbi))</span>
 <span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a></span>
@@ -653,12 +657,12 @@ Scope
 <span id="cb24-13"><a href="#cb24-13" aria-hidden="true" tabindex="-1"></a>rmse_rf <span class="ot">&lt;-</span> <span class="fu">rmse</span>(scbi<span class="sc">$</span>ba_ha, pred_rf)</span>
 <span id="cb24-14"><a href="#cb24-14" aria-hidden="true" tabindex="-1"></a>rmse_lm <span class="ot">&lt;-</span> <span class="fu">rmse</span>(scbi<span class="sc">$</span>ba_ha, pred_lm)</span>
 <span id="cb24-15"><a href="#cb24-15" aria-hidden="true" tabindex="-1"></a>r2_rf <span class="ot">&lt;-</span> <span class="dv">1</span> <span class="sc">-</span> rmse_rf<span class="sc">^</span><span class="dv">2</span> <span class="sc">/</span> stats<span class="sc">::</span><span class="fu">var</span>(scbi<span class="sc">$</span>ba_ha)</span>
-<span id="cb24-16"><a href="#cb24-16" aria-hidden="true" tabindex="-1"></a>r2_lm <span class="ot">&lt;-</span> <span class="dv">1</span> <span class="sc">-</span> rmse_lm<span class="sc">^</span><span class="dv">2</span> <span class="sc">/</span> stats<span class="sc">::</span><span class="fu">var</span>(scbi<span class="sc">$</span>ba_ha)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb24-16"><a href="#cb24-16" aria-hidden="true" tabindex="-1"></a>r2_lm <span class="ot">&lt;-</span> <span class="dv">1</span> <span class="sc">-</span> rmse_lm<span class="sc">^</span><span class="dv">2</span> <span class="sc">/</span> stats<span class="sc">::</span><span class="fu">var</span>(scbi<span class="sc">$</span>ba_ha)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<p>The random forest scored on its own training data reported a root mean square error of 6.6 square metres per hectare. Held out of the fitting in ten random folds, the same model reported 14.68, so the in-sample figure flattered it by a factor of 2.2. The linear model reported 14.21 against a standard deviation of 14.34, which is what predicting the mean of the plots would have cost, so the explained variance was 0.017 for the linear model and -0.049 for the random forest.</p>
+<p>The random forest scored on its own training data reported a root mean square error of 6.56 square metres per hectare. Held out of the fitting in ten random folds, the same model reported 14.69, so the in-sample figure flattered it by a factor of 2.2. The linear model reported 14.21 against a standard deviation of 14.34, which is what predicting the mean of the plots would have cost, so the explained variance was 0.017 for the linear model and -0.05 for the random forest.</p>
 <p>Neither model has any skill, and the reason is in the flight date rather than in the fitting. A December flight over a deciduous forest measures branches, so canopy cover ran from 0.42 to 0.99 where a closed summer canopy would sit near one, and a height metric taken through leafless crowns carries little of the stem packing that basal area counts.</p>
-<p>The gap between 6.6 and 14.68 is the one a reader is most likely to reproduce by accident, because the commonest way to produce it is a single argument. Several widely used prediction functions take new data through an argument named <code>newdata</code>, and passing it as <code>data</code> instead leaves the argument unread, so the function returns the fitted values and the reported test error is a training error wearing the name of a test.</p>
+<p>The gap between 6.56 and 14.69 is the one a reader is most likely to reproduce by accident, because the commonest way to produce it is a single argument. Several widely used prediction functions take new data through an argument named <code>newdata</code>, and passing it as <code>data</code> instead leaves the argument unread, so the function returns the fitted values and the reported test error is a training error wearing the name of a test.</p>
 </section>
 <section id="spatial-cross-validation" class="level3" data-number="4.2.3">
 <h3 data-number="4.2.3" class="anchored" data-anchor-id="spatial-cross-validation"><span class="header-section-number">4.2.3</span> Spatial Cross-Validation</h3>
@@ -666,7 +670,7 @@ Scope
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>scbi_sf <span class="ot">&lt;-</span> sf<span class="sc">::</span><span class="fu">st_as_sf</span>(scbi, <span class="at">coords =</span> <span class="fu">c</span>(<span class="st">"x"</span>, <span class="st">"y"</span>), <span class="at">crs =</span> <span class="dv">32617</span>, <span class="at">remove =</span> <span class="cn">FALSE</span>)</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>scbi_sf <span class="ot">&lt;-</span> sf<span class="sc">::</span><span class="fu">st_as_sf</span>(scbi, <span class="at">coords =</span> <span class="fu">c</span>(<span class="st">"x"</span>, <span class="st">"y"</span>), <span class="at">crs =</span> <span class="dv">32617</span>, <span class="at">remove =</span> <span class="cn">FALSE</span>)</span>
 <span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>blocks <span class="ot">&lt;-</span> blockCV<span class="sc">::</span><span class="fu">cv_spatial</span>(<span class="at">x =</span> scbi_sf, <span class="at">size =</span> <span class="dv">100</span>, <span class="at">k =</span> <span class="dv">10</span>, <span class="at">selection =</span> <span class="st">"random"</span>,</span>
 <span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a>                     <span class="at">iteration =</span> <span class="dv">20</span>, <span class="at">progress =</span> <span class="cn">FALSE</span>, <span class="at">report =</span> <span class="cn">FALSE</span>,</span>
@@ -684,10 +688,10 @@ Scope
 <span id="cb25-16"><a href="#cb25-16" aria-hidden="true" tabindex="-1"></a>}</span>
 <span id="cb25-17"><a href="#cb25-17" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb25-18"><a href="#cb25-18" aria-hidden="true" tabindex="-1"></a>block_id <span class="ot">&lt;-</span> blocks<span class="sc">$</span>folds_ids</span>
-<span id="cb25-19"><a href="#cb25-19" aria-hidden="true" tabindex="-1"></a>rmse_block <span class="ot">&lt;-</span> <span class="fu">rmse</span>(scbi<span class="sc">$</span>ba_ha, <span class="fu">cv_predict</span>(block_id))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb25-19"><a href="#cb25-19" aria-hidden="true" tabindex="-1"></a>rmse_block <span class="ot">&lt;-</span> <span class="fu">rmse</span>(scbi<span class="sc">$</span>ba_ha, <span class="fu">cv_predict</span>(block_id))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<p>Blocked folds returned a root mean square error of 14.75 square metres per hectare against the 14.68 the random folds returned, a difference of 0.4 per cent. The gap is small here, and that is the expected result rather than a reassuring one, because a model with no skill has no borrowed neighbourhood information to lose. The blocked estimate is the honest one in both cases, and the next section shows what the two disagree by when a model does have something to lose.</p>
+<p>Blocked folds returned a root mean square error of 14.68 square metres per hectare against the 14.69 the random folds returned, a difference of -0.1 per cent. The gap is small here, and that is the expected result rather than a reassuring one, because a model with no skill has no borrowed neighbourhood information to lose. The blocked estimate is the honest one in both cases, and the next section shows what the two disagree by when a model does have something to lose.</p>
 </section>
 <section id="area-of-applicability" class="level3" data-number="4.2.4">
 <h3 data-number="4.2.4" class="anchored" data-anchor-id="area-of-applicability"><span class="header-section-number">4.2.4</span> Area of Applicability</h3>
@@ -695,7 +699,7 @@ Scope
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>metrics <span class="ot">&lt;-</span> <span class="fu">c</span>(terra<span class="sc">::</span><span class="fu">aggregate</span>(chm, <span class="dv">20</span>, mean, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>metrics <span class="ot">&lt;-</span> <span class="fu">c</span>(terra<span class="sc">::</span><span class="fu">aggregate</span>(chm, <span class="dv">20</span>, mean, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
 <span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>             terra<span class="sc">::</span><span class="fu">aggregate</span>(chm, <span class="dv">20</span>, max, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
 <span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a>             terra<span class="sc">::</span><span class="fu">aggregate</span>(chm, <span class="dv">20</span>, <span class="cf">function</span>(x, ...) stats<span class="sc">::</span><span class="fu">quantile</span>(x, <span class="fl">0.95</span>, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)),</span>
 <span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a>             terra<span class="sc">::</span><span class="fu">aggregate</span>(chm, <span class="dv">20</span>, stats<span class="sc">::</span>sd, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
@@ -717,7 +721,7 @@ Scope
 <span id="cb26-20"><a href="#cb26-20" aria-hidden="true" tabindex="-1"></a>aoa_corner <span class="ot">&lt;-</span> CAST<span class="sc">::</span><span class="fu">aoa</span>(metrics, fit_corner, <span class="at">verbose =</span> <span class="cn">FALSE</span>)</span>
 <span id="cb26-21"><a href="#cb26-21" aria-hidden="true" tabindex="-1"></a>aoa_all <span class="ot">&lt;-</span> CAST<span class="sc">::</span><span class="fu">aoa</span>(metrics, fit_all, <span class="at">verbose =</span> <span class="cn">FALSE</span>)</span>
 <span id="cb26-22"><a href="#cb26-22" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb26-23"><a href="#cb26-23" aria-hidden="true" tabindex="-1"></a>inside <span class="ot">&lt;-</span> <span class="cf">function</span>(x) <span class="dv">100</span> <span class="sc">*</span> terra<span class="sc">::</span><span class="fu">global</span>(x<span class="sc">$</span>AOA, <span class="st">"mean"</span>, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)[[<span class="dv">1</span>]]</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb26-23"><a href="#cb26-23" aria-hidden="true" tabindex="-1"></a>inside <span class="ot">&lt;-</span> <span class="cf">function</span>(x) <span class="dv">100</span> <span class="sc">*</span> terra<span class="sc">::</span><span class="fu">global</span>(x<span class="sc">$</span>AOA, <span class="st">"mean"</span>, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)[[<span class="dv">1</span>]]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <p>Building the five metrics as layers rather than as columns uses <code>c()</code> on the aggregated rasters and names them afterwards, because naming them inside the call returns a list of rasters rather than one raster with five layers, and the difference only surfaces later when something asks how many layers there are.</p>
@@ -728,7 +732,7 @@ Scope
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-Statistical Agreement
+<span class="screen-reader-only">Tip</span>Statistical Agreement
 </div>
 </div>
 <div class="callout-body-container callout-body">
@@ -737,14 +741,14 @@ Statistical Agreement
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>unc_rmse <span class="ot">&lt;-</span> <span class="dv">100</span> <span class="sc">*</span> rmse_block <span class="sc">/</span> ba_mean</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>unc_rmse <span class="ot">&lt;-</span> <span class="dv">100</span> <span class="sc">*</span> rmse_block <span class="sc">/</span> ba_mean</span>
 <span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a>ci_pct <span class="ot">&lt;-</span> <span class="dv">100</span> <span class="sc">*</span> (rmse_block <span class="sc">/</span> <span class="fu">sqrt</span>(n_quadrats)) <span class="sc">*</span> <span class="fl">1.645</span> <span class="sc">/</span> ba_mean</span>
 <span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a>n_seq <span class="ot">&lt;-</span> <span class="dv">2</span><span class="sc">:</span><span class="dv">60</span></span>
-<span id="cb27-5"><a href="#cb27-5" aria-hidden="true" tabindex="-1"></a>forced <span class="ot">&lt;-</span> <span class="fu">min</span>(n_seq[<span class="dv">20</span> <span class="sc">*</span> <span class="fl">1.645</span> <span class="sc">/</span> <span class="fu">sqrt</span>(n_seq) <span class="sc">&lt;=</span> <span class="dv">10</span>])</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb27-5"><a href="#cb27-5" aria-hidden="true" tabindex="-1"></a>forced <span class="ot">&lt;-</span> <span class="fu">min</span>(n_seq[<span class="dv">20</span> <span class="sc">*</span> <span class="fl">1.645</span> <span class="sc">/</span> <span class="fu">sqrt</span>(n_seq) <span class="sc">&lt;=</span> <span class="dv">10</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<p>Measured on the blocked cross-validation, the first test returned 42.9 per cent against a limit of 20, so the model fails. The second returned 2.79 per cent against a limit of 10, so it passes comfortably, and it passes for a reason that has nothing to do with the model. Dividing by the square root of the plot count means that any model sitting just inside the first test satisfies the second as soon as there are 11 validation plots, since 20 per cent times 1.645 over the square root of 11 is 9.92 per cent. Above that count the two tests are not two tests. The first does all the work and the second records how many plots were installed.</p>
+<p>Measured on the blocked cross-validation, the first test returned 42.7 per cent against a limit of 20, so the model fails. The second returned 2.78 per cent against a limit of 10, so it passes comfortably, and it passes for a reason that has nothing to do with the model. Dividing by the square root of the plot count means that any model sitting just inside the first test satisfies the second as soon as there are 11 validation plots, since 20 per cent times 1.645 over the square root of 11 is 9.92 per cent. Above that count the two tests are not two tests. The first does all the work and the second records how many plots were installed.</p>
 </div>
 </div>
 
@@ -812,13 +816,14 @@ Chave, J., Réjou-Méchain, M., Búrquez, A., Chidumayo, E., Colgan, M. S., Deli
       e.clearSelection();
     }
     const getTextToCopy = function(trigger) {
-        const codeEl = trigger.previousElementSibling.cloneNode(true);
-        for (const childEl of codeEl.children) {
-          if (isCodeAnnotation(childEl)) {
-            childEl.remove();
-          }
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
         }
-        return codeEl.innerText;
+      }
+      return codeEl.innerText;
     }
     const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
       text: getTextToCopy
@@ -838,7 +843,8 @@ Chave, J., Réjou-Méchain, M., Búrquez, A., Chidumayo, E., Colgan, M. S., Deli
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -847,8 +853,69 @@ Chave, J., Réjou-Méchain, M., Búrquez, A., Chidumayo, E., Colgan, M. S., Deli
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -862,6 +929,7 @@ Chave, J., Réjou-Méchain, M., Búrquez, A., Chidumayo, E., Colgan, M. S., Deli
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -1024,44 +1092,54 @@ Chave, J., Réjou-Méchain, M., Búrquez, A., Chidumayo, E., Colgan, M. S., Deli
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -1160,7 +1238,10 @@ Chave, J., Réjou-Méchain, M., Búrquez, A., Chidumayo, E., Colgan, M. S., Deli
     }
   });
   </script>
-<nav class="page-navigation">
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
   <div class="nav-page nav-page-previous">
       <a href="../../03-classification/markdowns/03-classification.html" class="pagination-link" aria-label="Classification">
         <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Classification</span></span>
