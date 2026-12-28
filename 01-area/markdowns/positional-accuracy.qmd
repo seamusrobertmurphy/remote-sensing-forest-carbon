@@ -273,6 +273,28 @@ c(simple_features_midpoint_lat = 50,
   great_circle_midpoint_lat    = round(mid[["Y"]], 5),
   divergence_metres            = round((mid[["Y"]] - 50) * 111320, 1))
 ```
+
+::: {#fig-edge}
+
+```{r edge-map}
+#| fig-width: 7
+#| fig-height: 3
+paths <- sf::st_sf(path = c("straight in degrees", "great circle"),
+                   geometry = c(edge, sf::st_cast(sf::st_combine(gc), "LINESTRING")))
+# A window of about 3 km around the midpoint, where the two paths can be told apart
+mid_window <- sf::st_bbox(c(xmin = mid[["X"]] - 0.02, xmax = mid[["X"]] + 0.02,
+                            ymin = 49.999, ymax = 50.0035), crs = 4326)
+
+tmap::tmap_mode(if (knitr::is_html_output()) "view" else "plot")
+tmap::tm_shape(paths, bbox = mid_window) + tmap::tm_basemap(c("Esri.WorldImagery", "Esri.WorldTopoMap")) +
+    tmap::tm_lines(col = "path", lwd = 3, col.scale = tmap::tm_scale_categorical(values = c("#ffd92f", "#e31a1c")),
+        col.legend = tmap::tm_legend("Path"), group = "Paths") +
+    tmap::tm_scalebar()
+```
+
+The straight edge and the great-circle path at the midpoint of the edge. Basemap, Esri.
+:::
+
 ```{r si-numbers, echo=FALSE}
 sf_div <- round((mid[["Y"]] - 50) * 111320, 1)
 ```
@@ -300,6 +322,26 @@ data.frame(
   pct_error     = round(100 * (c(bbox_ha, hull_ha) - claimed_ha) / claimed_ha, 1)
 )
 ```
+
+::: {#fig-outlines}
+
+```{r outline-map}
+#| fig-width: 5
+#| fig-height: 6
+outlines <- rbind(
+  sf::st_sf(outline = "bounding box", geometry = sf::st_as_sfc(sf::st_bbox(stems_utm))),
+  sf::st_sf(outline = "convex hull",  geometry = sf::st_convex_hull(sf::st_union(stems_utm))))
+
+tmap::tmap_mode("plot")
+tmap::tm_shape(stems_utm) + tmap::tm_dots(fill = "grey60", size = 0.02) +
+    tmap::tm_shape(outlines) + tmap::tm_borders(col = "outline", lwd = 2,
+        col.scale = tmap::tm_scale_categorical(values = c("#1f78b4", "#e31a1c")), col.legend = tmap::tm_legend("Outline")) +
+    tmap::tm_scalebar()
+```
+
+Bounding box and convex hull of the stems on the UTM zone 17N plane. UTM, Universal Transverse Mercator.
+:::
+
 ```{r area-numbers, echo=FALSE}
 box_pct  <- 100 * (bbox_ha - claimed_ha) / claimed_ha
 hull_pct <- 100 * (hull_ha - claimed_ha) / claimed_ha
@@ -429,6 +471,20 @@ trans_max_m <- max(sf::st_distance(sample, sf::st_transform(nad83, 4326),
 round(c(conversion_roundtrip_m = as.numeric(conv_max_m),
         transformation_shift_m = as.numeric(trans_max_m)), 6)
 ```
+
+::: {#fig-sample}
+
+```{r sample-map}
+#| fig-width: 7
+#| fig-height: 4.5
+tmap::tmap_mode(if (knitr::is_html_output()) "view" else "plot")
+tmap::tm_shape(sample) + tmap::tm_basemap(c("Esri.WorldImagery", "Esri.WorldTopoMap")) +
+    tmap::tm_dots(fill = "#ffd92f", col = "black", size = 0.5, group = "Sample stems")
+```
+
+The `r nrow(sample)` stems used for the round trip. Basemap, Esri.
+:::
+
 ```{r cvt-numbers, echo=FALSE}
 cm <- as.numeric(conv_max_m); tm <- as.numeric(trans_max_m)
 ```
@@ -483,6 +539,29 @@ sweep <- lapply(c(-123, -124, -125, -126), function(lon) {
 sweep
 ```
 
+::: {#fig-sweep}
+
+```{r sweep-map}
+#| fig-width: 7
+#| fig-height: 3.4
+blocks <- sf::st_sf(sweep, geometry = do.call(c, lapply(c(-123, -124, -125, -126), square_500ha, lat = 49.5)))
+meridians <- sf::st_sf(meridian = c("central meridian", "zone edge"),
+    geometry = sf::st_sfc(sf::st_linestring(rbind(c(-123, 49.2), c(-123, 49.9))),
+                          sf::st_linestring(rbind(c(-126, 49.2), c(-126, 49.9))), crs = 4326))
+
+tmap::tmap_mode(if (knitr::is_html_output()) "view" else "plot")
+tmap::tm_shape(meridians) + tmap::tm_basemap(c("Esri.WorldImagery", "Esri.WorldTopoMap")) +
+    tmap::tm_lines(col = "meridian", lwd = 2, col.scale = tmap::tm_scale_categorical(values = c("#ffd92f", "#00e5ff")),
+        col.legend = tmap::tm_legend("Meridian"), group = "Meridians") +
+    tmap::tm_shape(blocks) + tmap::tm_borders(col = "white", lwd = 2, group = "Blocks") +
+    tmap::tm_shape(sf::st_centroid(blocks)) + tmap::tm_dots(fill = "error_ha", size = 0.9, col = "black",
+        fill.scale = tmap::tm_scale_continuous(values = "brewer.rd_bu", midpoint = 0),
+        fill.legend = tmap::tm_legend("Area error (ha)"), group = "Area error")
+```
+
+Area error of four blocks across UTM zone 10N, with its central meridian and its western edge. Basemap, Esri. UTM, Universal Transverse Mercator.
+:::
+
 ```{r utm-numbers, echo=FALSE}
 e_cm   <- sweep$error_ha[sweep$deg_from_central_meridian == 0]
 e_edge <- sweep$error_ha[sweep$deg_from_central_meridian == 3]
@@ -518,6 +597,22 @@ data.frame(basis = c("geodesic on the ellipsoid", "UTM zone 9N",
            ha = round(c(geo, z9, z10, alb), 3),
            error_ha = round(c(0, z9, z10, alb) - c(0, geo, geo, geo), 3))
 ```
+
+::: {#fig-straddle}
+
+```{r straddle-map}
+#| fig-width: 7
+#| fig-height: 4
+zone_edge <- sf::st_sfc(sf::st_linestring(rbind(c(-126, 49.495), c(-126, 49.525))), crs = 4326)
+
+tmap::tmap_mode(if (knitr::is_html_output()) "view" else "plot")
+tmap::tm_shape(p) + tmap::tm_basemap(c("Esri.WorldImagery", "Esri.WorldTopoMap")) +
+    tmap::tm_borders(col = "white", lwd = 2, group = "Block") +
+    tmap::tm_shape(zone_edge) + tmap::tm_lines(col = "#ffd92f", lwd = 2, group = "Zone boundary")
+```
+
+The block, in white, across the boundary of UTM zones 9N and 10N, in yellow. Basemap, Esri. UTM, Universal Transverse Mercator.
+:::
 
 ```{r straddle-numbers, echo=FALSE}
 z_gap <- abs(z9 - z10)
@@ -701,6 +796,20 @@ data.frame(surface = c("sphere, radius 6371010 m", "ellipsoid, geodesic",
                        "plane, UTM zone 17N"),
            area_ha = round(c(sphere, ellips, hull_ha), 4))
 ```
+
+::: {#fig-hull}
+
+```{r hull-map}
+#| fig-width: 7
+#| fig-height: 4.5
+tmap::tmap_mode(if (knitr::is_html_output()) "view" else "plot")
+tmap::tm_shape(hull) + tmap::tm_basemap(c("Esri.WorldImagery", "Esri.WorldTopoMap")) +
+    tmap::tm_polygons(fill = "#e31a1c", fill_alpha = 0.3, col = "white", lwd = 2, group = "Convex hull")
+```
+
+Convex hull of the stems. Basemap, Esri.
+:::
+
 ```{r surface-numbers, echo=FALSE}
 s2_rel  <- abs((ellips - sphere) / sphere)
 box_rel <- abs(bbox_ha - hull_ha) / hull_ha
