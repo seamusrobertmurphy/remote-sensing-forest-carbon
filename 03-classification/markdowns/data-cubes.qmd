@@ -1,0 +1,160 @@
+## Data Cubes
+
+Rondonia, Brazil, in 2022 supplies the images of this section, which reads two Sentinel-2 dates of tile 20LMR as one data cube. openEO, an interface that harmonises the use of Earth observation cloud services [@schramm2021openeo], represents all of its data as data cubes, "multi-dimensional arrays with additional information about their dimensionality" [@openeo2024datacubes]. Its guide adds that data cubes "are designed to make things easier for us, and are not literally a cube". The `sits` package classifies from the same structure, a cube regularised in space and time [@simoes2021sits].
+
+The section first searches two public catalogues for the images of the tile. It then reads two dates as one cube and lists its dimensions. It runs the five operations the openEO guide defines on a cube, which are filter, apply, reduce, resample and aggregate. It closes with four practices that follow from the results.
+
+### STAC Catalogues
+
+A cube starts as a search for images, and the search runs on a catalogue. The SpatioTemporal Asset Catalog (STAC) specification "is a common language to describe geospatial information, so it can more easily be worked with, indexed, and discovered" [@stac2024spec]. STAC is a specification and not a software package, and the Open Geospatial Consortium published version 1.1 as a community standard in 2025 [@ogc2025stac]. openEO "strives for compatibility" with it for data discovery [@openeo2026api]. `sits` reaches the Microsoft Planetary Computer through the same interface, so the Creek Fire composites of this chapter began as a STAC search.
+
+A host that follows the specification answers the same query as any other. The chunk below sends one query to two hosts, the Planetary Computer and Earth Search on Amazon Web Services. It asks each for every Sentinel-2 Level-2A item of 2022 that touches the Rondonia window. The reply is saved, so the query runs only when the saved file is missing.
+
+```{r stac-search}
+stac_file <- "../data/rondonia_stac_2022.csv"
+
+if (!file.exists(stac_file)) {
+  # The Rondonia window in longitude and latitude, as west, south, east and north
+  box <- sf::st_bbox(terra::rast("../data/rondonia_s2_2022-07-16.tif")) |>
+    sf::st_as_sfc() |> sf::st_transform(4326) |> sf::st_bbox() |> as.numeric()
+  hosts <- c(
+    # Sentinel-2 Level-2A, Microsoft Planetary Computer
+    # https://planetarycomputer.microsoft.com/dataset/sentinel-2-l2a
+    "Planetary Computer" = "https://planetarycomputer.microsoft.com/api/stac/v1",
+    # Sentinel-2 Level-2A, Earth Search by Element 84, on Amazon Web Services
+    # https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a
+    "Earth Search" = "https://earth-search.aws.element84.com/v1")
+  found <- lapply(names(hosts), function(h) {
+    items <- rstac::stac(hosts[[h]]) |>
+      rstac::stac_search(collections = "sentinel-2-l2a", bbox = box, limit = 100,
+                         datetime = "2022-01-01T00:00:00Z/2022-12-31T23:59:59Z") |>
+      rstac::post_request() |> rstac::items_fetch(progress = FALSE)
+    data.frame(host = h, id = sapply(items$features, function(f) f$id),
+               datetime = sapply(items$features, function(f) f$properties$datetime),
+               cloud = sapply(items$features, function(f) f$properties[["eo:cloud_cover"]]))
+  })
+  utils::write.csv(do.call(rbind, found), stac_file, row.names = FALSE)
+}
+
+stac_items <- utils::read.csv(stac_file)
+stac_items$date <- as.Date(substr(stac_items$datetime, 1, 10))
+stac_count <- do.call(rbind, lapply(split(stac_items, stac_items$host), function(x) data.frame(
+  Host = x$host[1], Items = nrow(x), Dates = length(unique(x$date)),
+  `Items under 20% cloud` = sum(x$cloud < 20), check.names = FALSE)))
+es <- stac_count[stac_count$Host == "Earth Search", ]
+pc <- stac_count[stac_count$Host == "Planetary Computer", ]
+knitr::kable(stac_count, row.names = FALSE,
+             caption = "Sentinel-2 Level-2A items of 2022 over the Rondonia window, by host. STAC, SpatioTemporal Asset Catalog.")
+```
+
+Earth Search returned `r es$Items` items on `r es$Dates` dates, and the Planetary Computer returned `r pc$Items` items on `r pc$Dates` dates. One query on one archive therefore returned two different lists, before a single image was read. Counting the items and dates on each host is the first check of a cube, because a classifier sees only the images its host lists.
+
+### Cube Dimensions
+
+The guide defines the term in two sentences, "A dimension refers to a certain axis of a datacube. This includes all variables (e.g. bands), which are represented as dimensions." [@openeo2024datacubes]. A raster cube "has at least two spatial dimensions (usually named `x` and `y`) and a vector datacube has at least one geometry dimension (usually named `geometry`)". Each dimension carries a name, its labels, a step and a reference system.
+
+The chunk below reads two dates of the Rondonia window with `stars`, the R package that "was written to support raster and vector data cubes" [@pebesma2023sds, chap. 7]. Each file holds ten bands of surface reflectance as integers scaled by 10,000.
+
+```{r cube-read}
+library(stars)
+
+# Sentinel-2 window over tile 20LMR on two dates, from sitsdata 1.3
+# https://github.com/e-sensing/sitsdata
+s2_files <- c("../data/rondonia_s2_2022-07-16.tif", "../data/rondonia_s2_2022-09-02.tif")
+s2_dates <- as.Date(c("2022-07-16", "2022-09-02"))
+s2_cube  <- stars::read_stars(s2_files, along = list(time = s2_dates), proxy = FALSE)
+s2_cube  <- stars::st_set_dimensions(s2_cube, "band", values = names(terra::rast(s2_files[1])))
+names(s2_cube) <- "scaled_reflectance"
+s2_cube
+```
+
+The cube held `r format(prod(dim(s2_cube)), big.mark = ",")` values, in `r format(dim(s2_cube)[["x"]], big.mark = ",")` by `r format(dim(s2_cube)[["y"]], big.mark = ",")` cells of `r stars::st_dimensions(s2_cube)$x$delta` m, `r dim(s2_cube)[["band"]]` bands and `r dim(s2_cube)[["time"]]` dates `r as.integer(diff(s2_dates))` days apart. In the printed table, offset is the first label of a dimension, delta is its step and refsys is its reference system. The column point reads FALSE for x and y, so each cell is an area and not a point.
+
+The two spatial dimensions point to the ground only through their one reference system. Tiles from two UTM zones cannot enter one cube as they are, and the guide says "we would *have* to resample/warp those to a single coordinate reference system". It warns that "Resampling is however costly, involves (some) data loss, and is in general not reversible". It gives the alternative that "one could create one data cube for each coordinate reference system".
+
+Each value also has a sampling method. The guide says "Data cube values can be sampled in two different ways. The values are either area or point samples." A Sentinel-2 cell is an area sample, and a labelled point read from the cube is a point sample.
+
+### Cube Operations
+
+The guide groups the work done on a cube into five operations. The chunk below runs each one on the Rondonia cube with `stars`. The table that follows names the openEO process each stands for and the dimensions it returned.
+
+```{r cube-operations}
+cube_dims <- function(x) paste(names(dim(x)), dim(x), collapse = ", ")
+
+# Filter. Two of the ten bands are kept, red and near infrared
+s2_two  <- s2_cube[, , , match(c("B04", "B08"), stars::st_get_dimension_values(s2_cube, "band")), ]
+# Apply. Each value is divided by 10,000 to recover reflectance
+s2_refl <- s2_two / 1e4
+# Reduce. The band dimension becomes one index, then the time dimension becomes its maximum
+s2_ndvi <- stars::st_apply(s2_refl, c("x", "y", "time"), function(v) (v[2] - v[1]) / (v[2] + v[1]))
+s2_peak <- stars::st_apply(s2_ndvi, c("x", "y"), max)
+names(s2_ndvi) <- names(s2_peak) <- "NDVI"
+# Resample. The 20 m cells are averaged to 100 m, then set back on the 20 m grid
+s2_coarse <- stars::st_warp(s2_peak, cellsize = 100, crs = sf::st_crs(s2_peak), use_gdal = TRUE,
+                            method = "average", no_data_value = -9999)
+s2_back   <- stars::st_warp(s2_coarse, s2_peak, use_gdal = TRUE, method = "near", no_data_value = -9999)
+# Aggregate. Cells are grouped by 16 blocks of 6 km, and all ten bands are read at the labelled points
+s2_blocks <- sf::st_sf(block = 1:16, geometry = sf::st_make_grid(sf::st_as_sfc(sf::st_bbox(s2_ndvi)), n = c(4, 4)))
+s2_area   <- stats::aggregate(s2_ndvi, s2_blocks, mean, na.rm = TRUE)
+# Rondonia labelled points, 2,032 locations, from sitsdata 1.3
+# https://github.com/e-sensing/sitsdata
+s2_points <- utils::read.csv("../data/rondonia_validation.csv") |>
+  sf::st_as_sf(coords = c("longitude", "latitude"), crs = 4326) |> sf::st_transform(sf::st_crs(s2_cube))
+s2_points <- s2_points[sf::st_as_sfc(sf::st_bbox(s2_cube)), ]
+s2_point  <- stars::st_extract(s2_cube, s2_points)
+
+ndvi_mean   <- sapply(1:2, function(i) mean(s2_ndvi[[1]][, , i], na.rm = TRUE))
+peak_mean   <- mean(s2_peak[[1]], na.rm = TRUE)
+trip_rmse   <- sqrt(mean((s2_back[[1]] - s2_peak[[1]])^2, na.rm = TRUE))
+block_range <- range(s2_area[[1]][, 1])
+kept        <- prod(dim(s2_two)) / prod(dim(s2_cube))
+
+knitr::kable(data.frame(
+  Operation = c("Read", "Filter", "Apply", "Reduce", "Reduce", "Resample", "Aggregate", "Aggregate"),
+  `openEO process` = c("", "filter_bands", "apply", "reduce_dimension", "reduce_dimension",
+                       "resample_cube_spatial", "aggregate_spatial", "aggregate_spatial"),
+  Result = c("scaled reflectance", "red and near infrared", "reflectance", "NDVI on each date", "highest NDVI",
+             "highest NDVI at 100 m", "mean NDVI of 16 blocks", "ten bands at labelled points"),
+  Dimensions = c(cube_dims(s2_cube), cube_dims(s2_two), cube_dims(s2_refl), cube_dims(s2_ndvi), cube_dims(s2_peak),
+                 cube_dims(s2_coarse), cube_dims(s2_area), cube_dims(s2_point)),
+  check.names = FALSE),
+  caption = "Cube operations and the dimensions each returned. NDVI, normalised difference vegetation index.")
+```
+
+Filter ran first, because "By applying filtering the datacube becomes smaller, according to the selected data" [@openeo2024datacubes]. Keeping two of the ten bands left `r round(100 * kept)`% of the values for every later step. Apply computed a new value for each cell and kept every dimension, here the division that recovers reflectance.
+
+Reduce "*collapses* a whole dimension of the datacube". The first reduction turned the band dimension into the normalised difference vegetation index (NDVI) on each date. Mean NDVI was `r round(ndvi_mean[1], 3)` on 16 July and `r round(ndvi_mean[2], 3)` on 2 September, when the reflectance section showed the same ground under smoke. The second reduction kept the higher value of the two dates in each cell, which removed the time dimension and gave a mean of `r round(peak_mean, 3)`.
+
+```{r cube-ndvi}
+#| fig-width: 8
+#| fig-height: 4.2
+#| fig-cap: "NDVI of the Rondonia window on the two dates of the cube. NDVI, normalised difference vegetation index."
+graphics::plot(s2_ndvi, breaks = seq(-0.6, 1, 0.1), col = grDevices::hcl.colors(16, "YlGn", rev = TRUE), key.pos = 4)
+```
+
+In a resampling, "the *layout* of a certain dimension is changed into another *layout*". Averaging the 20 m cells to 100 m and setting the result back on the 20 m grid changed NDVI by a root mean square error (RMSE) of `r round(trip_rmse, 3)`. The guide says of the return to a finer grid that "the output datacube has not gained in information value".
+
+An aggregation "can be thought of as a grouped reduce", and for geometries "a vector cube is returned". The 16 blocks returned a cube of geometry and time, with mean NDVI on 16 July between `r round(block_range[1], 3)` and `r round(block_range[2], 3)`. The `r nrow(s2_points)` labelled points inside the window returned a cube of geometry, band and time. That cube has the form of the training data a time series classifier reads, which `sits` builds with `sits::sits_get_data()`.
+
+```{r cube-map}
+#| fig-width: 7
+#| fig-height: 4.6
+#| fig-cap: "Mean NDVI of the 16 blocks on 16 July 2022, with the labelled points inside the Rondonia window. NDVI, normalised difference vegetation index. Imagery, Esri."
+# Interactive map on the website, static map in the Word file
+tmap::tmap_mode(if (knitr::is_html_output()) "view" else "plot")
+
+s2_blocks$ndvi <- as.vector(s2_area[[1]][, 1])
+tmap::tm_shape(s2_blocks) + tmap::tm_basemap(c("Esri.WorldImagery", "Esri.WorldTopoMap")) +
+    tmap::tm_polygons(fill = "ndvi", fill_alpha = 0.6, col = "white", group = "Blocks",
+                      fill.scale = tmap::tm_scale_continuous(values = "brewer.yl_gn"), fill.legend = tmap::tm_legend("Mean NDVI")) +
+    tmap::tm_shape(s2_points) + tmap::tm_dots(fill = "cover", size = 0.6, group = "Labelled points", fill.legend = tmap::tm_legend("Cover"))
+```
+
+### Good Practice
+
+Four practices follow from the guide and from the results above.
+
+1. Count the items and dates each host returns before a cube is built. The two hosts differed by `r abs(pc$Items - es$Items)` items for one tile and one year.
+2. Filter before computing. Two bands of ten held `r round(100 * kept)`% of the values, so every later step ran on a smaller cube.
+3. Keep one reference system in a cube and resample as few times as possible. One pass to 100 m and back cost an RMSE of `r round(trip_rmse, 3)` in NDVI.
+4. Keep the data type of the values. The guide says "The recommendation is to not change the data type of values in a datacube unless the back-end supports it explicitly."

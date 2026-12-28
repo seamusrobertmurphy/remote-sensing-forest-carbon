@@ -10,3 +10,4 @@ title: "Classification"
 
 {{< include activity-data.qmd >}}
 
+{{< include data-cubes.qmd >}}
