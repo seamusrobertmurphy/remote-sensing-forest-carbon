@@ -7,11 +7,11 @@ library(terra)
 # signed integers scaled by 10,000. The division recovers reflectance.
 # Sentinel-2 window over tile 20LMR, from sitsdata 1.3
 # https://github.com/e-sensing/sitsdata
-clear <- rast("../data/rondonia_s2_2022-07-16.tif") / 1e4
-smoke <- rast("../data/rondonia_s2_2022-09-02.tif") / 1e4
+clear <- terra::rast("../data/rondonia_s2_2022-07-16.tif") / 1e4
+smoke <- terra::rast("../data/rondonia_s2_2022-09-02.tif") / 1e4
 
-legend <- read.csv("../data/rondonia_legend.csv")
-bands  <- read.csv("../data/sentinel2_bands.csv")
+legend <- utils::read.csv("../data/rondonia_legend.csv")
+bands  <- utils::read.csv("../data/sentinel2_bands.csv")
 
 # The published nine-class map, projected onto the tile grid. It is stored in
 # EPSG:3857 at about 20.26 m and the scene is in EPSG:32720 at 20 m, so a
@@ -19,16 +19,16 @@ bands  <- read.csv("../data/sentinel2_bands.csv")
 # neighbour, because the values are labels and a label has no mean.
 # Rondonia 2022 land cover map, from sitsdata 1.3
 # https://github.com/e-sensing/sitsdata
-lulc  <- rast("../data/rondonia_class_2022.tif")
-class <- project(lulc, clear, method = "near")
+lulc  <- terra::rast("../data/rondonia_class_2022.tif")
+class <- terra::project(lulc, clear, method = "near")
 names(class) <- "class"
 
 # The labelled points that ship with the map, read against it.
 # Rondonia labelled points, from sitsdata 1.3
 # https://github.com/e-sensing/sitsdata
-pts <- read.csv("../data/rondonia_validation.csv")
-at  <- extract(lulc, project(vect(pts, geom = c("longitude", "latitude"),
-                                  crs = "EPSG:4326"), crs(lulc)))[, 2]
+pts <- utils::read.csv("../data/rondonia_validation.csv")
+at  <- terra::extract(lulc, terra::project(terra::vect(pts, geom = c("longitude", "latitude"),
+                                  crs = "EPSG:4326"), terra::crs(lulc)))[, 2]
 agree <- round(100 * mean(legend$cover[match(at, legend$id)] == pts$cover, na.rm = TRUE))
 ```
 ::: callout-important
@@ -98,7 +98,7 @@ Amazon frontier. Every argument below is therefore made on real ground, not on a
 simulated surface.
 
 ```{r scene}
-plotRGB(clear[[c("B04", "B03", "B02")]], stretch = "lin",
+terra::plotRGB(clear[[c("B04", "B03", "B02")]], stretch = "lin",
         main = "Rondonia, 16 July 2022, true colour")
 ```
 ### Spectral Response
@@ -128,11 +128,11 @@ The *signature* of a land cover, meaning its average reflectance in every band,
 is what separates one cover from another. Three of them carry the argument.
 
 ```{r signatures}
-d <- as.data.frame(c(clear, class), na.rm = FALSE)
-d <- d[complete.cases(d), ]
+d <- terra::as.data.frame(c(clear, class), na.rm = FALSE)
+d <- d[stats::complete.cases(d), ]
 d$cover <- legend$cover[match(d$class, legend$id)]
 
-sig <- aggregate(d[names(clear)], list(cover = d$cover), mean)
+sig <- stats::aggregate(d[names(clear)], list(cover = d$cover), mean)
 knitr::kable(sig, digits = 3)
 ```
 ```{r signature-numbers, echo=FALSE}
@@ -194,10 +194,10 @@ and not $\mathrm{DN} / 10000$. The offset is carried in the product metadata and
 nothing, and the result is large.
 
 ```{r offset}
-dn <- rast("../data/rondonia_s2_2022-07-16.tif")
+dn <- terra::rast("../data/rondonia_s2_2022-07-16.tif")
 
 nd <- function(r, a, b) (r[[a]] - r[[b]]) / (r[[a]] + r[[b]])
-forest_only <- function(r) mask(r, class == 4, maskvalues = FALSE)
+forest_only <- function(r) terra::mask(r, class == 4, maskvalues = FALSE)
 
 applied <- dn / 1e4              # the offset was subtracted upstream
 missed  <- (dn + 1000) / 1e4     # an offset of 1,000 DN never subtracted
@@ -205,8 +205,8 @@ missed  <- (dn + 1000) / 1e4     # an offset of 1,000 DN never subtracted
 off <- sapply(list(NDVI = c("B08", "B04"), NDMI = c("B08", "B11"),
                    NBR  = c("B08", "B12")),
   function(p) c(
-    applied = global(forest_only(nd(applied, p[1], p[2])), "mean", na.rm = TRUE)[1, 1],
-    missed  = global(forest_only(nd(missed,  p[1], p[2])), "mean", na.rm = TRUE)[1, 1]))
+    applied = terra::global(forest_only(nd(applied, p[1], p[2])), "mean", na.rm = TRUE)[1, 1],
+    missed  = terra::global(forest_only(nd(missed,  p[1], p[2])), "mean", na.rm = TRUE)[1, 1]))
 
 off <- rbind(off, difference = off["missed", ] - off["applied", ])
 round(off, 3)
@@ -243,7 +243,7 @@ sharpened. An index mixing a 10 metre band with a 20 metre band compares unlike
 quantities. Resampling hides the mismatch but does not fix it.
 
 ```{r support-table}
-knitr::kable(aggregate(band ~ gsd_m, bands, paste, collapse = ", "),
+knitr::kable(stats::aggregate(band ~ gsd_m, bands, paste, collapse = ", "),
              col.names = c("Native cell (m)", "Bands acquired at it"))
 ```
 The consequence at a boundary can be measured. Aggregate the scene to 60 metre
@@ -252,8 +252,8 @@ entirely something else, or partly both.
 
 ```{r mixed-cells}
 is_forest <- as.numeric(class == 4)
-frac60 <- aggregate(is_forest, fact = 3, fun = "mean")
-v <- values(frac60); v <- v[!is.na(v)]
+frac60 <- terra::aggregate(is_forest, fact = 3, fun = "mean")
+v <- terra::values(frac60); v <- v[!is.na(v)]
 
 round(100 * c(pure_forest = mean(v == 1),
               pure_other  = mean(v == 0),
@@ -277,15 +277,15 @@ the ratio of averages is not the average of ratios.
 ```{r order-of-operations}
 ndvi20 <- nd(clear, "B08", "B04")
 
-first_average <- nd(aggregate(clear, fact = 3, fun = "mean"), "B08", "B04")
-first_index   <- aggregate(ndvi20, fact = 3, fun = "mean")
+first_average <- nd(terra::aggregate(clear, fact = 3, fun = "mean"), "B08", "B04")
+first_index   <- terra::aggregate(ndvi20, fact = 3, fun = "mean")
 
 difference <- first_average - first_index
 names(difference) <- "NDVI difference"
-global(abs(difference), quantile, probs = c(0.5, 0.95, 0.99, 1), na.rm = TRUE)
+terra::global(abs(difference), stats::quantile, probs = c(0.5, 0.95, 0.99, 1), na.rm = TRUE)
 ```
 ```{r order-numbers, echo=FALSE}
-q <- global(abs(difference), quantile, probs = c(0.5, 1), na.rm = TRUE)
+q <- terra::global(abs(difference), stats::quantile, probs = c(0.5, 1), na.rm = TRUE)
 ```
 The median disagreement is `r format(round(q[1, 1], 4), scientific = FALSE)`
 and the maximum is `r round(q[1, 2], 3)`. The obvious guess is that the large
@@ -293,14 +293,14 @@ disagreements sit at boundaries, where the two source bands move in opposite
 directions across the cell. The next chunk tests that guess.
 
 ```{r order-where}
-a <- values(abs(difference)); m <- values(frac60 > 0 & frac60 < 1)
+a <- terra::values(abs(difference)); m <- terra::values(frac60 > 0 & frac60 < 1)
 ok <- !is.na(a) & !is.na(m); a <- a[ok]; m <- as.logical(m[ok])
 
-worst <- a >= quantile(a, 0.99)
+worst <- a >= stats::quantile(a, 0.99)
 round(c(mixed_share_of_scene = 100 * mean(m),
         mixed_share_of_worst = 100 * mean(m[worst]),
-        median_mixed         = median(a[m]),
-        median_pure          = median(a[!m])), 4)
+        median_mixed         = stats::median(a[m]),
+        median_pure          = stats::median(a[!m])), 4)
 ```
 ```{r order-where-numbers, echo=FALSE}
 share  <- 100 * mean(m)
@@ -353,7 +353,7 @@ indices <- function(r) {
 }
 
 i_clear <- indices(clear)
-plot(i_clear[[c("NDVI", "NDMI", "NBR", "NDRE1")]], range = c(-0.6, 1))
+terra::plot(i_clear[[c("NDVI", "NDMI", "NBR", "NDRE1")]], range = c(-0.6, 1))
 ```
 Look at the four panels together rather than at any one of them.
 
@@ -374,18 +374,18 @@ an index can do it. Intact forest and clear cut with regrowth are, respectively,
 # na.rm is applied after the join, not inside as.data.frame(). The index layers
 # carry a few more missing cells than the band stack does, where a normalised
 # difference divides by zero, and dropping per layer would misalign the rows.
-iv <- as.data.frame(c(i_clear, class), na.rm = FALSE)
-iv <- iv[complete.cases(iv), ]
+iv <- terra::as.data.frame(c(i_clear, class), na.rm = FALSE)
+iv <- iv[stats::complete.cases(iv), ]
 iv$cover <- legend$cover[match(iv$class, legend$id)]
 
-quantiles <- do.call(rbind, lapply(split(iv$NDVI, iv$cover), quantile,
+quantiles <- do.call(rbind, lapply(split(iv$NDVI, iv$cover), stats::quantile,
                                    probs = c(0.05, 0.25, 0.5, 0.75, 0.95)))
 knitr::kable(round(quantiles, 3))
 ```
 ```{r separability-numbers, echo=FALSE}
 fnd <- iv$NDVI[iv$cover == "Forest"]
 gnd <- iv$NDVI[iv$cover == "Clear cut, regrowth"]
-pctile <- round(100 * mean(fnd < median(gnd)), 1)
+pctile <- round(100 * mean(fnd < stats::median(gnd)), 1)
 ```
 Regrowth has a median vegetation index of `r round(median(gnd), 3)`. Forest has
 a median of `r round(median(fnd), 3)` and a fifth percentile of
@@ -452,9 +452,9 @@ On 2 September 2022, the same ground lay under smoke from biomass burning. Smoke
 is an ordinary condition in Rondonia in September, not an exotic failure case.
 
 ```{r smoke-rgb}
-par(mfrow = c(1, 2))
-plotRGB(clear[[c("B04", "B03", "B02")]], stretch = "lin", main = "16 July 2022")
-plotRGB(smoke[[c("B04", "B03", "B02")]], stretch = "lin", main = "2 September 2022")
+graphics::par(mfrow = c(1, 2))
+terra::plotRGB(clear[[c("B04", "B03", "B02")]], stretch = "lin", main = "16 July 2022")
+terra::plotRGB(smoke[[c("B04", "B03", "B02")]], stretch = "lin", main = "2 September 2022")
 ```
 Both scenes are Level-2A, so an atmospheric correction ran on both and neither
 was withheld. What the correction left behind can be measured band by band.
@@ -462,8 +462,8 @@ was withheld. What the correction left behind can be measured band by band.
 ```{r smoke-bands}
 # global() returns a data frame whose row names carry the band, so the means are
 # renamed here rather than being indexed by position later.
-m1 <- setNames(global(clear, "mean", na.rm = TRUE)[, 1], names(clear))
-m2 <- setNames(global(smoke, "mean", na.rm = TRUE)[, 1], names(smoke))
+m1 <- stats::setNames(terra::global(clear, "mean", na.rm = TRUE)[, 1], names(clear))
+m2 <- stats::setNames(terra::global(smoke, "mean", na.rm = TRUE)[, 1], names(smoke))
 
 knitr::kable(data.frame(band = names(clear), centre_nm = bands$centre_nm,
                         july = round(m1, 4), september = round(m2, 4),
@@ -486,15 +486,15 @@ What that does to an index depends entirely on which bands the index uses.
 i_smoke <- indices(smoke)
 
 shift <- sapply(names(i_clear), function(nm) c(
-  july      = global(forest_only(i_clear[[nm]]), "mean", na.rm = TRUE)[1, 1],
-  september = global(forest_only(i_smoke[[nm]]), "mean", na.rm = TRUE)[1, 1]))
+  july      = terra::global(forest_only(i_clear[[nm]]), "mean", na.rm = TRUE)[1, 1],
+  september = terra::global(forest_only(i_smoke[[nm]]), "mean", na.rm = TRUE)[1, 1]))
 shift <- rbind(shift, change = shift["september", ] - shift["july", ])
 round(shift, 3)
 ```
 ```{r smoke-index-numbers, echo=FALSE}
 ch <- round(shift["change", ], 3)
-fs <- values(forest_only(i_smoke[["NDVI"]])); fs <- fs[!is.na(fs)]
-fc <- values(forest_only(i_clear[["NDVI"]])); fc <- fc[!is.na(fc)]
+fs <- terra::values(forest_only(i_smoke[["NDVI"]])); fs <- fs[!is.na(fs)]
+fc <- terra::values(forest_only(i_clear[["NDVI"]])); fc <- fc[!is.na(fc)]
 below_clear <- round(100 * mean(fc < sweep["NDVI", "threshold"]), 1)
 below_smoke <- round(100 * mean(fs < sweep["NDVI", "threshold"]), 1)
 ```

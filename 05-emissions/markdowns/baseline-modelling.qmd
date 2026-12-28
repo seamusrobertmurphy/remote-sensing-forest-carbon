@@ -18,13 +18,13 @@ Take a jurisdiction whose deforestation rate is genuinely flat at 4,200 hectares
 set.seed(11)
 years <- 2008:2024
 true_rate <- 4200                        # ha/yr, genuinely constant
-obs <- round(rnorm(length(years), true_rate, 1100))
+obs <- round(stats::rnorm(length(years), true_rate, 1100))
 names(obs) <- years
 
-plot(years, obs, type = "b", pch = 19, col = "#2f5d4e", ylim = c(0, 7000),
+graphics::plot(years, obs, type = "b", pch = 19, col = "#2f5d4e", ylim = c(0, 7000),
      xlab = "", ylab = "deforestation (ha/yr)",
      main = "Seventeen years, no underlying trend")
-abline(h = true_rate, lty = 2, col = "grey40")
+graphics::abline(h = true_rate, lty = 2, col = "grey40")
 ```
 
 There is no trend here. Now build a baseline two ways from every possible five-year reference window: as the mean of the window, and as a fitted linear trend projected forward over a six-year validity period.
@@ -33,16 +33,16 @@ There is no trend here. Now build a baseline two ways from every possible five-y
 wins <- 1:(length(years) - 4)
 res <- as.data.frame(t(sapply(wins, function(i) {
   k <- i:(i + 4); y <- years[k]; v <- obs[k]
-  fit  <- lm(v ~ y)
-  proj <- predict(fit, data.frame(y = max(y) + 1:6))
+  fit  <- stats::lm(v ~ y)
+  proj <- stats::predict(fit, data.frame(y = max(y) + 1:6))
   c(start = min(y), mean_baseline = mean(v), trend_baseline = mean(proj))
 })))
 knitr::kable(round(res, 0), row.names = FALSE)
 ```
 
 ```{r}
-round(c(mean_sd    = sd(res$mean_baseline),
-        trend_sd   = sd(res$trend_baseline),
+round(c(mean_sd    = stats::sd(res$mean_baseline),
+        trend_sd   = stats::sd(res$trend_baseline),
         mean_range  = diff(range(res$mean_baseline)),
         trend_range = diff(range(res$trend_baseline)),
         ratio       = diff(range(res$trend_baseline)) /
@@ -52,13 +52,13 @@ round(c(mean_sd    = sd(res$mean_baseline),
 The mean baseline moves by about 1,400 hectares a year across every choice of window. The trend baseline moves by nearly 7,000, from a low of about 600 to a high of over 7,600. That is a twelvefold spread in the crediting level, produced from a single dataset with no underlying trend at all, by nothing more than the choice of which five years to call the reference period.
 
 ```{r}
-plot(res$start, res$trend_baseline, type = "b", pch = 19, col = "#b5342e",
+graphics::plot(res$start, res$trend_baseline, type = "b", pch = 19, col = "#b5342e",
      ylim = c(0, 8000), xlab = "first year of reference window",
      ylab = "projected baseline (ha/yr)",
      main = "The same data, two baseline methods")
-lines(res$start, res$mean_baseline, type = "b", pch = 19, col = "#2f5d4e")
-abline(h = true_rate, lty = 2, col = "grey40")
-legend("topright", c("fitted trend, projected", "reference-period mean", "truth"),
+graphics::lines(res$start, res$mean_baseline, type = "b", pch = 19, col = "#2f5d4e")
+graphics::abline(h = true_rate, lty = 2, col = "grey40")
+graphics::legend("topright", c("fitted trend, projected", "reference-period mean", "truth"),
        col = c("#b5342e", "#2f5d4e", "grey40"), lwd = c(2, 2, 1),
        lty = c(1, 1, 2), pch = c(19, 19, NA), bty = "n", cex = 0.8)
 ```
@@ -123,31 +123,31 @@ $$\text{Allocated}_{pixel} = \frac{\text{risk}_{pixel}}{\sum_{zone} \text{risk}}
 library(terra)
 library(sf)
 
-stems <- st_as_sf(read.csv("../data/scbi_stems.csv"),
+stems <- sf::st_as_sf(utils::read.csv("../data/scbi_stems.csv"),
                   coords = c("lon", "lat"), crs = 4326) |>
-  st_transform(32617)
-r  <- rast(ext(vect(stems)), resolution = 10, crs = "EPSG:32617")
-xy <- xyFromCell(r, 1:ncell(r))
+  sf::st_transform(32617)
+r  <- terra::rast(terra::ext(terra::vect(stems)), resolution = 10, crs = "EPSG:32617")
+xy <- terra::xyFromCell(r, 1:ncell(r))
 
 # a risk surface: pressure decays with distance from two access points
-e      <- ext(r)
-access <- vect(cbind(c(e$xmin +  40, e$xmin + 330),
-                     c(e$ymin + 120, e$ymin + 520)), crs = crs(r))
-d_acc  <- distance(rasterize(access, r))
+e      <- terra::ext(r)
+access <- terra::vect(cbind(c(e$xmin +  40, e$xmin + 330),
+                     c(e$ymin + 120, e$ymin + 520)), crs = terra::crs(r))
+d_acc  <- terra::distance(terra::rasterize(access, r))
 risk_r <- exp(-d_acc / 150); names(risk_r) <- "risk"
-risk   <- values(risk_r)[, 1]
+risk   <- terra::values(risk_r)[, 1]
 
 zone_rate <- 40                                    # ha/yr across the whole area
 alloc     <- risk / sum(risk) * zone_rate
 
-plot(risk_r, main = "Modelled risk")
+terra::plot(risk_r, main = "Modelled risk")
 round(c(zone_rate = zone_rate, allocated_total = sum(alloc)), 3)
 ```
 
 Only the risk surface is drawn, because the allocated surface is the same map multiplied by a constant: dividing by the sum and scaling to the zone rate changes the units and not the pattern. That is precisely what makes the allocation conserve the total, and the conservation is what makes it auditable. A verifier can sum the project allocations and check they do not exceed the jurisdictional rate. Without that constraint, projects in aggregate can be credited against more deforestation than the jurisdiction has.
 
 ```{r}
-project <- xy[, 1] < quantile(xy[, 1], 0.25)       # a project on the high-risk edge
+project <- xy[, 1] < stats::quantile(xy[, 1], 0.25)       # a project on the high-risk edge
 round(c(project_share_of_area = 100 * mean(project),
         project_share_of_baseline = 100 * sum(alloc[project]) / sum(alloc)), 1)
 ```

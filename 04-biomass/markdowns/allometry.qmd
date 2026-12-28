@@ -25,13 +25,13 @@ Fitting on that scale is standard practice, but it introduces a trap. Exponentia
 There are thousands of published equations. Choosing among them is the analyst's judgement, and the metadata that governs the choice is more informative than the coefficients. The `eq_tab_acer` table holds published equations for maples, with the fields a careful selection actually needs:
 
 ```{r}
-eq <- read.csv("../data/eq_tab_acer.csv")
+eq <- utils::read.csv("../data/eq_tab_acer.csv")
 c(equations = nrow(eq), taxa = length(unique(eq$equation_taxa)))
 table(eq$allometry_specificity)
 ```
 
 ```{r}
-knitr::kable(head(eq[, c("equation_taxa", "equation_allometry",
+knitr::kable(utils::head(eq[, c("equation_taxa", "equation_allometry",
                          "dbh_min_cm", "dbh_max_cm", "sample_size")], 5))
 ```
 
@@ -48,7 +48,7 @@ The median equation here was fitted on thirteen trees. That is not unusual and n
 The abstract argument becomes concrete when you apply several defensible equations to the same trees. The `scbi_quercus` file holds 84 oak stems with aboveground biomass computed five ways: a species-specific equation, a genus-level one, the pantropical models of @chave2014 and its 2005 predecessor, and an older generic equation.
 
 ```{r}
-q <- read.csv2("../data/scbi_quercus.csv")
+q <- utils::read.csv2("../data/scbi_quercus.csv")
 for (v in grep("^agb", names(q), value = TRUE)) q[[v]] <- as.numeric(q[[v]])
 
 totals <- colSums(q[, grep("^agb", names(q))]) / 1000     # tonnes
@@ -69,11 +69,11 @@ Expressed as carbon density, the choice moves the answer from 0.38 to 1.79 MgC p
 Not all five are equally defensible, and that is the point rather than an objection. The pantropical equations were fitted on tropical moist forest and applied here to a temperate oak stand, which is precisely the kind of extension that looks harmless in code and is indefensible in review. Knowing that requires reading the equation's provenance and not only its coefficients.
 
 ```{r}
-plot(q$dbh, q$agb_species, log = "xy", pch = 19, cex = 0.6, col = "#2f5d4e",
+graphics::plot(q$dbh, q$agb_species, log = "xy", pch = 19, cex = 0.6, col = "#2f5d4e",
      xlab = "DBH (cm)", ylab = "AGB (kg)", main = "Five equations, 84 oaks")
-points(q$dbh, q$agb_chave2014, pch = 19, cex = 0.6, col = "#b5342e")
-points(q$dbh, q$agb_brown1997, pch = 19, cex = 0.6, col = "#4a7fb5")
-legend("topleft", c("species-specific", "Chave 2014", "Brown 1997"),
+graphics::points(q$dbh, q$agb_chave2014, pch = 19, cex = 0.6, col = "#b5342e")
+graphics::points(q$dbh, q$agb_brown1997, pch = 19, cex = 0.6, col = "#4a7fb5")
+graphics::legend("topleft", c("species-specific", "Chave 2014", "Brown 1997"),
        col = c("#2f5d4e", "#b5342e", "#4a7fb5"), pch = 19, bty = "n", cex = 0.8)
 ```
 
@@ -84,7 +84,7 @@ On log axes the equations are near-parallel lines separated by a constant factor
 An equation is only evidence over the diameters it was fitted on. Outside that range it is an extrapolated power law, and power laws extrapolate badly. Check the maple equations against the maples actually in the plot:
 
 ```{r}
-stems <- read.csv("../data/scbi_stem1.csv")
+stems <- utils::read.csv("../data/scbi_stem1.csv")
 acer  <- stems[stems$genus == "Acer" & !is.na(stems$dbh), ]
 c(stems = nrow(acer), min_dbh = min(acer$dbh), max_dbh = max(acer$dbh))
 

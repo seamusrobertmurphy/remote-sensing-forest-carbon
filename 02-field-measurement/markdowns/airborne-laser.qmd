@@ -48,13 +48,13 @@ stem densities differing by a factor of twelve, with no change to the data at
 all.
 
 ```{r load}
-las <- readLAS(system.file("extdata", "MixedConifer.laz", package = "lidR"))
+las <- lidR::readLAS(system.file("extdata", "MixedConifer.laz", package = "lidR"))
 las
 ```
 
 ```{r load-facts, echo=FALSE}
-area_ha <- as.numeric(st_area(st_as_sfc(st_bbox(las)))) / 1e4
-n_pts   <- npoints(las)
+area_ha <- as.numeric(sf::st_area(sf::st_as_sfc(sf::st_bbox(las)))) / 1e4
+n_pts   <- lidR::npoints(las)
 dens    <- round(n_pts / (area_ha * 1e4), 2)
 ```
 
@@ -93,7 +93,7 @@ data.frame(
   declares = c("coordinate reference system", "LAS version",
                "generating software", "file creation year", "day of year",
                "acquisition date", "sensor", "stated vertical accuracy"),
-  value = c(st_crs(las)$Name,
+  value = c(sf::st_crs(las)$Name,
             paste0(h@PHB[["Version Major"]], ".", h@PHB[["Version Minor"]]),
             h@PHB[["Generating Software"]],
             as.character(h@PHB[["File Creation Year"]]),
@@ -149,8 +149,8 @@ steps, removing anything that rises too steeply above its surroundings for its
 size.
 
 ```{r ground}
-g_csf <- classify_ground(las, algorithm = csf(sloop_smooth = FALSE))
-g_pmf <- classify_ground(las, algorithm = pmf(ws = seq(3, 12, 3),
+g_csf <- lidR::classify_ground(las, algorithm = lidR::csf(sloop_smooth = FALSE))
+g_pmf <- lidR::classify_ground(las, algorithm = lidR::pmf(ws = seq(3, 12, 3),
                                               th = seq(0.1, 1.5, length.out = 4)))
 
 n_csf <- sum(g_csf$Classification == 2L)
@@ -160,7 +160,7 @@ agree <- sum(g_csf$Classification == 2L & g_pmf$Classification == 2L)
 data.frame(
   algorithm = c("cloth simulation", "progressive morphological", "both agree"),
   ground_returns = c(n_csf, n_pmf, agree),
-  pct_of_cloud = round(100 * c(n_csf, n_pmf, agree) / npoints(las), 1)
+  pct_of_cloud = round(100 * c(n_csf, n_pmf, agree) / lidR::npoints(las), 1)
 )
 ```
 
@@ -187,7 +187,7 @@ subtracted from every return. In `lidR` that is one call, and the cloud used
 here arrives already normalised, which the height distribution shows.
 
 ```{r normalised}
-round(c(min_Z = min(las$Z), median_Z = median(las$Z), max_Z = max(las$Z)), 2)
+round(c(min_Z = min(las$Z), median_Z = stats::median(las$Z), max_Z = max(las$Z)), 2)
 ```
 
 A minimum of zero and a maximum near `r round(max(las$Z))` metres describe a distribution of canopy heights and not of elevations. An unnormalised cloud in this landscape
@@ -211,9 +211,9 @@ a grid, which is the same support decision the reflectance chapter made,
 arriving now in three dimensions.
 
 ```{r chm}
-chm <- rasterize_canopy(las, res = 0.5, algorithm = p2r(subcircle = 0.15))
+chm <- lidR::rasterize_canopy(las, res = 0.5, algorithm = lidR::p2r(subcircle = 0.15))
 chm
-plot(chm, main = "Canopy height model, 0.5 m cells")
+terra::plot(chm, main = "Canopy height model, 0.5 m cells")
 ```
 
 The `subcircle` argument replaces each return with a small disc before
@@ -244,12 +244,12 @@ forest remote sensing, and they are very often borrowed.
 wf <- function(a, b) function(x) pmax(a * x + b, 1)
 
 heights <- seq(0, 35, 0.5)
-plot(heights, wf(0.05, 0.6)(heights), type = "l", ylim = c(0, 6), lwd = 2,
+graphics::plot(heights, wf(0.05, 0.6)(heights), type = "l", ylim = c(0, 6), lwd = 2,
      xlab = "canopy height (m)", ylab = "window width (m)",
      main = "Variable window functions")
-lines(heights, wf(0.03, 0.3)(heights), lty = 2)
-lines(heights, wf(0.10, 1.5)(heights), lty = 3)
-legend("topleft", bty = "n", lty = c(1, 2, 3),
+graphics::lines(heights, wf(0.03, 0.3)(heights), lty = 2)
+graphics::lines(heights, wf(0.10, 1.5)(heights), lty = 3)
+graphics::legend("topleft", bty = "n", lty = c(1, 2, 3),
        legend = c("0.05h + 0.6", "0.03h + 0.3", "0.10h + 1.5"))
 ```
 
@@ -261,7 +261,7 @@ grid <- expand.grid(a = c(0.03, 0.05, 0.07, 0.10),
                     b = c(0.3, 0.6, 1.0, 1.5))
 
 grid$stems_ha <- vapply(seq_len(nrow(grid)), function(i) {
-  tops <- locate_trees(chm, lmf(ws = wf(grid$a[i], grid$b[i]), hmin = 2))
+  tops <- lidR::locate_trees(chm, lidR::lmf(ws = wf(grid$a[i], grid$b[i]), hmin = 2))
   round(nrow(tops) / area_ha)
 }, numeric(1))
 
@@ -290,7 +290,7 @@ The simpler alternative of a fixed window is no safer.
 ```{r fixed-window}
 fixed <- data.frame(window_m = c(2, 3, 5, 8))
 fixed$stems_ha <- vapply(fixed$window_m, function(w)
-  round(nrow(locate_trees(chm, lmf(ws = w, hmin = 2))) / area_ha), numeric(1))
+  round(nrow(lidR::locate_trees(chm, lidR::lmf(ws = w, hmin = 2))) / area_ha), numeric(1))
 fixed
 ```
 
@@ -351,17 +351,17 @@ carbon inventories run on. Area-based metrics are. Summarise the returns inside
 a cell, use the summaries as predictors, and never identify a tree at all.
 
 ```{r metrics}
-m <- pixel_metrics(las, ~list(
-  p95  = quantile(Z, 0.95),
+m <- lidR::pixel_metrics(las, ~list(
+  p95  = stats::quantile(Z, 0.95),
   mean = mean(Z),
   max  = max(Z),
   cover = 100 * sum(Z > 2) / length(Z)), res = 20)
 
-round(global(m, "mean", na.rm = TRUE), 2)
+round(terra::global(m, "mean", na.rm = TRUE), 2)
 ```
 
 ```{r metric-numbers, echo=FALSE}
-mm <- global(m, "mean", na.rm = TRUE)[, 1]
+mm <- terra::global(m, "mean", na.rm = TRUE)[, 1]
 names(mm) <- c("p95", "mean", "max", "cover")
 ```
 
@@ -399,11 +399,11 @@ because each plot represents a more heterogeneous neighbourhood.
 Lidar measures that variability directly and cheaply before any field crew enters the stand.
 
 ```{r heterogeneity}
-sd_h <- pixel_metrics(las, ~sd(Z), res = 20)
+sd_h <- lidR::pixel_metrics(las, ~stats::sd(Z), res = 20)
 names(sd_h) <- "height_sd"
 
-v <- values(sd_h); v <- v[!is.na(v)]
-round(c(min = min(v), median = median(v), max = max(v),
+v <- terra::values(sd_h); v <- v[!is.na(v)]
+round(c(min = min(v), median = stats::median(v), max = max(v),
         ratio_max_min = max(v) / min(v)), 2)
 ```
 

@@ -8,16 +8,16 @@ Two tools do the work. Google Earth Engine, reached from R through `rgee`, class
 library(terra)
 library(sf)
 
-leg <- read.csv("../data/rondonia_legend.csv")
+leg <- utils::read.csv("../data/rondonia_legend.csv")
 
 # Rondonia labelled points, 2,032 locations, from sitsdata 1.3
 # https://github.com/e-sensing/sitsdata
-val <- read.csv("../data/rondonia_validation.csv")
+val <- utils::read.csv("../data/rondonia_validation.csv")
 val$class <- leg$id[match(val$cover, leg$cover)]
 
 # The same 24 km window as the reflectance section, from sitsdata 1.3
 # https://github.com/e-sensing/sitsdata
-win_ro <- rast("../data/rondonia_s2_2022-07-16.tif")
+win_ro <- terra::rast("../data/rondonia_s2_2022-07-16.tif")
 ```
 
 The table below sets out the data each case study holds.
@@ -36,11 +36,11 @@ if (!file.exists(vst_file)) {
   }
   months <- c("2019-06", "2019-07", "2019-09", "2019-10")
   tables <- c("vst_mappingandtagging", "vst_apparentindividual", "vst_perplotperyear")
-  vst <- lapply(setNames(tables, tables), function(tb) {
+  vst <- lapply(stats::setNames(tables, tables), function(tb) {
     do.call(rbind, lapply(months, function(m) {
       f <- neon(paste0("data/DP1.10098.001/SOAP/", m, "?package=basic"))$files
       u <- f$url[grepl(tb, f$name) & grepl("\\.csv$", f$name)]
-      do.call(rbind, lapply(u, read.csv, colClasses = "character"))
+      do.call(rbind, lapply(u, utils::read.csv, colClasses = "character"))
     }))
   })
   saveRDS(vst, vst_file)
@@ -52,10 +52,10 @@ tree <- a[grepl("tree", a$growthForm) & !is.na(as.numeric(a$stemDiameter)), ]
 sp <- unique(m$scientificName[m$individualID %in% tree$individualID])
 
 # Creek Fire window and MTBS classes, written by the creek-sits and creek-mtbs chunks below
-cf <- rast("../data/creek_dnbr.tif")
-mtbs_cls <- read.csv("../data/creek_mtbs_classes.csv")
+cf <- terra::rast("../data/creek_dnbr.tif")
+mtbs_cls <- utils::read.csv("../data/creek_mtbs_classes.csv")
 
-km <- function(r) paste(ncol(r) * res(r)[1] / 1000, "by", nrow(r) * res(r)[2] / 1000, "km")
+km <- function(r) paste(ncol(r) * terra::res(r)[1] / 1000, "by", nrow(r) * terra::res(r)[2] / 1000, "km")
 summary_tab <- data.frame(
   Item = c("Place", "Disturbance", "Projection", "Map window", "Imagery",
            "Map classes", "Reference", "Field plots", "Trees measured",
@@ -90,14 +90,14 @@ map_file <- "../data/rondonia_gee_2022.tif"
 if (!file.exists(pts_file) || !file.exists(map_file)) {
   library(rgee)
   options(timeout = 1800)  # Earth Engine can take minutes to compute a download
-  ee_Initialize(quiet = TRUE)
+  rgee::ee_Initialize(quiet = TRUE)
 
   # Rondonia state boundary, FAO GAUL 2015, level 1
   # https://developers.google.com/earth-engine/datasets/catalog/FAO_GAUL_2015_level1
   state <- ee$FeatureCollection("FAO/GAUL/2015/level1")$
     filter(ee$Filter$eq("ADM1_NAME", "Rondonia"))$geometry()
 
-  pts <- sf_as_ee(st_as_sf(val[, c("id", "class", "longitude", "latitude")],
+  pts <- rgee::sf_as_ee(sf::st_as_sf(val[, c("id", "class", "longitude", "latitude")],
                            coords = c("longitude", "latitude"), crs = 4326))
   pts <- pts$randomColumn("rand", 42L)
 
@@ -135,19 +135,19 @@ if (!file.exists(pts_file) || !file.exists(map_file)) {
   cols <- c("id", "class", "rand", "classification", paste0("looks_", tags))
   out <- samp$classify(rf)$reduceColumns(ee$Reducer$toList(length(cols)), cols)
   out <- do.call(rbind, lapply(out$get("list")$getInfo(), unlist))
-  write.csv(setNames(as.data.frame(out), cols), pts_file, row.names = FALSE)
+  utils::write.csv(stats::setNames(as.data.frame(out), cols), pts_file, row.names = FALSE)
 
-  e <- as.vector(ext(win_ro))
+  e <- as.vector(terra::ext(win_ro))
   region <- ee$Geometry$Rectangle(c(e[1], e[3], e[2], e[4]), "EPSG:32720", FALSE)
   url <- stack$select(features)$classify(rf)$toByte()$getDownloadURL(list(
     region = region, crs = "EPSG:32720",
     crs_transform = c(20, 0, e[1], 0, -20, e[4]), format = "GEO_TIFF"))
-  download.file(url, map_file, mode = "wb", quiet = TRUE)
+  utils::download.file(url, map_file, mode = "wb", quiet = TRUE)
 }
 
-gp <- read.csv(pts_file)
+gp <- utils::read.csv(pts_file)
 test <- gp[gp$rand >= 0.7, ]
-looks <- sapply(gp[, c("looks_wet", "looks_dry", "looks_burn")], median)
+looks <- sapply(gp[, c("looks_wet", "looks_dry", "looks_burn")], stats::median)
 ```
 
 The cloud challenge shows in the count of clear looks. Across the `r format(nrow(gp), big.mark = ",")` points, the median number of clear Sentinel-2 views was `r looks[["looks_wet"]]` from January to April, `r looks[["looks_dry"]]` from May to July and `r looks[["looks_burn"]]` from August to October.
@@ -155,10 +155,10 @@ The cloud challenge shows in the count of clear looks. Across the `r format(nrow
 ```{r rondonia-accuracy}
 # The published 2022 map from sitsdata 1.3, read at the same test points
 # https://github.com/e-sensing/sitsdata
-pub <- rast("../data/rondonia_class_2022.tif")
+pub <- terra::rast("../data/rondonia_class_2022.tif")
 test <- merge(test, val[, c("id", "longitude", "latitude")])
-xy <- project(vect(test, geom = c("longitude", "latitude"), crs = "EPSG:4326"), crs(pub))
-test$published <- extract(pub, xy)[, 2]
+xy <- terra::project(terra::vect(test, geom = c("longitude", "latitude"), crs = "EPSG:4326"), terra::crs(pub))
+test$published <- terra::extract(pub, xy)[, 2]
 
 per_class <- function(map, ref) {
   cm <- table(factor(map, leg$id), factor(ref, leg$id))
@@ -183,18 +183,18 @@ These points cannot correct the mapped area. They were chosen per class, with `r
 
 ```{r rondonia-maps, fig.width = 9, fig.height = 4.5}
 #| fig-cap: "Rondonia 2022 land cover, 24 km window. Left, Earth Engine random forest; right, published sitsdata map."
-mine <- rast(map_file)
-theirs <- project(pub, mine, method = "near")
-agree_win <- round(100 * mean(values(mine) == values(theirs), na.rm = TRUE), 1)
+mine <- terra::rast(map_file)
+theirs <- terra::project(pub, mine, method = "near")
+agree_win <- round(100 * mean(terra::values(mine) == terra::values(theirs), na.rm = TRUE), 1)
 for (r in c("mine", "theirs")) {
   x <- get(r)
   levels(x) <- data.frame(value = leg$id, cover = leg$cover)
-  coltab(x) <- data.frame(value = leg$id, col = leg$colour)
+  terra::coltab(x) <- data.frame(value = leg$id, col = leg$colour)
   assign(r, x)
 }
-par(mfrow = c(1, 2))
-plot(mine, main = "Earth Engine, 2022", axes = FALSE, legend = FALSE)
-plot(theirs, main = "Published, 2022", axes = FALSE, plg = list(cex = 0.7))
+graphics::par(mfrow = c(1, 2))
+terra::plot(mine, main = "Earth Engine, 2022", axes = FALSE, legend = FALSE)
+terra::plot(theirs, main = "Published, 2022", axes = FALSE, plg = list(cex = 0.7))
 ```
 
 Within the window, the two maps assigned the same class to `r agree_win`% of cells.
@@ -208,13 +208,13 @@ The practice below meets those challenges. One composite is built for July and A
 ```{r creek-window}
 # Soaproot Saddle site coordinates, NEON site API
 # https://data.neonscience.org/api/v0/sites/SOAP
-soap <- st_transform(st_sfc(st_point(c(-119.26219, 37.03337)), crs = 4326), 32611)
-cx <- round(st_coordinates(soap)[1] / 20) * 20
-cy <- round(st_coordinates(soap)[2] / 20) * 20
-win_cf <- rast(xmin = cx - 12000, xmax = cx + 12000, ymin = cy - 12000, ymax = cy + 12000,
+soap <- sf::st_transform(sf::st_sfc(sf::st_point(c(-119.26219, 37.03337)), crs = 4326), 32611)
+cx <- round(sf::st_coordinates(soap)[1] / 20) * 20
+cy <- round(sf::st_coordinates(soap)[2] / 20) * 20
+win_cf <- terra::rast(xmin = cx - 12000, xmax = cx + 12000, ymin = cy - 12000, ymax = cy + 12000,
                resolution = 20, crs = "EPSG:32611")
-roi_cf <- st_transform(st_as_sfc(st_bbox(as.vector(ext(win_cf))[c(1, 3, 2, 4)] |>
-                                   setNames(c("xmin", "ymin", "xmax", "ymax")),
+roi_cf <- sf::st_transform(sf::st_as_sfc(sf::st_bbox(as.vector(terra::ext(win_cf))[c(1, 3, 2, 4)] |>
+                                   stats::setNames(c("xmin", "ymin", "xmax", "ymax")),
                                  crs = 32611)), 4326)
 ```
 
@@ -229,33 +229,33 @@ if (!file.exists(dnbr_file) || !file.exists(rgb_file)) {
     dir.create(out, recursive = TRUE, showWarnings = FALSE)
     # Sentinel-2 Level-2A surface reflectance, Microsoft Planetary Computer
     # https://planetarycomputer.microsoft.com/dataset/sentinel-2-l2a
-    cube <- sits_cube(source = "MPC", collection = "SENTINEL-2-L2A", roi = roi_cf,
+    cube <- sits::sits_cube(source = "MPC", collection = "SENTINEL-2-L2A", roi = roi_cf,
                       bands = c("B02", "B03", "B04", "B08", "B12", "CLOUD"),
                       start_date = start, end_date = end, progress = FALSE)
-    reg <- sits_regularize(cube, period = "P2M", res = 20, roi = roi_cf,
+    reg <- sits::sits_regularize(cube, period = "P2M", res = 20, roi = roi_cf,
                            output_dir = out, multicores = 6, progress = FALSE)
     fi <- do.call(rbind, reg$file_info)
     # Each tile is placed on the window grid once, then the tiles fill each other's gaps.
     b <- lapply(c("B02", "B03", "B04", "B08", "B12"), function(band) {
       tiles <- lapply(fi$path[fi$band == band],
-                      function(f) resample(rast(f), win_cf, method = "near"))
+                      function(f) terra::resample(terra::rast(f), win_cf, method = "near"))
       Reduce(cover, tiles)
     })
-    setNames(rast(b) / 1e4, c("B02", "B03", "B04", "B08", "B12"))
+    stats::setNames(terra::rast(b) / 1e4, c("B02", "B03", "B04", "B08", "B12"))
   }
   pre  <- composite("2020-07-01", "2020-08-31", "pre")
   post <- composite("2021-07-01", "2021-08-31", "post")
   nbr  <- function(r) (r[["B08"]] - r[["B12"]]) / (r[["B08"]] + r[["B12"]])
   dnbr <- nbr(pre) - nbr(post)
-  writeRaster(round(dnbr * 1000), dnbr_file, datatype = "INT2S", overwrite = TRUE,
+  terra::writeRaster(round(dnbr * 1000), dnbr_file, datatype = "INT2S", overwrite = TRUE,
               gdal = c("COMPRESS=DEFLATE", "PREDICTOR=2"))
   rgb <- c(pre[[c("B04", "B03", "B02")]], post[[c("B04", "B03", "B02")]])
-  writeRaster(aggregate(round(rgb * 1e4), 2), rgb_file, datatype = "INT2U",
+  terra::writeRaster(terra::aggregate(round(rgb * 1e4), 2), rgb_file, datatype = "INT2U",
               overwrite = TRUE, gdal = c("COMPRESS=DEFLATE", "PREDICTOR=2"))
 }
 
-dnbr <- rast(dnbr_file) / 1000
-rgb  <- rast(rgb_file)
+dnbr <- terra::rast(dnbr_file) / 1000
+rgb  <- terra::rast(rgb_file)
 ```
 
 ```{r creek-mtbs}
@@ -265,54 +265,54 @@ mtbs_names <- "../data/creek_mtbs_classes.csv"
 if (!file.exists(mtbs_file) || !file.exists(mtbs_names)) {
   library(rgee)
   options(timeout = 1800)  # Earth Engine can take minutes to compute a download
-  ee_Initialize(quiet = TRUE)
+  rgee::ee_Initialize(quiet = TRUE)
   # Monitoring Trends in Burn Severity, annual mosaics, USFS GTAC
   # https://developers.google.com/earth-engine/datasets/catalog/USFS_GTAC_MTBS_annual_burn_severity_mosaics_v1
   img <- ee$ImageCollection("USFS/GTAC/MTBS/annual_burn_severity_mosaics/v1")$
     filter(ee$Filter$eq("system:index", "mtbs_CONUS_2020"))$first()
-  write.csv(data.frame(value = unlist(img$get("Severity_class_values")$getInfo()),
+  utils::write.csv(data.frame(value = unlist(img$get("Severity_class_values")$getInfo()),
                        name  = unlist(img$get("Severity_class_names")$getInfo()),
                        col   = paste0("#", unlist(img$get("Severity_class_palette")$getInfo()))),
             mtbs_names, row.names = FALSE)
-  e <- as.vector(ext(win_cf))
+  e <- as.vector(terra::ext(win_cf))
   region <- ee$Geometry$Rectangle(c(e[1], e[3], e[2], e[4]), "EPSG:32611", FALSE)
   url <- img$select("Severity")$getDownloadURL(list(
     region = region, crs = "EPSG:32611",
     crs_transform = c(30, 0, e[1], 0, -30, e[4]), format = "GEO_TIFF"))
-  download.file(url, mtbs_file, mode = "wb", quiet = TRUE)
+  utils::download.file(url, mtbs_file, mode = "wb", quiet = TRUE)
 }
 
-mtbs <- rast(mtbs_file)
-sev  <- read.csv(mtbs_names)
+mtbs <- terra::rast(mtbs_file)
+sev  <- utils::read.csv(mtbs_names)
 sev_map <- mtbs
 levels(sev_map) <- data.frame(value = sev$value, severity = sev$name)
-coltab(sev_map) <- data.frame(value = sev$value, col = sev$col)
+terra::coltab(sev_map) <- data.frame(value = sev$value, col = sev$col)
 ```
 
 ```{r creek-maps, fig.width = 9, fig.height = 9}
 #| fig-cap: "Creek Fire, 24 km window centred on Soaproot Saddle. Top, true colour in July and August 2020 and 2021; bottom, dNBR from sits and MTBS severity from Earth Engine. dNBR, difference in normalised burn ratio; MTBS, Monitoring Trends in Burn Severity."
-site <- vect(soap)
-par(mfrow = c(2, 2))
-plotRGB(rgb[[1:3]], stretch = "lin", main = "Before, 2020"); points(site, pch = 3, cex = 2)
-plotRGB(rgb[[4:6]], stretch = "lin", main = "After, 2021"); points(site, pch = 3, cex = 2)
-plot(dnbr, range = c(-0.3, 1.2), main = "dNBR, sits", axes = FALSE); points(site, pch = 3)
-plot(sev_map, main = "MTBS severity", axes = FALSE, plg = list(cex = 0.7))
-points(site, pch = 3)
+site <- terra::vect(soap)
+graphics::par(mfrow = c(2, 2))
+terra::plotRGB(rgb[[1:3]], stretch = "lin", main = "Before, 2020"); terra::points(site, pch = 3, cex = 2)
+terra::plotRGB(rgb[[4:6]], stretch = "lin", main = "After, 2021"); terra::points(site, pch = 3, cex = 2)
+terra::plot(dnbr, range = c(-0.3, 1.2), main = "dNBR, sits", axes = FALSE); terra::points(site, pch = 3)
+terra::plot(sev_map, main = "MTBS severity", axes = FALSE, plg = list(cex = 0.7))
+terra::points(site, pch = 3)
 ```
 
 ```{r creek-compare}
-d30 <- resample(dnbr, mtbs, method = "average")
-pair <- data.frame(severity = values(mtbs)[, 1], dnbr = values(d30)[, 1])
-pair <- pair[complete.cases(pair) & pair$severity %in% 1:4, ]
+d30 <- terra::resample(dnbr, mtbs, method = "average")
+pair <- data.frame(severity = terra::values(mtbs)[, 1], dnbr = terra::values(d30)[, 1])
+pair <- pair[stats::complete.cases(pair) & pair$severity %in% 1:4, ]
 pair$severity <- factor(sev$name[match(pair$severity, sev$value)],
                         levels = sev$name[sev$value %in% 1:4])
-q <- do.call(rbind, lapply(split(pair$dnbr, pair$severity), quantile,
+q <- do.call(rbind, lapply(split(pair$dnbr, pair$severity), stats::quantile,
                            probs = c(0.05, 0.25, 0.5, 0.75, 0.95)))
 knitr::kable(round(q, 3), caption = "Creek Fire dNBR quantiles by MTBS severity class. dNBR, difference in normalised burn ratio; MTBS, Monitoring Trends in Burn Severity.")
 
 low <- pair$dnbr[pair$severity == "Low"]
 unb <- pair$dnbr[pair$severity == "Unburned to Low"]
-low_in_unb <- round(100 * mean(low <= quantile(unb, 0.95)), 1)
+low_in_unb <- round(100 * mean(low <= stats::quantile(unb, 0.95)), 1)
 ```
 
 The dNBR rose steadily from one MTBS class to the next, so the two products agree on the order of severity. They overlap at the low end. Of the cells MTBS called low severity, `r low_in_unb`% had a dNBR no higher than the 95th percentile of the unburned to low class. That is the same weakness the Darkwoods fire results show in the reflectance section, where low severity was the class most often missed.

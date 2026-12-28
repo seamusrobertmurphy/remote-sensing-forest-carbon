@@ -30,14 +30,14 @@ nominal area, 25.6 hectares, follows from those grid dimensions and is therefore
 known independently of any area computed from its coordinates.
 
 ```{r first-look}
-stems <- read.csv("../data/scbi_stems.csv") |>
-  st_as_sf(coords = c("lon", "lat"), crs = 4326)
+stems <- utils::read.csv("../data/scbi_stems.csv") |>
+  sf::st_as_sf(coords = c("lon", "lat"), crs = 4326)
 
-st_crs(stems)$epsg
-st_bbox(stems)
+sf::st_crs(stems)$epsg
+sf::st_bbox(stems)
 ```
 ```{r plot-facts, echo=FALSE}
-raw <- read.csv("../data/scbi_stems.csv")
+raw <- utils::read.csv("../data/scbi_stems.csv")
 n_stems <- nrow(raw)
 n_spp   <- length(unique(raw$species))
 w_m     <- diff(range(raw$gx, na.rm = TRUE))
@@ -81,16 +81,16 @@ standard's initials. When you meet a function beginning `st_`, you are looking a
 Simple Features.
 
 ```{r geometry-types}
-pt   <- st_sfc(st_point(c(-78.144, 38.895)), crs = 4326)
-line <- st_sfc(st_linestring(rbind(c(-78.145, 38.894), c(-78.141, 38.899))),
+pt   <- sf::st_sfc(sf::st_point(c(-78.144, 38.895)), crs = 4326)
+line <- sf::st_sfc(sf::st_linestring(rbind(c(-78.145, 38.894), c(-78.141, 38.899))),
                crs = 4326)
-poly <- st_as_sfc(st_bbox(stems))
+poly <- sf::st_as_sfc(sf::st_bbox(stems))
 
 data.frame(object   = c("plot centre", "access track", "plot boundary"),
-           type     = c(st_geometry_type(pt), st_geometry_type(line),
-                        st_geometry_type(poly)),
-           vertices = c(nrow(st_coordinates(pt)), nrow(st_coordinates(line)),
-                        nrow(st_coordinates(poly))))
+           type     = c(sf::st_geometry_type(pt), sf::st_geometry_type(line),
+                        sf::st_geometry_type(poly)),
+           vertices = c(nrow(sf::st_coordinates(pt)), nrow(sf::st_coordinates(line)),
+                        nrow(sf::st_coordinates(poly))))
 ```
 
 Now the part that causes trouble, and it is the reason this section comes before
@@ -114,11 +114,11 @@ kilometres apart at 50 degrees north, and compare the edge Simple Features draws
 between them with the path a surveyor would actually walk.
 
 ```{r linear-interpolation}
-edge <- st_sfc(st_linestring(rbind(c(-126.0, 50), c(-124.6, 50))), crs = 4326)
+edge <- sf::st_sfc(sf::st_linestring(rbind(c(-126.0, 50), c(-124.6, 50))), crs = 4326)
 
 # the great-circle path between the same two vertices, densified
-gc  <- st_cast(st_segmentize(edge, dfMaxLength = 1000), "POINT")
-co  <- st_coordinates(gc)
+gc  <- sf::st_cast(sf::st_segmentize(edge, dfMaxLength = 1000), "POINT")
+co  <- sf::st_coordinates(gc)
 mid <- co[round(nrow(co) / 2), c("X", "Y")]
 
 c(simple_features_midpoint_lat = 50,
@@ -140,10 +140,10 @@ The plot claims `r claimed_ha` hectares. Measure it two ways and neither answer
 is that.
 
 ```{r area-two-ways}
-stems_utm <- st_transform(stems, 32617)   # UTM zone 17N, metres
+stems_utm <- sf::st_transform(stems, 32617)   # UTM zone 17N, metres
 
-bbox_ha <- as.numeric(st_area(st_as_sfc(st_bbox(stems_utm)))) / 1e4
-hull_ha <- as.numeric(st_area(st_convex_hull(st_union(stems_utm)))) / 1e4
+bbox_ha <- as.numeric(sf::st_area(sf::st_as_sfc(sf::st_bbox(stems_utm)))) / 1e4
+hull_ha <- as.numeric(sf::st_area(sf::st_convex_hull(sf::st_union(stems_utm)))) / 1e4
 
 data.frame(
   geometry      = c("bounding box", "convex hull"),
@@ -171,8 +171,8 @@ Be exact about what has been demonstrated and what has not. The angle can be
 recovered from the data.
 
 ```{r rotation}
-rot_fit <- lm(st_coordinates(stems_utm)[, 1] ~ raw$gx + raw$gy)
-rot_deg <- abs(atan2(coef(rot_fit)[3], coef(rot_fit)[2]) * 180 / pi)
+rot_fit <- stats::lm(sf::st_coordinates(stems_utm)[, 1] ~ raw$gx + raw$gy)
+rot_deg <- abs(atan2(stats::coef(rot_fit)[3], stats::coef(rot_fit)[2]) * 180 / pi)
 round(rot_deg, 2)
 ```
 That returns `r round(rot_deg, 2)` degrees, and it is not a finding. It is the
@@ -218,9 +218,9 @@ inside any one of them.
 codes <- c(4326, 32617, 3005, 3157)
 data.frame(
   epsg = codes,
-  name = vapply(codes, function(x) st_crs(x)$Name, character(1)),
+  name = vapply(codes, function(x) sf::st_crs(x)$Name, character(1)),
   units = vapply(codes, function(x) {
-    u <- st_crs(x)$units_gdal; if (is.null(u)) NA_character_ else u }, character(1))
+    u <- sf::st_crs(x)$units_gdal; if (is.null(u)) NA_character_ else u }, character(1))
 )
 ```
 The date is the half almost every dataset omits, and it is not decoration. The
@@ -270,12 +270,12 @@ does not, it is a conversion, and it is not your problem.**
 sample <- stems[seq(1, nrow(stems), length.out = 100), ]
 
 # A conversion. Same datum, new grid. Round-trip and see what is lost.
-back <- st_transform(st_transform(sample, 32617), 4326)
-conv_max_m <- max(st_distance(sample, back, by_element = TRUE))
+back <- sf::st_transform(sf::st_transform(sample, 32617), 4326)
+conv_max_m <- max(sf::st_distance(sample, back, by_element = TRUE))
 
 # A transformation. Different datum. Coordinates move.
-nad83 <- st_transform(sample, 4269)          # NAD83 geographic
-trans_max_m <- max(st_distance(sample, st_transform(nad83, 4326),
+nad83 <- sf::st_transform(sample, 4269)          # NAD83 geographic
+trans_max_m <- max(sf::st_distance(sample, sf::st_transform(nad83, 4326),
                                by_element = TRUE))
 
 round(c(conversion_roundtrip_m = as.numeric(conv_max_m),
@@ -318,19 +318,19 @@ square_500ha <- function(lon, lat, ha = 500) {
   d <- sqrt(ha * 1e4)
   dlat <- d / 111320
   dlon <- d / (111320 * cos(lat * pi / 180))
-  st_sfc(st_polygon(list(rbind(c(lon, lat), c(lon + dlon, lat),
+  sf::st_sfc(sf::st_polygon(list(rbind(c(lon, lat), c(lon + dlon, lat),
                                c(lon + dlon, lat + dlat), c(lon, lat + dlat),
                                c(lon, lat)))), crs = 4326)
 }
 
 sweep <- lapply(c(-123, -124, -125, -126), function(lon) {
   p <- square_500ha(lon, 49.5)
-  g <- as.numeric(st_geod_area(p)) / 1e4
-  u <- as.numeric(st_area(st_transform(p, 32610))) / 1e4
+  g <- as.numeric(lwgeom::st_geod_area(p)) / 1e4
+  u <- as.numeric(sf::st_area(sf::st_transform(p, 32610))) / 1e4
   data.frame(deg_from_central_meridian = abs(lon + 123),
              geodesic_ha = round(g, 3), utm_ha = round(u, 3),
              error_ha = round(u - g, 3), error_pct = round(100 * (u - g) / g, 3))
-}) |> bind_rows()
+}) |> dplyr::bind_rows()
 
 sweep
 ```
@@ -360,10 +360,10 @@ identifies what the choice of projection actually costs.
 
 ```{r zone-straddle}
 p <- square_500ha(-126.02, 49.5)
-z9  <- as.numeric(st_area(st_transform(p, 32609))) / 1e4
-z10 <- as.numeric(st_area(st_transform(p, 32610))) / 1e4
-alb <- as.numeric(st_area(st_transform(p, 3005)))  / 1e4
-geo <- as.numeric(st_geod_area(p)) / 1e4
+z9  <- as.numeric(sf::st_area(sf::st_transform(p, 32609))) / 1e4
+z10 <- as.numeric(sf::st_area(sf::st_transform(p, 32610))) / 1e4
+alb <- as.numeric(sf::st_area(sf::st_transform(p, 3005)))  / 1e4
+geo <- as.numeric(lwgeom::st_geod_area(p)) / 1e4
 
 data.frame(basis = c("geodesic on the ellipsoid", "UTM zone 9N",
                      "UTM zone 10N", "BC Albers, equal area"),
@@ -399,7 +399,7 @@ machine returns, because the answer changes between library versions and that is
 itself the point.
 
 ```{r ensemble}
-wkt <- st_crs(4326)$wkt
+wkt <- sf::st_crs(4326)$wkt
 members <- gsub('MEMBER\\["|"$', "",
                 regmatches(wkt, gregexpr('MEMBER\\["[^"]+"', wkt))[[1]])
 accuracy <- regmatches(wkt, regexpr("ENSEMBLEACCURACY\\[[0-9.]+\\]", wkt))
@@ -407,11 +407,11 @@ accuracy <- regmatches(wkt, regexpr("ENSEMBLEACCURACY\\[[0-9.]+\\]", wkt))
 length(members)
 members
 accuracy
-sf_extSoftVersion()[c("GEOS", "GDAL", "proj.4")]
+sf::sf_extSoftVersion()[c("GEOS", "GDAL", "proj.4")]
 ```
 ```{r ensemble-numbers, echo=FALSE}
 n_mem <- length(members)
-proj_v <- unname(sf_extSoftVersion()["proj.4"])
+proj_v <- unname(sf::sf_extSoftVersion()["proj.4"])
 ```
 `r n_mem` realisations, treated as one, with the accuracy figure printed above
 and PROJ `r proj_v` doing the resolving. Every coordinate in the course dataset
@@ -466,7 +466,7 @@ Two analysts measure the same polygon and get different areas. Neither has made 
 mistake, and this is not a rare event.
 
 ```{r versions}
-sf_extSoftVersion()[c("GEOS", "GDAL", "proj.4")]
+sf::sf_extSoftVersion()[c("GEOS", "GDAL", "proj.4")]
 ```
 
 Almost every geographic information system in use, commercial or free, sits on
@@ -543,11 +543,11 @@ criteria rather than in an email as requests.
 Everything above reduces to three rules. Geometry is computed on the globe, measurements are made on the ellipsoid and maps are drawn on the plane.
 
 ```{r three-surfaces}
-hull <- st_convex_hull(st_union(stems))
+hull <- sf::st_convex_hull(sf::st_union(stems))
 
-sf_use_s2(TRUE);  sphere <- as.numeric(st_area(hull)) / 1e4
-sf_use_s2(FALSE); ellips <- as.numeric(st_area(hull)) / 1e4
-sf_use_s2(TRUE)
+sf::sf_use_s2(TRUE);  sphere <- as.numeric(sf::st_area(hull)) / 1e4
+sf::sf_use_s2(FALSE); ellips <- as.numeric(sf::st_area(hull)) / 1e4
+sf::sf_use_s2(TRUE)
 
 data.frame(surface = c("sphere, radius 6371010 m", "ellipsoid, geodesic",
                        "plane, UTM zone 17N"),

@@ -24,11 +24,11 @@ library(ggplot2)
 
 set.seed(2026)
 
-scbi <- read.csv("../data/scbi_lidar_plots.csv")
-chm <- rast("../data/scbi_chm_2020.tif")
+scbi <- utils::read.csv("../data/scbi_lidar_plots.csv")
+chm <- terra::rast("../data/scbi_chm_2020.tif")
 
 predictors <- c("h_mean", "h_max", "h_p95", "h_sd", "cover")
-form <- as.formula(paste("ba_ha ~", paste(predictors, collapse = " + ")))
+form <- stats::as.formula(paste("ba_ha ~", paste(predictors, collapse = " + ")))
 
 rmse <- function(observed, predicted) sqrt(mean((observed - predicted)^2))
 ```
@@ -51,10 +51,10 @@ five metrics summarising the laser returns above it.
 ```{r scbi-summary}
 n_quadrats <- nrow(scbi)
 ba_mean <- mean(scbi$ba_ha)
-ba_sd <- sd(scbi$ba_ha)
+ba_sd <- stats::sd(scbi$ba_ha)
 ba_cv <- 100 * ba_sd / ba_mean
 h_range <- range(scbi$h_p95)
-r_p95 <- cor(scbi$ba_ha, scbi$h_p95)
+r_p95 <- stats::cor(scbi$ba_ha, scbi$h_p95)
 ```
 
 The `r n_quadrats` quadrats held a mean basal area of `r round(ba_mean, 1)`
@@ -65,12 +65,12 @@ metres. Its correlation with basal area was `r round(r_p95, 2)`.
 
 ```{r scbi-scatter}
 #| fig-cap: "Basal area against the 95th percentile of canopy height on 640 census quadrats at the Smithsonian plot, with the fitted line."
-ggplot(scbi, aes(h_p95, ba_ha)) +
-  geom_point(alpha = 0.4, size = 1) +
-  geom_smooth(method = "lm", se = FALSE, colour = "firebrick") +
-  labs(x = "95th percentile of canopy height (m)",
+ggplot2::ggplot(scbi, ggplot2::aes(h_p95, ba_ha)) +
+  ggplot2::geom_point(alpha = 0.4, size = 1) +
+  ggplot2::geom_smooth(method = "lm", se = FALSE, colour = "firebrick") +
+  ggplot2::labs(x = "95th percentile of canopy height (m)",
        y = expression("Basal area (" * m^2 * " " * ha^-1 * ")")) +
-  theme_minimal(base_size = 11)
+  ggplot2::theme_minimal(base_size = 11)
 ```
 
 ### In-Sample Error
@@ -79,8 +79,8 @@ A model fitted on every quadrat and then asked to predict those same quadrats
 reports the error it made on ground it has already seen.
 
 ```{r scbi-insample}
-rf_all <- ranger(form, data = scbi, num.trees = 500, seed = 2026)
-in_sample <- rmse(scbi$ba_ha, predict(rf_all, scbi)$predictions)
+rf_all <- ranger::ranger(form, data = scbi, num.trees = 500, seed = 2026)
+in_sample <- rmse(scbi$ba_ha, stats::predict(rf_all, scbi)$predictions)
 ```
 
 ```{r scbi-randomcv}
@@ -91,15 +91,15 @@ pred_lm <- numeric(nrow(scbi))
 for (k in 1:10) {
   train <- scbi[folds != k, ]
   test <- scbi[folds == k, ]
-  pred_rf[folds == k] <- predict(ranger(form, train, num.trees = 500,
+  pred_rf[folds == k] <- stats::predict(ranger::ranger(form, train, num.trees = 500,
                                         seed = 2026), test)$predictions
-  pred_lm[folds == k] <- predict(lm(form, train), test)
+  pred_lm[folds == k] <- stats::predict(stats::lm(form, train), test)
 }
 
 rmse_rf <- rmse(scbi$ba_ha, pred_rf)
 rmse_lm <- rmse(scbi$ba_ha, pred_lm)
-r2_rf <- 1 - rmse_rf^2 / var(scbi$ba_ha)
-r2_lm <- 1 - rmse_lm^2 / var(scbi$ba_ha)
+r2_rf <- 1 - rmse_rf^2 / stats::var(scbi$ba_ha)
+r2_lm <- 1 - rmse_lm^2 / stats::var(scbi$ba_ha)
 ```
 
 The random forest scored on its own training data reported a root mean square
@@ -135,9 +135,9 @@ matching chooses folds so that the distances from test quadrat to training data
 resemble the distances a real prediction would face.
 
 ```{r scbi-spatialcv}
-scbi_sf <- st_as_sf(scbi, coords = c("x", "y"), crs = 32617, remove = FALSE)
+scbi_sf <- sf::st_as_sf(scbi, coords = c("x", "y"), crs = 32617, remove = FALSE)
 
-blocks <- cv_spatial(x = scbi_sf, size = 100, k = 10, selection = "random",
+blocks <- blockCV::cv_spatial(x = scbi_sf, size = 100, k = 10, selection = "random",
                      iteration = 20, progress = FALSE, report = FALSE,
                      plot = FALSE, seed = 2026)
 
@@ -146,7 +146,7 @@ cv_predict <- function(fold_id) {
   for (k in sort(unique(fold_id))) {
     train <- scbi[fold_id != k, ]
     test_rows <- fold_id == k
-    pred[test_rows] <- predict(ranger(form, train, num.trees = 500,
+    pred[test_rows] <- stats::predict(ranger::ranger(form, train, num.trees = 500,
                                       seed = 2026), scbi[test_rows, ])$predictions
   }
   pred
@@ -175,29 +175,29 @@ training data in the space of the predictors, weighted by how much the model
 leans on each one.
 
 ```{r scbi-aoa}
-metrics <- c(aggregate(chm, 20, mean, na.rm = TRUE),
-             aggregate(chm, 20, max, na.rm = TRUE),
-             aggregate(chm, 20, function(x, ...) quantile(x, 0.95, na.rm = TRUE)),
-             aggregate(chm, 20, sd, na.rm = TRUE),
-             aggregate(chm > 2, 20, mean, na.rm = TRUE))
+metrics <- c(terra::aggregate(chm, 20, mean, na.rm = TRUE),
+             terra::aggregate(chm, 20, max, na.rm = TRUE),
+             terra::aggregate(chm, 20, function(x, ...) stats::quantile(x, 0.95, na.rm = TRUE)),
+             terra::aggregate(chm, 20, stats::sd, na.rm = TRUE),
+             terra::aggregate(chm > 2, 20, mean, na.rm = TRUE))
 names(metrics) <- predictors
 
 library(caret)
 clustered <- scbi[scbi$qx < 160 & scbi$qy < 240, ]
 
 set.seed(2026)
-fit_corner <- train(clustered[, predictors], clustered$ba_ha, method = "rf",
+fit_corner <- caret::train(clustered[, predictors], clustered$ba_ha, method = "rf",
                     importance = TRUE, ntree = 200,
-                    trControl = trainControl(method = "cv", number = 5))
+                    trControl = caret::trainControl(method = "cv", number = 5))
 set.seed(2026)
-fit_all <- train(scbi[, predictors], scbi$ba_ha, method = "rf",
+fit_all <- caret::train(scbi[, predictors], scbi$ba_ha, method = "rf",
                  importance = TRUE, ntree = 200,
-                 trControl = trainControl(method = "cv", number = 5))
+                 trControl = caret::trainControl(method = "cv", number = 5))
 
-aoa_corner <- aoa(metrics, fit_corner, verbose = FALSE)
-aoa_all <- aoa(metrics, fit_all, verbose = FALSE)
+aoa_corner <- CAST::aoa(metrics, fit_corner, verbose = FALSE)
+aoa_all <- CAST::aoa(metrics, fit_all, verbose = FALSE)
 
-inside <- function(x) 100 * global(x$AOA, "mean", na.rm = TRUE)[[1]]
+inside <- function(x) 100 * terra::global(x$AOA, "mean", na.rm = TRUE)[[1]]
 ```
 
 Building the five metrics as layers rather than as columns uses `c()` on the

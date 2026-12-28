@@ -12,17 +12,17 @@ We build a monthly index cube over the plot spanning nine years. It carries thre
 library(terra)
 library(sf)
 
-stems <- st_as_sf(read.csv("../data/scbi_stems.csv"),
+stems <- sf::st_as_sf(utils::read.csv("../data/scbi_stems.csv"),
                   coords = c("lon", "lat"), crs = 4326) |>
-  st_transform(32617)
-r <- rast(ext(vect(stems)), resolution = 10, crs = "EPSG:32617")
+  sf::st_transform(32617)
+r <- terra::rast(terra::ext(terra::vect(stems)), resolution = 10, crs = "EPSG:32617")
 
 dates <- seq(as.Date("2016-01-15"), as.Date("2024-12-15"), by = "month")
 doy   <- as.numeric(format(dates, "%j"))
 yfrac <- as.numeric(format(dates, "%Y")) + (doy - 1) / 365
 
 set.seed(3)
-xy   <- xyFromCell(r, 1:ncell(r))
+xy   <- terra::xyFromCell(r, 1:ncell(r))
 burn <- xy[, 1] > 747700 & xy[, 1] < 747850 &
         xy[, 2] > 4309000 & xy[, 2] < 4309150
 
@@ -32,18 +32,18 @@ base    <- 0.62 + 0.06 * sin((xy[, 1] - min(xy[, 1])) / 90) *
 decline <- 0.004 + 0.010 * (xy[, 2] - min(xy[, 2])) / diff(range(xy[, 2]))
 
 # simulated: trend + seasonal cycle + noise, with a 2021 fire in the burn box
-mcube <- rast(lapply(seq_along(dates), function(k) {
+mcube <- terra::rast(lapply(seq_along(dates), function(k) {
   seas <- 0.25 * sin(2 * pi * (doy[k] - 100) / 365)
-  v <- base - decline * (yfrac[k] - 2016) + seas + rnorm(ncell(r), 0, 0.02)
+  v <- base - decline * (yfrac[k] - 2016) + seas + stats::rnorm(terra::ncell(r), 0, 0.02)
   if (yfrac[k] >= 2021.5) {
     v[burn] <- 0.20 + 0.06 * sin(2 * pi * (doy[k] - 100) / 365) +
-               rnorm(sum(burn), 0, 0.02)
+               stats::rnorm(sum(burn), 0, 0.02)
   }
-  setValues(r, v)
+  terra::setValues(r, v)
 }))
 names(mcube) <- format(dates, "%Y-%m")
 terra::time(mcube) <- dates
-c(layers = nlyr(mcube), cells = ncell(mcube))
+c(layers = terra::nlyr(mcube), cells = terra::ncell(mcube))
 ```
 
 ### Cube Geometry
@@ -53,39 +53,39 @@ A cube can only be looked at one slice at a time, and there are two ways to cut 
 ```{r}
 #| echo: false
 #| fig-cap: "Geometry of a space-time cube. Each horizontal sheet is one date. Cutting horizontally gives the spatial plane, a map; cutting vertically through a single pixel gives the temporal plane, a profile. The detail at right shows the fourth axis: every date is itself a stack of spectral bands."
-op <- par(mar = c(0, 0, 0, 0))
+op <- graphics::par(mar = c(0, 0, 0, 0))
 w <- 10; d <- 6; sh <- 4.2; gap <- 2.3; n <- 5
 sheet <- function(x0, y0, ww, dd, ss, col, lwd = 1.4) {
-  polygon(c(x0, x0 + ww, x0 + ww + ss, x0 + ss),
+  graphics::polygon(c(x0, x0 + ww, x0 + ww + ss, x0 + ss),
           c(y0, y0, y0 + dd, y0 + dd), col = col, border = "grey25", lwd = lwd)
 }
-plot.new()
-plot.window(xlim = c(-3.4, 30), ylim = c(-1.6, (n - 1) * gap + d + 4.6), asp = 1)
+graphics::plot.new()
+graphics::plot.window(xlim = c(-3.4, 30), ylim = c(-1.6, (n - 1) * gap + d + 4.6), asp = 1)
 
 cols <- c("#4d7f6e", "#6f9e86", "#9dbfa8", "#c9d9c4", "#eef1e6")
 for (k in seq_len(n) - 1) {
-  sheet(0, k * gap, w, d, sh, adjustcolor(cols[k + 1], alpha.f = 0.92))
+  sheet(0, k * gap, w, d, sh, grDevices::adjustcolor(cols[k + 1], alpha.f = 0.92))
 }
 yb <- (n - 1) * gap
 for (i in 1:4) {
   f <- i / 5
-  lines(c(w * f, w * f + sh), c(yb, yb + d), col = "grey45", lwd = 0.6)
-  lines(c(sh * f, w + sh * f), c(yb + d * f, yb + d * f), col = "grey45", lwd = 0.6)
+  graphics::lines(c(w * f, w * f + sh), c(yb, yb + d), col = "grey45", lwd = 0.6)
+  graphics::lines(c(sh * f, w + sh * f), c(yb + d * f, yb + d * f), col = "grey45", lwd = 0.6)
 }
 cx <- w * 0.62 + sh * 0.45; cy <- d * 0.45
 for (k in seq_len(n) - 1) {
-  points(cx, cy + k * gap, pch = 22, bg = "#b5342e", col = "white", cex = 1.15)
+  graphics::points(cx, cy + k * gap, pch = 22, bg = "#b5342e", col = "white", cex = 1.15)
 }
-arrows(cx, cy - 1.1, cx, (n - 1) * gap + cy + 1.5, length = 0.09, lwd = 2.1,
+graphics::arrows(cx, cy - 1.1, cx, (n - 1) * gap + cy + 1.5, length = 0.09, lwd = 2.1,
        col = "#b5342e")
-arrows(-2.0, 0, -2.0, (n - 1) * gap + d * 0.35, length = 0.1, lwd = 2)
-text(-2.55, (n - 1) * gap / 2 + 1, "time", srt = 90, cex = 0.92, font = 2)
-arrows(0, -0.75, w, -0.75, length = 0.08, lwd = 1.6, col = "grey20")
-text(w / 2, -1.35, "x", cex = 0.9, font = 3)
-arrows(w + 0.7, 0.25, w + sh + 0.7, d + 0.25, length = 0.08, lwd = 1.6, col = "grey20")
-text(w + sh / 2 + 1.7, d / 2 - 0.4, "y", cex = 0.9, font = 3)
+graphics::arrows(-2.0, 0, -2.0, (n - 1) * gap + d * 0.35, length = 0.1, lwd = 2)
+graphics::text(-2.55, (n - 1) * gap / 2 + 1, "time", srt = 90, cex = 0.92, font = 2)
+graphics::arrows(0, -0.75, w, -0.75, length = 0.08, lwd = 1.6, col = "grey20")
+graphics::text(w / 2, -1.35, "x", cex = 0.9, font = 3)
+graphics::arrows(w + 0.7, 0.25, w + sh + 0.7, d + 0.25, length = 0.08, lwd = 1.6, col = "grey20")
+graphics::text(w + sh / 2 + 1.7, d / 2 - 0.4, "y", cex = 0.9, font = 3)
 for (k in seq_len(n) - 1) {
-  text(-0.9, k * gap + 0.3, paste0("t", k + 1), cex = 0.78, col = "grey30")
+  graphics::text(-0.9, k * gap + 0.3, paste0("t", k + 1), cex = 0.78, col = "grey30")
 }
 
 # exploded detail: the spectral axis inside a single date
@@ -94,35 +94,35 @@ bandcol <- c("#c0504d", "#77a86b", "#4a7fb5")
 bandlab <- c("red", "green", "blue")
 for (j in 0:2) {
   sheet(bx, by + j * bgap, bw, bd, bs,
-        adjustcolor(bandcol[j + 1], alpha.f = 0.55), lwd = 1.2)
-  text(bx - 0.5, by + j * bgap + 0.35, bandlab[j + 1], adj = 1, cex = 0.72,
+        grDevices::adjustcolor(bandcol[j + 1], alpha.f = 0.55), lwd = 1.2)
+  graphics::text(bx - 0.5, by + j * bgap + 0.35, bandlab[j + 1], adj = 1, cex = 0.72,
        col = "grey25")
 }
-arrows(bx + bw + bs + 1.0, by, bx + bw + bs + 1.0, by + 2 * bgap + bd * 0.4,
+graphics::arrows(bx + bw + bs + 1.0, by, bx + bw + bs + 1.0, by + 2 * bgap + bd * 0.4,
        length = 0.07, lwd = 1.5, col = "grey20")
-text(bx + bw + bs + 1.9, by + bgap + 0.6, "band", srt = 90, cex = 0.8,
+graphics::text(bx + bw + bs + 1.9, by + bgap + 0.6, "band", srt = 90, cex = 0.8,
      font = 3, col = "grey20")
-segments(w + sh - 0.6, 2 * gap + d - 0.9, bx + 0.6, by + 2 * bgap + bd - 0.2,
+graphics::segments(w + sh - 0.6, 2 * gap + d - 0.9, bx + 0.6, by + 2 * bgap + bd - 0.2,
          col = "grey45", lwd = 1.1, lty = 2)
-text(bx + bw / 2 + 0.4, by + 2 * bgap + bd + 1.5,
+graphics::text(bx + bw / 2 + 0.4, by + 2 * bgap + bd + 1.5,
      "spectral bands\none date is many layers", cex = 0.82, font = 2,
      col = "#3a5f80")
 
-text(w + sh - 3.0, (n - 1) * gap + d + 1.6, "spatial plane\none date, all pixels",
+graphics::text(w + sh - 3.0, (n - 1) * gap + d + 1.6, "spatial plane\none date, all pixels",
      adj = 0, cex = 0.84, font = 2, col = "#2f5d4e")
-segments(w + sh - 2.0, (n - 1) * gap + d + 1.2, w + sh * 0.8,
+graphics::segments(w + sh - 2.0, (n - 1) * gap + d + 1.2, w + sh * 0.8,
          (n - 1) * gap + d * 0.82, col = "#2f5d4e", lwd = 1.2)
-text(cx - 1.4, (n - 1) * gap + cy + 2.6, "temporal plane\none pixel, all dates",
+graphics::text(cx - 1.4, (n - 1) * gap + cy + 2.6, "temporal plane\none pixel, all dates",
      adj = 1, cex = 0.84, font = 2, col = "#b5342e")
-segments(cx - 1.2, (n - 1) * gap + cy + 2.2, cx - 0.15,
+graphics::segments(cx - 1.2, (n - 1) * gap + cy + 2.2, cx - 0.15,
          (n - 1) * gap + cy + 1.35, col = "#b5342e", lwd = 1.2)
-par(op)
+graphics::par(op)
 ```
 
 Cut the cube both ways on the same data. Three dates from 2019, an undisturbed year, show the spatial plane swinging with the season while the map itself barely changes:
 
 ```{r}
-plot(mcube[[c("2019-02", "2019-07", "2019-11")]],
+terra::plot(mcube[[c("2019-02", "2019-07", "2019-11")]],
      range = c(0.2, 0.95),
      main = c("February 2019", "July 2019", "November 2019"))
 ```
@@ -130,17 +130,17 @@ plot(mcube[[c("2019-02", "2019-07", "2019-11")]],
 The same three maps differ by more than half an index unit, and nothing on the ground has changed. Now the temporal plane, two pixels drawn across all 108 dates, one inside the burn box and one outside it:
 
 ```{r}
-inside  <- cellFromXY(r, cbind(747775, 4309075))   # in the 2021 burn
-outside <- cellFromXY(r, cbind(747600, 4309300))   # undisturbed
+inside  <- terra::cellFromXY(r, cbind(747775, 4309075))   # in the 2021 burn
+outside <- terra::cellFromXY(r, cbind(747600, 4309300))   # undisturbed
 
 p_in  <- as.numeric(mcube[inside])
 p_out <- as.numeric(mcube[outside])
 
-plot(dates, p_out, type = "l", col = "#2f5d4e", lwd = 1.6,
+graphics::plot(dates, p_out, type = "l", col = "#2f5d4e", lwd = 1.6,
      ylim = c(0.1, 1.0), xlab = "", ylab = "index",
      main = "Temporal plane: two pixels")
-lines(dates, p_in, col = "#b5342e", lwd = 1.6)
-legend("bottomleft", c("undisturbed", "burned 2021"),
+graphics::lines(dates, p_in, col = "#b5342e", lwd = 1.6)
+graphics::legend("bottomleft", c("undisturbed", "burned 2021"),
        col = c("#2f5d4e", "#b5342e"), lwd = 1.6, bty = "n", cex = 0.85)
 ```
 
@@ -151,17 +151,17 @@ The saw-tooth is the seasonal cycle, present in both pixels throughout. The step
 That last observation is the central problem of the temporal plane, and it is worth quantifying rather than asserting. A time series of this shape is conventionally treated as three additive parts: a trend, the slow directional movement; a seasonal component, the oscillation that repeats each year; and a remainder, what is left when both have been removed. Seasonal-trend decomposition by loess separates them without assuming the seasonal shape is a fixed sine [@cleveland1990stl]. Base R implements it in `stl()`, which needs the profile declared as a regular series with twelve observations per cycle:
 
 ```{r}
-s   <- ts(p_out, start = c(2016, 1), frequency = 12)
-dec <- stl(s, s.window = "periodic")
-plot(dec, main = "Seasonal-trend decomposition, undisturbed pixel")
+s   <- stats::ts(p_out, start = c(2016, 1), frequency = 12)
+dec <- stats::stl(s, s.window = "periodic")
+graphics::plot(dec, main = "Seasonal-trend decomposition, undisturbed pixel")
 ```
 
 The three panels beneath the data are the decomposition. Partitioning the variance among them says which one governs what an analyst sees:
 
 ```{r}
-v <- apply(dec$time.series, 2, var)
+v <- apply(dec$time.series, 2, stats::var)
 round(100 * v / sum(v), 1)                 # per cent of variance
-round(c(remainder_sd = sd(dec$time.series[, "remainder"])), 4)
+round(c(remainder_sd = stats::sd(dec$time.series[, "remainder"])), 4)
 ```
 
 Seasonality accounts for almost all of the variance in the record. The trend, the thing carbon monitoring exists to measure, is a percent or two. The remainder is smaller still, and its standard deviation recovers the observation noise that was put into the simulation, which is the check that the decomposition is doing what it claims.
@@ -177,19 +177,19 @@ Estimate the trend both ways on the same pixel. First from a consistent July obs
 ```{r}
 yrs   <- 2016:2024
 julys <- which(as.numeric(format(dates, "%m")) == 7)
-fixed_slope <- unname(coef(lm(p_out[julys] ~ yrs))[2])
+fixed_slope <- unname(stats::coef(stats::lm(p_out[julys] ~ yrs))[2])
 
 set.seed(11)
 drift_slope <- replicate(2000, {
   idx <- sapply(yrs, function(y) sample(which(format(dates, "%Y") == as.character(y)), 1))
-  coef(lm(p_out[idx] ~ yrs))[2]
+  stats::coef(stats::lm(p_out[idx] ~ yrs))[2]
 })
 
 round(c(true          = -0.008,
         fixed_july    = fixed_slope,
         drift_mean    = mean(drift_slope),
-        drift_sd      = sd(drift_slope)), 5)
-round(quantile(drift_slope, c(0.025, 0.975)), 4)
+        drift_sd      = stats::sd(drift_slope)), 5)
+round(stats::quantile(drift_slope, c(0.025, 0.975)), 4)
 ```
 
 Consistent sampling recovers the true rate of decline closely. Drifting sampling recovers it on average, because the seasonal error is centred rather than systematic, but the spread around that average is several times the size of the trend being measured. The interval spans zero comfortably in both directions:
@@ -208,13 +208,13 @@ So we reduce the monthly cube to one layer per year, taking a consistent mid-sum
 
 ```{r}
 years <- 2016:2024
-cube <- rast(lapply(years, function(y) {
+cube <- terra::rast(lapply(years, function(y) {
   sel <- which(format(dates, "%Y") == as.character(y) &
                as.numeric(format(dates, "%m")) %in% 6:8)
-  app(mcube[[sel]], median)
+  terra::app(mcube[[sel]], stats::median)
 }))
 names(cube) <- paste0("y", years)
-nlyr(cube)
+terra::nlyr(cube)
 ```
 
 ### Temporal Reduction
@@ -222,9 +222,9 @@ nlyr(cube)
 A cube is reduced along time the way a single raster is summarised along space. `app()` applies a function to each pixel's time series. The mean over years is the baseline surface; the standard deviation flags where the record is unstable:
 
 ```{r}
-mean_ndvi <- app(cube, mean)
-sd_ndvi   <- app(cube, sd)
-plot(c(mean_ndvi, sd_ndvi), main = c("Mean index", "Temporal SD"))
+mean_ndvi <- terra::app(cube, mean)
+sd_ndvi   <- terra::app(cube, stats::sd)
+terra::plot(c(mean_ndvi, sd_ndvi), main = c("Mean index", "Temporal SD"))
 ```
 
 High temporal SD is the signature of disturbance: stable forest barely varies year to year once the season is controlled, so the burned block lights up.
@@ -234,12 +234,12 @@ High temporal SD is the signature of disturbance: stable forest barely varies ye
 The direction and rate of change per pixel is the slope of index against year, a linear trend fitted independently at every location. `app()` carries the regression across the cube:
 
 ```{r}
-slope <- app(cube, function(v) {
+slope <- terra::app(cube, function(v) {
   if (all(is.na(v))) return(NA)
-  coef(lm(v ~ years))[2]
+  stats::coef(stats::lm(v ~ years))[2]
 })
 names(slope) <- "trend_per_year"
-plot(slope, main = "Per-pixel trend (index / year)")
+terra::plot(slope, main = "Per-pixel trend (index / year)")
 ```
 
 Strong negative slopes mark sustained loss. This is the engine of trend-based monitoring: a whole landscape of time series reduced to one map of who is gaining and who is losing.
@@ -251,8 +251,8 @@ A trend says a pixel declined; monitoring needs to know *when*. Differencing con
 ```{r}
 d2021 <- cube[["y2021"]] - cube[["y2020"]]
 burned <- d2021 < -0.3
-cell_ha  <- prod(res(r)) / 1e4
-burned_ha <- global(burned, "sum", na.rm = TRUE)[1, 1] * cell_ha
+cell_ha  <- prod(terra::res(r)) / 1e4
+burned_ha <- terra::global(burned, "sum", na.rm = TRUE)[1, 1] * cell_ha
 round(burned_ha, 2)                                # hectares burned in 2021
 ```
 
@@ -284,12 +284,12 @@ That single number, tonnes of CO2 from the fire, is the end of the pipeline this
 ```{r}
 set.seed(9)
 sim <- replicate(2000, {
-  mb  <- rnorm(1, 50.4, 30.8)      # Table 2.4 states the spread alongside the mean
-  cf  <- rnorm(1, 0.47, 0.14)
-  gef <- rnorm(1, 1569, 131)       # Table 2.5
+  mb  <- stats::rnorm(1, 50.4, 30.8)      # Table 2.4 states the spread alongside the mean
+  cf  <- stats::rnorm(1, 0.47, 0.14)
+  gef <- stats::rnorm(1, 1569, 131)       # Table 2.5
   A * max(mb, 0) * min(max(cf, 0), 1) * max(gef, 0) * 1e-3
 })
-round(quantile(sim, c(0.025, 0.5, 0.975)), 0)      # CO2 tonnes: lower, median, upper
+round(stats::quantile(sim, c(0.025, 0.5, 0.975)), 0)      # CO2 tonnes: lower, median, upper
 ```
 
 Note what that interval does and does not include. It propagates the uncertainty in the three emission factors while treating the burned area $A$ as known exactly, which it is not: it came from a threshold applied to a differenced cube, and both the threshold and the dates feeding it are choices. The area-adjusted accuracy of the uncertainty chapter is how that term is estimated properly, and a complete Tier 2 statement would carry it into this same simulation alongside the factors.

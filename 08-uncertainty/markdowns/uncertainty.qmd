@@ -8,10 +8,10 @@ We convert diameters to aboveground biomass with a published generic hardwood eq
 
 ```{r}
 library(dplyr)
-stems <- read.csv("../data/scbi_stems.csv")
+stems <- utils::read.csv("../data/scbi_stems.csv")
 
 stems <- stems |>
-  mutate(agb_kg   = exp(-2.48 + 2.4835 * log(dbh)),   # Jenkins generic hardwood
+  dplyr::mutate(agb_kg   = exp(-2.48 + 2.4835 * log(dbh)),   # Jenkins generic hardwood
          carbon_Mg = 0.47 * agb_kg / 1000)
 
 area_ha  <- 25.6
@@ -31,11 +31,11 @@ stems$quadrat <- paste(cut(stems$gx, 8), cut(stems$gy, 12))
 quadrat_area  <- 25.6 / (8 * 12)                 # ha per quadrat (equal-area cut)
 
 qd <- stems |>
-  group_by(quadrat) |>
-  summarise(carbon_Mg = sum(carbon_Mg), .groups = "drop") |>
-  mutate(carbon_ha = carbon_Mg / quadrat_area)
+  dplyr::group_by(quadrat) |>
+  dplyr::summarise(carbon_Mg = sum(carbon_Mg), .groups = "drop") |>
+  dplyr::mutate(carbon_ha = carbon_Mg / quadrat_area)
 
-m  <- mean(qd$carbon_ha); se <- sd(qd$carbon_ha) / sqrt(nrow(qd))
+m  <- mean(qd$carbon_ha); se <- stats::sd(qd$carbon_ha) / sqrt(nrow(qd))
 ci <- m + c(-1.96, 1.96) * se
 round(c(mean = m, se = se, lower = ci[1], upper = ci[2]), 1)
 ```
@@ -57,7 +57,7 @@ Bias is signed and measures systematic error: it can be near zero while every in
 Two definitions of $R^2$ circulate. The one above, one minus the residual sum of squares over the total, is the proportion of variance explained and can go negative for a bad model. The alternative, the squared correlation between observed and predicted, cannot go negative and will flatter a model with a systematic offset. This book uses the first throughout.
 
 ```{r}
-tm <- read.csv("../data/tree_measurements.csv")
+tm <- utils::read.csv("../data/tree_measurements.csv")
 
 metrics <- function(obs, prd) {
   e <- prd - obs
@@ -74,12 +74,12 @@ metrics <- function(obs, prd) {
 Fit the standard log-log allometry. Fitting on logs stabilises the variance, but exponentiating the prediction returns the median rather than the mean and biases the result low, so the fit carries the Baskerville correction factor $\exp(\hat{\sigma}^2/2)$ [@baskerville1972]:
 
 ```{r}
-fit <- lm(log(agb_kg) ~ log(dbh_cm), data = tm)
-cf  <- exp(sigma(fit)^2 / 2)                     # Baskerville correction
-pred <- exp(predict(fit, tm)) * cf
+fit <- stats::lm(log(agb_kg) ~ log(dbh_cm), data = tm)
+cf  <- exp(stats::sigma(fit)^2 / 2)                     # Baskerville correction
+pred <- exp(stats::predict(fit, tm)) * cf
 
 round(metrics(tm$agb_kg, pred), 3)
-round(metrics(tm$agb_kg, exp(predict(fit, tm))), 3)   # uncorrected
+round(metrics(tm$agb_kg, exp(stats::predict(fit, tm))), 3)   # uncorrected
 ```
 
 The correction moves the relative bias from about $-0.5$ per cent to $+0.3$ per cent. That is small here and much larger in datasets with more residual scatter, and it is free, so there is no reason to omit it.
@@ -102,8 +102,8 @@ Finally, the single most effective way to reduce model error is usually not a cl
 pred_sp <- numeric(nrow(tm))
 for (s in unique(tm$species)) {
   i <- tm$species == s
-  m <- lm(log(agb_kg) ~ log(dbh_cm), data = tm[i, ])
-  pred_sp[i] <- exp(predict(m, tm[i, ])) * exp(sigma(m)^2 / 2)
+  m <- stats::lm(log(agb_kg) ~ log(dbh_cm), data = tm[i, ])
+  pred_sp[i] <- exp(stats::predict(m, tm[i, ])) * exp(stats::sigma(m)^2 / 2)
 }
 round(metrics(tm$agb_kg, pred_sp), 3)
 ```
@@ -122,8 +122,8 @@ k <- 10
 fold <- sample(rep(1:k, length.out = nrow(tm)))
 p_cv <- numeric(nrow(tm))
 for (i in 1:k) {
-  m <- lm(log(agb_kg) ~ log(dbh_cm), data = tm[fold != i, ])
-  p_cv[fold == i] <- exp(predict(m, tm[fold == i, ])) * exp(sigma(m)^2 / 2)
+  m <- stats::lm(log(agb_kg) ~ log(dbh_cm), data = tm[fold != i, ])
+  p_cv[fold == i] <- exp(stats::predict(m, tm[fold == i, ])) * exp(stats::sigma(m)^2 / 2)
 }
 round(metrics(tm$agb_kg, p_cv), 3)
 round(metrics(tm$agb_kg, pred)["rmse"] / metrics(tm$agb_kg, p_cv)["rmse"], 4)
@@ -139,12 +139,12 @@ s <- tm[sample(nrow(tm), 25), ]
 rmse <- function(a, b) sqrt(mean((a - b)^2))
 
 cv_poly <- t(sapply(1:8, function(d) {
-  f   <- lm(log(agb_kg) ~ poly(log(dbh_cm), d), data = s)
+  f   <- stats::lm(log(agb_kg) ~ poly(log(dbh_cm), d), data = s)
   loo <- sapply(seq_len(nrow(s)), function(i) {
-    m <- lm(log(agb_kg) ~ poly(log(dbh_cm), d), data = s[-i, ])
-    exp(predict(m, s[i, ]))
+    m <- stats::lm(log(agb_kg) ~ poly(log(dbh_cm), d), data = s[-i, ])
+    exp(stats::predict(m, s[i, ]))
   })
-  c(degree = d, in_sample = rmse(s$agb_kg, exp(fitted(f))),
+  c(degree = d, in_sample = rmse(s$agb_kg, exp(stats::fitted(f))),
     loocv = rmse(s$agb_kg, loo))
 }))
 round(cv_poly, 1)
@@ -159,12 +159,12 @@ set.seed(8787)
 mc <- t(replicate(100, {
   tr <- unlist(lapply(split(seq_len(nrow(tm)), tm$cls),
                       function(i) sample(i, round(0.8 * length(i)))))
-  m  <- lm(log(agb_kg) ~ log(dbh_cm), data = tm[tr, ])
+  m  <- stats::lm(log(agb_kg) ~ log(dbh_cm), data = tm[tr, ])
   te <- setdiff(seq_len(nrow(tm)), tr)
-  metrics(tm$agb_kg[te], exp(predict(m, tm[te, ])) * exp(sigma(m)^2 / 2))
+  metrics(tm$agb_kg[te], exp(stats::predict(m, tm[te, ])) * exp(stats::sigma(m)^2 / 2))
 }))
-round(rbind(mean = colMeans(mc), sd = apply(mc, 2, sd)), 3)
-round(quantile(mc[, "rel_rmse"], c(0.025, 0.975)), 2)
+round(rbind(mean = colMeans(mc), sd = apply(mc, 2, stats::sd)), 3)
+round(stats::quantile(mc[, "rel_rmse"], c(0.025, 0.975)), 2)
 ```
 
 The mean relative RMSE agrees with the ten-fold figure, but the spread across repetitions is the extra information: the estimate is itself uncertain, and quoting it to three significant figures from a single split would overstate what is known. That distribution is the honest input to a deduction, and it is what the standards are asking for when they require an uncertainty estimate rather than a residual statistic.
@@ -213,9 +213,9 @@ acr_eligibility <- function(obs, prd) {
     unc_ci   = 100 * ci90 / cbar)      # threshold <= 10
 }
 
-fp <- read.csv("../data/forest_plots.csv")
+fp <- utils::read.csv("../data/forest_plots.csv")
 set.seed(12)
-fp$C_pred <- fp$carbon * exp(rnorm(nrow(fp), 0, 0.17))   # a model with real error
+fp$C_pred <- fp$carbon * exp(stats::rnorm(nrow(fp), 0, 0.17))   # a model with real error
 round(acr_eligibility(fp$carbon, fp$C_pred), 2)
 ```
 
@@ -262,19 +262,19 @@ set.seed(42)
 n_sim <- 2000
 sim <- numeric(n_sim)
 for (i in seq_len(n_sim)) {
-  b  <- rnorm(1, 2.4835, 0.05)            # allometric exponent uncertainty
-  cf <- rnorm(1, 0.47, 0.02)              # carbon-fraction uncertainty
+  b  <- stats::rnorm(1, 2.4835, 0.05)            # allometric exponent uncertainty
+  cf <- stats::rnorm(1, 0.47, 0.02)              # carbon-fraction uncertainty
   agb <- exp(-2.48 + b * log(stems$dbh))
   sim[i] <- sum(cf * agb / 1000) / area_ha
 }
-mc_ci <- quantile(sim, c(0.025, 0.975))
+mc_ci <- stats::quantile(sim, c(0.025, 0.975))
 round(c(mean = mean(sim), lower = mc_ci[1], upper = mc_ci[2]), 1)
 ```
 
 ```{r}
-hist(sim, breaks = 40, col = "grey80", border = "white",
+graphics::hist(sim, breaks = 40, col = "grey80", border = "white",
      main = "Monte Carlo carbon density", xlab = "MgC / ha")
-abline(v = mc_ci, col = "firebrick", lwd = 2, lty = 2)
+graphics::abline(v = mc_ci, col = "firebrick", lwd = 2, lty = 2)
 ```
 
 ## Conservative Estimates
@@ -350,15 +350,15 @@ data.frame(year = years, mapped = mapped, adjusted = round(adj),
 Plotting the two series together with the interval around the adjusted estimate is the single most useful figure a monitoring report can carry:
 
 ```{r}
-plot(years, mapped, type = "n", ylim = c(0, max(adj + ci) * 1.05),
+graphics::plot(years, mapped, type = "n", ylim = c(0, max(adj + ci) * 1.05),
      xlab = "", ylab = "forest loss (ha)",
      main = "Mapped against area-adjusted loss")
-polygon(c(years, rev(years)), c(adj - ci, rev(adj + ci)),
-        col = adjustcolor("#c4703f", alpha.f = 0.28), border = NA)
-lines(years, adj, col = "#a8481f", lwd = 2.2, lty = 2)
-lines(years, mapped, col = "#2f5d4e", lwd = 2.2)
-legend("topleft", c("mapped (reported)", "area-adjusted", "95% interval"),
-       col = c("#2f5d4e", "#a8481f", adjustcolor("#c4703f", alpha.f = 0.5)),
+graphics::polygon(c(years, rev(years)), c(adj - ci, rev(adj + ci)),
+        col = grDevices::adjustcolor("#c4703f", alpha.f = 0.28), border = NA)
+graphics::lines(years, adj, col = "#a8481f", lwd = 2.2, lty = 2)
+graphics::lines(years, mapped, col = "#2f5d4e", lwd = 2.2)
+graphics::legend("topleft", c("mapped (reported)", "area-adjusted", "95% interval"),
+       col = c("#2f5d4e", "#a8481f", grDevices::adjustcolor("#c4703f", alpha.f = 0.5)),
        lwd = c(2.2, 2.2, 8), lty = c(1, 2, 1), bty = "n", cex = 0.85)
 ```
 
@@ -398,13 +398,13 @@ Read the 30 per cent row. The same nominal statistic, at the same nominal 90 per
 
 ```{r}
 uu <- seq(0, 50, 0.5)
-plot(uu, acr_ifm(uu), type = "l", lwd = 2.2, col = "#b5342e",
+graphics::plot(uu, acr_ifm(uu), type = "l", lwd = 2.2, col = "#b5342e",
      xlab = "uncertainty (%)", ylab = "credits forgone (%)",
      main = "Three registries, one statistic")
-lines(uu, art_trees(uu), lwd = 2.2, col = "#2f5d4e")
-lines(uu, vm0048(uu),    lwd = 2.2, col = "#4a7fb5", lty = 2)
-abline(v = 10, col = "grey60", lty = 3)
-legend("topleft", c("ACR IFM", "ART-TREES", "Verra VM0048"),
+graphics::lines(uu, art_trees(uu), lwd = 2.2, col = "#2f5d4e")
+graphics::lines(uu, vm0048(uu),    lwd = 2.2, col = "#4a7fb5", lty = 2)
+graphics::abline(v = 10, col = "grey60", lty = 3)
+graphics::legend("topleft", c("ACR IFM", "ART-TREES", "Verra VM0048"),
        col = c("#b5342e", "#2f5d4e", "#4a7fb5"),
        lwd = 2.2, lty = c(1, 1, 2), bty = "n", cex = 0.85)
 ```

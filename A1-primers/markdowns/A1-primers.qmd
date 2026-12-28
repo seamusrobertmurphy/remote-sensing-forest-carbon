@@ -35,19 +35,19 @@ Take the stem data and divide the plot into quadrats, so each quadrat becomes on
 sample of carbon density:
 
 ```{r}
-stems <- read.csv("../data/scbi_stems.csv")
+stems <- utils::read.csv("../data/scbi_stems.csv")
 stems$agb_kg    <- exp(-2.48 + 2.4835 * log(stems$dbh))
 stems$carbon_Mg <- 0.47 * stems$agb_kg / 1000
 
 stems$quadrat <- paste(cut(stems$gx, 8), cut(stems$gy, 12))
 quadrat_area  <- 25.6 / (8 * 12)
 
-qd <- aggregate(carbon_Mg ~ quadrat, data = stems, FUN = sum)
+qd <- stats::aggregate(carbon_Mg ~ quadrat, data = stems, FUN = sum)
 qd$carbon_ha <- qd$carbon_Mg / quadrat_area
 
 n  <- nrow(qd)
 m  <- mean(qd$carbon_ha)
-s  <- sd(qd$carbon_ha)
+s  <- stats::sd(qd$carbon_ha)
 se <- s / sqrt(n)
 round(c(n = n, mean = m, sd = s, se = se), 2)
 ```
@@ -63,7 +63,7 @@ multiple is set by how confident you want to be:
 
 ```{r}
 ci <- function(mean, se, level) {
-  z  <- qnorm(1 - (1 - level) / 2)
+  z  <- stats::qnorm(1 - (1 - level) / 2)
   hw <- z * se
   c(z = z, half_width = hw, rel_pct = 100 * hw / mean,
     lower = mean - hw, upper = mean + hw)
@@ -93,22 +93,22 @@ right-skewed, and yet the mean of a sample of them is not:
 set.seed(1)
 draws <- replicate(2000, mean(sample(stems$agb_kg, 96, replace = TRUE)))
 
-par(mfrow = c(1, 2))
+graphics::par(mfrow = c(1, 2))
 # on a linear axis every tree but the largest few falls in one bar, so the
 # left panel is drawn on a log axis and labelled back in kilograms
-hist(log10(stems$agb_kg), breaks = 40, col = "grey80", border = "white",
+graphics::hist(log10(stems$agb_kg), breaks = 40, col = "grey80", border = "white",
      main = "Per-tree biomass", xlab = "kg (log scale)", xaxt = "n")
-axis(1, at = -1:4, labels = c("0.1", "1", "10", "100", "1000", "10000"))
-hist(draws, breaks = 40, col = "steelblue", border = "white",
+graphics::axis(1, at = -1:4, labels = c("0.1", "1", "10", "100", "1000", "10000"))
+graphics::hist(draws, breaks = 40, col = "steelblue", border = "white",
      main = "Mean of 96 trees", xlab = "kg")
 ```
 
 ```{r}
 round(c(tree_mean   = mean(stems$agb_kg),
-        tree_median = median(stems$agb_kg),
+        tree_median = stats::median(stems$agb_kg),
         tree_max    = max(stems$agb_kg),
         mean_of_96  = mean(draws),
-        sd_of_means = sd(draws)), 1)
+        sd_of_means = stats::sd(draws)), 1)
 ```
 
 The left panel is the forest: a median of `r round(median(stems$agb_kg), 1)` kg
@@ -186,11 +186,11 @@ before trusting either:
 ```{r}
 set.seed(42)
 N <- 100000
-area   <- rnorm(N, 1000, 80)     # 8% relative standard error
-factor <- rnorm(N, 150,  18)     # 12% relative standard error
+area   <- stats::rnorm(N, 1000, 80)     # 8% relative standard error
+factor <- stats::rnorm(N, 150,  18)     # 12% relative standard error
 total  <- area * factor
 
-round(c(monte_carlo = 100 * sd(total) / mean(total),
+round(c(monte_carlo = 100 * stats::sd(total) / mean(total),
         quadrature  = quad(8, 12)), 3)
 ```
 
@@ -205,13 +205,13 @@ result depending on the tree it is applied to:
 
 ```{r}
 set.seed(42)
-b <- rnorm(N, 2.4835, 0.05)      # uncertainty in the allometric exponent
+b <- stats::rnorm(N, 2.4835, 0.05)      # uncertainty in the allometric exponent
 
 spread <- function(D) {
   agb <- exp(-2.48 + b * log(D))
   c(dbh_cm = D,
-    rel_sd_pct = 100 * sd(agb) / mean(agb),
-    mean_over_median = mean(agb) / median(agb))
+    rel_sd_pct = 100 * stats::sd(agb) / mean(agb),
+    mean_over_median = mean(agb) / stats::median(agb))
 }
 round(t(sapply(c(10, 30, 60, 100), spread)), 3)
 ```
@@ -230,7 +230,7 @@ size:
 ```{r}
 set.seed(7)
 iters    <- c(100, 1000, 10000, 100000)
-converge <- sapply(iters, function(k) sd(replicate(200, mean(rnorm(k, 150, 18)))))
+converge <- sapply(iters, function(k) stats::sd(replicate(200, mean(stats::rnorm(k, 150, 18)))))
 round(rbind(iterations = iters, sd_of_result = converge), 4)
 ```
 
