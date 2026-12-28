@@ -1,25 +1,123 @@
-::: callout-note
-## Scope
+## Open Source Foundations
 
-Cut from fifteen sections to eight on 6 September 2026 and refocused on one
-question, what a geospatial object is and how well its position on the Earth is
-known. Three recently revised standards carry it, ISO 19125-1 on what a point, a
-line and a polygon are, ISO 19111:2019 on how coordinates are referenced, and
-ISO 19157 on how positional accuracy is stated.
+Every area in this book is computed by open source software built on *Simple
+Features*, a standard of the Open Geospatial Consortium issued as ISO 19125-1 in
+2004 [@herring2011sfa; @iso2004sfa]. The earlier package `sp` followed "how ESRI
+shapefiles are implemented" [@pebesma2015proposal], which left it with "a lack of
+discipline to register holes with their enclosing outer ring"
+[@pebesma2018sf, p. 439] and with a format that "supports only a very limited
+encoding of the CRS", the coordinate reference system [@pebesma2023sds, chap. 7].
+Late in 2015, Pebesma and four colleagues proposed to "develop an R package that
+implements simple features in R" [@pebesma2015proposal]. @tbl-milestones gives
+the milestones before and after that proposal, with the source to cite for each.
+The spatial packages among them pass their calculations to the open source
+libraries GDAL, GEOS, PROJ, S2 and liblwgeom
+[@gdal2026; @geos2023; @proj2026; @postgis2021]. This book could not have been
+written without the people who wrote and maintain all of them.
 
-The reader is the one the accepted proposal names. The main text is for graduate
-students in forestry, environmental science and remote sensing and for analysts
-arriving from a neighbouring field, and it assumes introductory statistics and no
-prior geographic information systems. Registry material sits in tinted
-verification tracks, and skipping every one of them still leaves a complete
-chapter.
+::: {#tbl-milestones}
+
+| 2001 to 2005 | 2009 | 2016 to 2018 | 2019 to 2022 | 2023 |
+|---|---|---|---|---|
+| PostGIS, ISO 19125-1, `gstat` kriging, `sp` classes | liblwgeom made an independent library | `sf` feature table, `lwgeom` geodetic measures, `stars` array | `gdalcubes` data cube, `terra` raster, sphere by default in `sf`, `sits` image cube | `rgdal`, `rgeos` and `maptools` retired |
+| @postgis2021; @iso2004sfa; @pebesma2004gstat; @pebesma2005sp | @postgis2021 | @pebesma2018sf; @pebesma2026lwgeom; @pebesma2023sds | @appel2019gdalcubes; @hijmans2026terra; @dunnington2026s2; @simoes2021sits | @rspatial2023evolution |
+
+Milestones of open source spatial software. ISO, International Organization for Standardization.
+
 :::
+
+The data cube in that table is "a four-dimensional array with dimensions x
+(longitude or easting), y (latitude or northing), time, and bands"
+[@appel2019gdalcubes, p. 3]. The function `sits::sits_regularize()` builds such
+cubes with `gdalcubes`, and `sits` classifies the image time series they hold
+[@simoes2021sits]. This book works mainly with `sf` tables, `terra` rasters and
+`sits` cubes.
+
+The demonstration starts from a shapefile, the county boundaries of North
+Carolina that ship with `sf` in the `shape` folder of the package. A shapefile is
+a set of files that share one name, with the geometry in `nc.shp`, the attributes
+in `nc.dbf` and the reference system in `nc.prj`.
 
 ```{r setup}
 library(sf)
 library(dplyr)
 library(lwgeom)
 ```
+
+```{r shapefile-files}
+shape_dir <- system.file("shape", package = "sf")
+list.files(shape_dir, pattern = "^nc\\.")
+```
+
+The function `sf::read_sf()` reads those files through GDAL and returns a simple
+feature table, "a data.frame (or tbl_df) with one or more geometry list-columns"
+[@pebesma2018sf, p. 440].
+
+```{r shapefile-read}
+nc   <- sf::read_sf(file.path(shape_dir, "nc.shp"))
+ashe <- nc[nc$NAME == "Ashe", c("NAME", "FIPS")]
+print(ashe)
+```
+
+The header of the printed table states the geometry type, the coordinate
+dimension, the bounding box and the coordinate reference system, here the North
+American Datum of 1927. The earlier package `sp` stored "spatial geometries
+separately from associated attribute data, matching by order", and it did
+"internally not distinguish between `POLYGON` and `MULTIPOLYGON`"
+[@pebesma2015proposal]. In the table above, each geometry is stored on the row of
+its attributes and carries its type. The files themselves were once read through
+`rgdal`, which the Comprehensive R Archive Network (CRAN) archived on 16 October
+2023 with `rgeos` and `maptools` [@rspatial2023evolution].
+
+For longitude and latitude, @pebesma2019global [p. 2] showed two cases in which
+`sf` assumed planar coordinates, where "warnings are emitted, but answers are
+plainly wrong". Since version 1.0-0 of June 2021, `sf` has measured such
+coordinates on the sphere by default, through the package `s2`
+[@pebesma2023sds, chap. 7; @dunnington2026s2].
+
+::: callout-note
+## Four Areas
+
+The same boundary has four areas, depending on the surface it is measured on. The
+code runs wherever `sf` and `lwgeom` are installed.
+
+```{r four-areas}
+ashe_wgs <- sf::st_transform(ashe, 4326)
+
+area_ha <- c(
+  sphere       = as.numeric(sf::st_area(ashe_wgs)),
+  ellipsoid    = as.numeric(lwgeom::st_geod_area(ashe_wgs)),
+  utm_plane    = as.numeric(sf::st_area(sf::st_transform(ashe_wgs, 32617))),
+  web_mercator = as.numeric(sf::st_area(sf::st_transform(ashe_wgs, 3857)))
+) / 1e4
+
+data.frame(
+  surface       = c("sphere", "ellipsoid", "UTM zone 17N plane", "Web Mercator plane"),
+  engine        = c("s2", "liblwgeom", "GDAL", "GDAL"),
+  area_ha       = round(area_ha, 1),
+  difference_ha = round(area_ha - area_ha["ellipsoid"], 1),
+  row.names     = NULL
+)
+```
+
+```{r four-areas-numbers, echo=FALSE}
+fmt_ha <- function(x) format(round(x, 1), big.mark = ",", nsmall = 1)
+d_area <- area_ha - area_ha["ellipsoid"]
+```
+
+On the ellipsoid, the county covers `r fmt_ha(area_ha["ellipsoid"])` hectares.
+The sphere gives `r fmt_ha(abs(d_area["sphere"]))` hectares less and the
+Universal Transverse Mercator (UTM) plane `r fmt_ha(abs(d_area["utm_plane"]))`
+less, while the Web Mercator plane gives `r fmt_ha(d_area["web_mercator"])` more,
+an excess of `r round(100 * d_area["web_mercator"] / area_ha["ellipsoid"], 1)`%.
+None of the four calls raises a warning.
+:::
+
+A credit sale depends on how many tonnes of carbon stood on which hectares at
+which date. Those hectares are computed with the objects above, and the sections
+below measure how far they change with the geometry, the reference system and the
+engine.
+
 ## Input Data
 
 The Smithsonian Conservation Biology Institute forest dynamics plot near Front
