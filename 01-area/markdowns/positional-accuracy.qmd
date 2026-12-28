@@ -69,6 +69,22 @@ its attributes and carries its type. The files themselves were once read through
 `rgdal`, which the Comprehensive R Archive Network (CRAN) archived on 16 October
 2023 with `rgeos` and `maptools` [@rspatial2023evolution].
 
+::: {#fig-ashe}
+
+```{r ashe-map}
+#| fig-width: 7
+#| fig-height: 3.4
+# Interactive map on the website, static map in the Word file
+tmap::tmap_mode(if (knitr::is_html_output()) "view" else "plot")
+
+tmap::tm_shape(nc) + tmap::tm_basemap(c("Esri.WorldImagery", "Esri.WorldTopoMap")) +
+    tmap::tm_borders(col = "white", lwd = 1, group = "Counties") +
+    tmap::tm_shape(ashe) + tmap::tm_polygons(fill = "#e31a1c", fill_alpha = 0.6, col = "white", lwd = 2, group = "Ashe County")
+```
+
+Ashe County, in red, among the counties of North Carolina. Basemap, Esri.
+:::
+
 For longitude and latitude, @pebesma2019global [p. 2] showed two cases in which
 `sf` assumed planar coordinates, where "warnings are emitted, but answers are
 plainly wrong". Since version 1.0-0 of June 2021, `sf` has measured such
@@ -111,6 +127,28 @@ Universal Transverse Mercator (UTM) plane `r fmt_ha(abs(d_area["utm_plane"]))`
 less, while the Web Mercator plane gives `r fmt_ha(d_area["web_mercator"])` more,
 an excess of `r round(100 * d_area["web_mercator"] / area_ha["ellipsoid"], 1)`%.
 None of the four calls raises a warning.
+
+::: {#fig-planes}
+
+```{r two-planes}
+#| fig-width: 5
+#| fig-height: 3.6
+# Each outline is moved to its own centroid, so both planes share one origin and one scale
+on_plane <- function(x, crs, name) {
+  g <- sf::st_geometry(sf::st_transform(x, crs))
+  sf::st_sf(plane = name, geometry = g - sf::st_coordinates(sf::st_centroid(g))[1, ])
+}
+planes <- rbind(on_plane(ashe_wgs, 32617, "UTM zone 17N"),
+                on_plane(ashe_wgs, 3857,  "Web Mercator"))
+
+tmap::tmap_mode("plot")
+tmap::tm_shape(planes) +
+    tmap::tm_borders(col = "plane", lwd = 2, col.scale = tmap::tm_scale_categorical(values = c("#1f78b4", "#e31a1c")),
+        col.legend = tmap::tm_legend("Plane"))
+```
+
+Ashe County on two planes at one scale. UTM, Universal Transverse Mercator.
+:::
 :::
 
 A credit sale depends on how many tonnes of carbon stood on which hectares at
@@ -186,6 +224,22 @@ data.frame(object   = c("plot centre", "access track", "plot boundary"),
            vertices = c(nrow(sf::st_coordinates(pt)), nrow(sf::st_coordinates(line)),
                         nrow(sf::st_coordinates(poly))))
 ```
+
+::: {#fig-shapes}
+
+```{r shapes-map}
+#| fig-width: 5
+#| fig-height: 5
+tmap::tmap_mode(if (knitr::is_html_output()) "view" else "plot")
+
+tmap::tm_shape(poly) + tmap::tm_basemap(c("Esri.WorldImagery", "Esri.WorldTopoMap")) +
+    tmap::tm_borders(col = "white", lwd = 2, group = "Polygon") +
+    tmap::tm_shape(line) + tmap::tm_lines(col = "#ffd92f", lwd = 2, group = "Line") +
+    tmap::tm_shape(pt) + tmap::tm_dots(fill = "#e31a1c", col = "white", size = 0.8, group = "Point")
+```
+
+An example point, line and polygon on the forest dynamics plot, in red, yellow and white. Basemap, Esri.
+:::
 
 Now the part that causes trouble, and it is the reason this section comes before
 the coordinate systems rather than after them.

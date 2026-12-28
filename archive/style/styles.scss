@@ -209,3 +209,8 @@ pre code {
   max-height: 150px !important;
   object-fit: cover !important;
 }
+
+/* Map credits are given in each figure caption */
+.leaflet-control-attribution {
+  display: none !important;
+}
