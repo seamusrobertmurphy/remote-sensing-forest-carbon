@@ -245,7 +245,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#study-data" id="toc-study-data" class="nav-link active" data-scroll-target="#study-data"><span class="header-section-number">1.1</span> Study Data</a></li>
+  <li><a href="#input-data" id="toc-input-data" class="nav-link active" data-scroll-target="#input-data"><span class="header-section-number">1.1</span> Input Data</a></li>
   <li><a href="#geometry-types" id="toc-geometry-types" class="nav-link" data-scroll-target="#geometry-types"><span class="header-section-number">1.2</span> Geometry Types</a></li>
   <li><a href="#area-measurement" id="toc-area-measurement" class="nav-link" data-scroll-target="#area-measurement"><span class="header-section-number">1.3</span> Area Measurement</a></li>
   <li><a href="#coordinate-reference-systems" id="toc-coordinate-reference-systems" class="nav-link" data-scroll-target="#coordinate-reference-systems"><span class="header-section-number">1.4</span> Coordinate Reference Systems</a></li>
@@ -299,8 +299,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(lwgeom)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<section id="study-data" class="level2" data-number="1.1">
-<h2 data-number="1.1" class="anchored" data-anchor-id="study-data"><span class="header-section-number">1.1</span> Study Data</h2>
+<section id="input-data" class="level2" data-number="1.1">
+<h2 data-number="1.1" class="anchored" data-anchor-id="input-data"><span class="header-section-number">1.1</span> Input Data</h2>
 <p>The Smithsonian Conservation Biology Institute forest dynamics plot near Front Royal, Virginia, is a 400 by 640 metre rectangle of oak and hickory forest in which every stem has been tagged, mapped and measured. Positions are recorded on a local grid in metres from one corner. The plot serves this chapter because its nominal area, 25.6 hectares, follows from those grid dimensions and is therefore known independently of any area computed from its coordinates.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>stems <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"../data/scbi_stems.csv"</span>) <span class="sc">|&gt;</span></span>

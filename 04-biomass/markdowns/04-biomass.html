@@ -307,7 +307,7 @@ window.Quarto = {
   </ul></li>
   <li><a href="#calibration-and-validation" id="toc-calibration-and-validation" class="nav-link" data-scroll-target="#calibration-and-validation"><span class="header-section-number">4.2</span> Calibration and Validation</a>
   <ul class="collapse">
-  <li><a href="#study-data" id="toc-study-data" class="nav-link" data-scroll-target="#study-data"><span class="header-section-number">4.2.1</span> Study Data</a></li>
+  <li><a href="#input-data" id="toc-input-data" class="nav-link" data-scroll-target="#input-data"><span class="header-section-number">4.2.1</span> Input Data</a></li>
   <li><a href="#in-sample-error" id="toc-in-sample-error" class="nav-link" data-scroll-target="#in-sample-error"><span class="header-section-number">4.2.2</span> In-Sample Error</a></li>
   <li><a href="#spatial-cross-validation" id="toc-spatial-cross-validation" class="nav-link" data-scroll-target="#spatial-cross-validation"><span class="header-section-number">4.2.3</span> Spatial Cross-Validation</a></li>
   <li><a href="#area-of-applicability" id="toc-area-of-applicability" class="nav-link" data-scroll-target="#area-of-applicability"><span class="header-section-number">4.2.4</span> Area of Applicability</a></li>
@@ -622,8 +622,8 @@ window.Quarto = {
 <span id="cb12-15"><a href="#cb12-15" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb12-16"><a href="#cb12-16" aria-hidden="true" tabindex="-1"></a>rmse <span class="ot">&lt;-</span> <span class="cf">function</span>(observed, predicted) <span class="fu">sqrt</span>(<span class="fu">mean</span>((observed <span class="sc">-</span> predicted)<span class="sc">^</span><span class="dv">2</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<section id="study-data" class="level3" data-number="4.2.1">
-<h3 data-number="4.2.1" class="anchored" data-anchor-id="study-data"><span class="header-section-number">4.2.1</span> Study Data</h3>
+<section id="input-data" class="level3" data-number="4.2.1">
+<h3 data-number="4.2.1" class="anchored" data-anchor-id="input-data"><span class="header-section-number">4.2.1</span> Input Data</h3>
 <p>The Smithsonian Conservation Biology Institute plot in Front Royal, Virginia, carries the census the plot design chapter sampled, and the United States Geological Survey flew lidar over the same ground for the VA_NShenandoah_1_2020 project. The flight ran on 9 and 10 December 2020, which the point cloud records in its own timestamps, and the forest is deciduous, so the laser met bare branches rather than leaves. The census nearest that flight was measured in 2018.</p>
 <p>Each of the census’s own 20 by 20 metre quadrats is a field plot here, because that is the support the crew worked at and the support the plot design chapter handed forward. For every quadrat the chapter has the basal area of the stems standing in it and five metrics summarising the laser returns above it.</p>
 <div class="cell">
