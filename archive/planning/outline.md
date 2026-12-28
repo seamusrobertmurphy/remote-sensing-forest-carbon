@@ -29,7 +29,7 @@ Cases. Both still to be built. The datum shifts above are computed for both site
 
 Exists. A full draft, 4,653 words in fifteen sections, to be cut to the nine above. The lwgeom gist.
 
-## 2. Field Measurement
+## 2. Mensuration
 
 Are the plots where the map says, and how do plot designs fare in a field audit?
 

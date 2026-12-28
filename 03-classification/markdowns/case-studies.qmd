@@ -317,4 +317,4 @@ low_in_unb <- round(100 * mean(low <= quantile(unb, 0.95)), 1)
 
 The dNBR rose steadily from one MTBS class to the next, so the two products agree on the order of severity. They overlap at the low end. Of the cells MTBS called low severity, `r low_in_unb`% had a dNBR no higher than the 95th percentile of the unburned to low class. That is the same weakness the Darkwoods fire results show in the reflectance section, where low severity was the class most often missed.
 
-MTBS is itself a classification of dNBR from Landsat, drawn by analysts, so this comparison checks one map against another. It shows agreement and not accuracy. Field plots at Soaproot Saddle, which the field measurement chapter uses, are the independent reference this case still needs.
+MTBS is itself a classification of dNBR from Landsat, drawn by analysts, so this comparison checks one map against another. It shows agreement and not accuracy. Field plots at Soaproot Saddle, which the mensuration chapter uses, are the independent reference this case still needs.

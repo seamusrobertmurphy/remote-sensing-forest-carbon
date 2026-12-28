@@ -5,7 +5,7 @@
 | | Chapter | Scope |
 |---|---|---|
 | 1 | [Area](01-area) | Boundaries and positional accuracy |
-| 2 | [Field Measurement](02-field-measurement) | Plot design, airborne lidar |
+| 2 | [Mensuration](02-field-measurement) | Plot design, airborne lidar |
 | 3 | [Classification](03-classification) | Reflectance and activity data |
 | 4 | [Biomass](04-biomass) | Allometry, calibration and validation |
 | 5 | [Emissions](05-emissions) | Baselines and emission factors |
