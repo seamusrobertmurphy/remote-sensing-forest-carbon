@@ -52,26 +52,85 @@ Carolina that ship with `sf` in the `shape` folder of the package. A shapefile i
 a set of files that share one name, with the geometry in `nc.shp`, the attributes
 in `nc.dbf` and the reference system in `nc.prj`.
 
+::: {.panel-tabset group="language"}
+
+#### R
+
 ```{r setup}
 library(sf)
 library(dplyr)
 library(lwgeom)
+
+# The Python tabs run in this R session through reticulate, on the Python found on the search path.
+# They show their code without output where reticulate or the packages in requirements.txt are missing.
+py_ready <- requireNamespace("reticulate", quietly = TRUE) && {
+  if (nzchar(Sys.which("python3"))) reticulate::use_python(Sys.which("python3"))
+  reticulate::py_module_available("geopandas")
+}
+knitr::opts_hooks$set(engine = function(options) {
+  if (options$engine == "python") options$eval <- py_ready
+  options
+})
 ```
+
+#### Python
+
+```{python setup-py}
+import os, re
+import numpy as np
+import pandas as pd
+import geopandas as gpd
+import shapely
+import pyproj
+import pyogrio
+```
+
+:::
+
+::: {.panel-tabset group="language"}
+
+#### R
 
 ```{r shapefile-files}
 shape_dir <- system.file("shape", package = "sf")
 list.files(shape_dir, pattern = "^nc\\.")
 ```
 
+#### Python
+
+```{python shapefile-files-py}
+# North Carolina county boundaries, copied from the shape folder of the R package sf
+# https://github.com/r-spatial/sf/tree/main/inst/shape
+shape_dir = "../data/nc"
+sorted(f for f in os.listdir(shape_dir) if f.startswith("nc."))
+```
+
+:::
+
 The function `sf::read_sf()` reads those files through GDAL and returns a simple
 feature table, "a data.frame (or tbl_df) with one or more geometry list-columns"
 [@pebesma2018sf, p. 440].
+
+::: {.panel-tabset group="language"}
+
+#### R
 
 ```{r shapefile-read}
 nc   <- sf::read_sf(file.path(shape_dir, "nc.shp"))
 ashe <- nc[nc$NAME == "Ashe", c("NAME", "FIPS")]
 print(ashe)
 ```
+
+#### Python
+
+```{python shapefile-read-py}
+nc   = gpd.read_file(os.path.join(shape_dir, "nc.shp"))
+ashe = nc.loc[nc["NAME"] == "Ashe", ["NAME", "FIPS", "geometry"]]
+print(ashe.geom_type.iloc[0], ashe.total_bounds, ashe.crs.name)
+print(ashe)
+```
+
+:::
 
 The header of the printed table states the geometry type, the coordinate
 dimension, the bounding box and the coordinate reference system, here the North
@@ -111,6 +170,10 @@ coordinates on the sphere by default, through the package `s2`
 The same boundary has four areas, depending on the surface it is measured on. The
 code runs wherever `sf` and `lwgeom` are installed.
 
+::: {.panel-tabset group="language"}
+
+#### R
+
 ```{r four-areas}
 ashe_wgs <- sf::st_transform(ashe, 4326)
 
@@ -129,6 +192,32 @@ data.frame(
   row.names     = NULL
 )
 ```
+
+#### Python
+
+```{python four-areas-py}
+ashe_wgs = ashe.to_crs(4326)
+outline  = ashe_wgs.geometry.iloc[0]
+
+sphere = pyproj.Geod(a=6371010, b=6371010)   # a sphere of the radius s2 uses
+wgs84  = pyproj.Geod(ellps="WGS84")          # the WGS 84 ellipsoid
+
+area_ha = pd.Series({
+    "sphere":       abs(sphere.geometry_area_perimeter(outline)[0]),
+    "ellipsoid":    abs(wgs84.geometry_area_perimeter(outline)[0]),
+    "utm_plane":    ashe_wgs.to_crs(32617).area.iloc[0],
+    "web_mercator": ashe_wgs.to_crs(3857).area.iloc[0],
+}) / 1e4
+
+print(pd.DataFrame({
+    "surface":       ["sphere", "ellipsoid", "UTM zone 17N plane", "Web Mercator plane"],
+    "engine":        ["PROJ", "PROJ", "GEOS", "GEOS"],
+    "area_ha":       area_ha.round(1).to_numpy(),
+    "difference_ha": (area_ha - area_ha["ellipsoid"]).round(1).to_numpy(),
+}).to_string(index=False))
+```
+
+:::
 
 ```{r four-areas-numbers}
 fmt_ha <- function(x) format(round(x, 1), big.mark = ",", nsmall = 1)
@@ -179,6 +268,10 @@ a local grid in metres from one corner. The plot serves this chapter because its
 nominal area, 25.6 hectares, follows from those grid dimensions and is therefore
 known independently of any area computed from its coordinates.
 
+::: {.panel-tabset group="language"}
+
+#### R
+
 ```{r first-look}
 stems <- utils::read.csv("../data/scbi_stems.csv") |>
   sf::st_as_sf(coords = c("lon", "lat"), crs = 4326)
@@ -186,6 +279,20 @@ stems <- utils::read.csv("../data/scbi_stems.csv") |>
 sf::st_crs(stems)$epsg
 sf::st_bbox(stems)
 ```
+
+#### Python
+
+```{python first-look-py}
+# Stems of the Smithsonian Conservation Biology Institute forest dynamics plot, 2008 census
+# https://github.com/SCBI-ForestGEO/SCBI-ForestGEO-Data
+raw   = pd.read_csv("../data/scbi_stems.csv")
+stems = gpd.GeoDataFrame(raw, geometry=gpd.points_from_xy(raw["lon"], raw["lat"]), crs=4326)
+
+print(stems.crs.to_epsg())
+print(stems.total_bounds)
+```
+
+:::
 ```{r plot-facts}
 raw <- utils::read.csv("../data/scbi_stems.csv")
 n_stems <- nrow(raw)
@@ -226,6 +333,10 @@ boundary is a polygon. So is a stratum, a harvest unit and a lake.
 That agreement is the *Simple Features* standard introduced at the opening of
 this chapter, and the `sf` functions that apply it begin with `st_`.
 
+::: {.panel-tabset group="language"}
+
+#### R
+
 ```{r geometry-types}
 pt   <- sf::st_sfc(sf::st_point(c(-78.144, 38.895)), crs = 4326)
 line <- sf::st_sfc(sf::st_linestring(rbind(c(-78.145, 38.894), c(-78.141, 38.899))),
@@ -238,6 +349,22 @@ data.frame(object   = c("plot centre", "access track", "plot boundary"),
            vertices = c(nrow(sf::st_coordinates(pt)), nrow(sf::st_coordinates(line)),
                         nrow(sf::st_coordinates(poly))))
 ```
+
+#### Python
+
+```{python geometry-types-py}
+pt   = shapely.Point(-78.144, 38.895)
+line = shapely.LineString([(-78.145, 38.894), (-78.141, 38.899)])
+poly = shapely.box(*stems.total_bounds)
+
+print(pd.DataFrame({
+    "object":   ["plot centre", "access track", "plot boundary"],
+    "type":     [g.geom_type for g in (pt, line, poly)],
+    "vertices": [shapely.get_num_coordinates(g) for g in (pt, line, poly)],
+}).to_string(index=False))
+```
+
+:::
 
 ::: {#fig-shapes}
 
@@ -275,6 +402,10 @@ The cost is measurable. Take two vertices on the same parallel, a hundred
 kilometres apart at 50 degrees north, and compare the edge Simple Features draws
 between them with the path a surveyor would actually walk.
 
+::: {.panel-tabset group="language"}
+
+#### R
+
 ```{r linear-interpolation}
 edge <- sf::st_sfc(sf::st_linestring(rbind(c(-126.0, 50), c(-124.6, 50))), crs = 4326)
 
@@ -287,6 +418,19 @@ c(simple_features_midpoint_lat = 50,
   great_circle_midpoint_lat    = round(mid[["Y"]], 5),
   divergence_metres            = round((mid[["Y"]] - 50) * 111320, 1))
 ```
+
+#### Python
+
+```{python linear-interpolation-py}
+# the midpoint of the great-circle path between the same two vertices
+mid_lon, mid_lat = sphere.npts(-126.0, 50, -124.6, 50, 1)[0]
+
+print({"simple_features_midpoint_lat": 50,
+       "great_circle_midpoint_lat":    round(mid_lat, 5),
+       "divergence_metres":            round((mid_lat - 50) * 111320, 1)})
+```
+
+:::
 
 ::: {#fig-edge}
 
@@ -323,6 +467,10 @@ you also say what the edges are.
 The plot claims `r claimed_ha` hectares. Measure it two ways and neither answer
 is that.
 
+::: {.panel-tabset group="language"}
+
+#### R
+
 ```{r area-two-ways}
 stems_utm <- sf::st_transform(stems, 32617)   # UTM zone 17N, metres
 
@@ -336,6 +484,26 @@ data.frame(
   pct_error     = round(100 * (c(bbox_ha, hull_ha) - claimed_ha) / claimed_ha, 1)
 )
 ```
+
+#### Python
+
+```{python area-two-ways-py}
+stems_utm = stems.to_crs(32617)   # UTM zone 17N, metres
+
+bbox_ha = shapely.box(*stems_utm.total_bounds).area / 1e4
+hull_ha = stems_utm.union_all().convex_hull.area / 1e4
+
+claimed_ha = 25.6
+measured   = np.array([bbox_ha, hull_ha])
+print(pd.DataFrame({
+    "geometry":      ["bounding box", "convex hull"],
+    "measured_ha":   measured.round(2),
+    "difference_ha": (measured - claimed_ha).round(2),
+    "pct_error":     (100 * (measured - claimed_ha) / claimed_ha).round(1),
+}).to_string(index=False))
+```
+
+:::
 
 ::: {#fig-outlines}
 
@@ -374,11 +542,27 @@ more air you pay for.
 Be exact about what has been demonstrated and what has not. The angle can be
 recovered from the data.
 
+::: {.panel-tabset group="language"}
+
+#### R
+
 ```{r rotation}
 rot_fit <- stats::lm(sf::st_coordinates(stems_utm)[, 1] ~ raw$gx + raw$gy)
 rot_deg <- abs(atan2(stats::coef(rot_fit)[3], stats::coef(rot_fit)[2]) * 180 / pi)
 round(rot_deg, 2)
 ```
+
+#### Python
+
+```{python rotation-py}
+known   = raw["gx"].notna() & raw["gy"].notna()
+design  = np.column_stack([np.ones(known.sum()), raw.loc[known, "gx"], raw.loc[known, "gy"]])
+rot_fit = np.linalg.lstsq(design, stems_utm.geometry.x[known].to_numpy(), rcond=None)[0]
+rot_deg = abs(np.degrees(np.arctan2(rot_fit[2], rot_fit[1])))
+print(round(float(rot_deg), 2))
+```
+
+:::
 That returns `r round(rot_deg, 2)` degrees, and it is not a finding. It is the
 constant `data/prepare-scbi-data.R` used to build the coordinates, recovered
 by fitting a line through its own output. The hull's shortfall of
@@ -418,6 +602,10 @@ from the Earth's centre, and that is what a satellite receiver actually solves
 before anything converts it. Errors enter at the junctions between these, not
 inside any one of them.
 
+::: {.panel-tabset group="language"}
+
+#### R
+
 ```{r crs-lookup}
 codes <- c(4326, 32617, 3005, 3157)
 data.frame(
@@ -427,6 +615,19 @@ data.frame(
     u <- sf::st_crs(x)$units_gdal; if (is.null(u)) NA_character_ else u }, character(1))
 )
 ```
+
+#### Python
+
+```{python crs-lookup-py}
+codes = [4326, 32617, 3005, 3157]
+print(pd.DataFrame({
+    "epsg":  codes,
+    "name":  [pyproj.CRS.from_epsg(c).name for c in codes],
+    "units": [pyproj.CRS.from_epsg(c).axis_info[0].unit_name for c in codes],
+}).to_string(index=False))
+```
+
+:::
 The date is the half almost every dataset omits, and it is not decoration. The
 ground moves. On the Pacific coast of North America the crust drifts one to two
 centimetres a year relative to the whole Earth, so a latitude and longitude
@@ -468,6 +669,10 @@ The practical test is one line. **If the operation has an accuracy figure
 attached it is a transformation, and you must record which one you used. If it
 does not, it is a conversion, and it is not your problem.**
 
+::: {.panel-tabset group="language"}
+
+#### R
+
 ```{r conversion-vs-transformation}
 # A hundred stems is enough, and st_distance needs by_element or it builds
 # a full n by n matrix, which on 38,000 points does not finish.
@@ -485,6 +690,31 @@ trans_max_m <- max(sf::st_distance(sample, sf::st_transform(nad83, 4326),
 round(c(conversion_roundtrip_m = as.numeric(conv_max_m),
         transformation_shift_m = as.numeric(trans_max_m)), 6)
 ```
+
+#### Python
+
+```{python conversion-vs-transformation-py}
+# A hundred stems is enough
+sample = stems.iloc[np.linspace(0, len(stems) - 1, 100).astype(int)]
+
+def max_shift_m(a, b):
+    """Largest geodesic distance in metres between matching points of two tables."""
+    return float(wgs84.inv(a.geometry.x.to_numpy(), a.geometry.y.to_numpy(),
+                           b.geometry.x.to_numpy(), b.geometry.y.to_numpy())[2].max())
+
+# A conversion. Same datum, new grid. Round-trip and see what is lost.
+back = sample.to_crs(32617).to_crs(4326)
+conv_max_m = max_shift_m(sample, back)
+
+# A transformation. Different datum. Coordinates move.
+nad83 = sample.to_crs(4269)                      # NAD83 geographic
+trans_max_m = max_shift_m(sample, nad83.to_crs(4326))
+
+print({"conversion_roundtrip_m": round(conv_max_m, 6),
+       "transformation_shift_m": round(trans_max_m, 6)})
+```
+
+:::
 
 ::: {#fig-sample}
 
@@ -531,6 +761,10 @@ So the error depends on where in the strip you are standing. Take one block of
 500 hectares and slide it from the central meridian out to the edge of the zone,
 measuring it each time both on the ellipsoid and on the projected grid.
 
+::: {.panel-tabset group="language"}
+
+#### R
+
 ```{r utm-sweep}
 square_500ha <- function(lon, lat, ha = 500) {
   d <- sqrt(ha * 1e4)
@@ -552,6 +786,36 @@ sweep <- lapply(c(-123, -124, -125, -126), function(lon) {
 
 sweep
 ```
+
+#### Python
+
+```{python utm-sweep-py}
+def square_500ha(lon, lat, ha=500):
+    d = np.sqrt(ha * 1e4)
+    dlat = d / 111320
+    dlon = d / (111320 * np.cos(np.radians(lat)))
+    return shapely.box(lon, lat, lon + dlon, lat + dlat)
+
+def geodesic_ha(p):
+    return abs(wgs84.geometry_area_perimeter(p)[0]) / 1e4
+
+def plane_ha(p, epsg):
+    return gpd.GeoSeries([p], crs=4326).to_crs(epsg).area.iloc[0] / 1e4
+
+rows = []
+for lon in (-123, -124, -125, -126):
+    p = square_500ha(lon, 49.5)
+    g = geodesic_ha(p)
+    u = plane_ha(p, 32610)
+    rows.append({"deg_from_central_meridian": abs(lon + 123),
+                 "geodesic_ha": round(g, 3), "utm_ha": round(u, 3),
+                 "error_ha": round(u - g, 3), "error_pct": round(100 * (u - g) / g, 3)})
+
+sweep = pd.DataFrame(rows)
+print(sweep.to_string(index=False))
+```
+
+:::
 
 ::: {#fig-sweep}
 
@@ -599,6 +863,10 @@ A block straddling the boundary between two Universal Transverse Mercator zones
 is often expected to measure differently in each. It does not, and the reason
 identifies what the choice of projection actually costs.
 
+::: {.panel-tabset group="language"}
+
+#### R
+
 ```{r zone-straddle}
 p <- square_500ha(-126.02, 49.5)
 z9  <- as.numeric(sf::st_area(sf::st_transform(p, 32609))) / 1e4
@@ -611,6 +879,24 @@ data.frame(basis = c("geodesic on the ellipsoid", "UTM zone 9N",
            ha = round(c(geo, z9, z10, alb), 3),
            error_ha = round(c(0, z9, z10, alb) - c(0, geo, geo, geo), 3))
 ```
+
+#### Python
+
+```{python zone-straddle-py}
+p   = square_500ha(-126.02, 49.5)
+z9  = plane_ha(p, 32609)
+z10 = plane_ha(p, 32610)
+alb = plane_ha(p, 3005)
+geo = geodesic_ha(p)
+
+print(pd.DataFrame({
+    "basis":    ["geodesic on the ellipsoid", "UTM zone 9N", "UTM zone 10N", "BC Albers, equal area"],
+    "ha":       np.round([geo, z9, z10, alb], 3),
+    "error_ha": np.round([0, z9 - geo, z10 - geo, alb - geo], 3) + 0.0,
+}).to_string(index=False))
+```
+
+:::
 
 ::: {#fig-straddle}
 
@@ -655,6 +941,10 @@ accuracy inside the definition. Do not take that on trust. Print what your own
 machine returns, because the answer changes between library versions and that is
 itself the point.
 
+::: {.panel-tabset group="language"}
+
+#### R
+
 ```{r ensemble}
 wkt <- sf::st_crs(4326)$wkt
 members <- gsub('MEMBER\\["|"$', "",
@@ -666,6 +956,21 @@ members
 accuracy
 sf::sf_extSoftVersion()[c("GEOS", "GDAL", "proj.4")]
 ```
+
+#### Python
+
+```{python ensemble-py}
+wkt = pyproj.CRS.from_epsg(4326).to_wkt()
+members  = re.findall(r'MEMBER\["([^"]+)"', wkt)
+accuracy = re.search(r"ENSEMBLEACCURACY\[[0-9.]+\]", wkt).group()
+
+print(len(members))
+print(members)
+print(accuracy)
+print({"GEOS": shapely.geos_version_string, "GDAL": pyogrio.__gdal_version_string__, "PROJ": pyproj.proj_version_str})
+```
+
+:::
 ```{r ensemble-numbers}
 n_mem <- length(members)
 proj_v <- unname(sf::sf_extSoftVersion()["proj.4"])
@@ -722,9 +1027,21 @@ the data is in now and nothing about where it has been.
 Two analysts measure the same polygon and get different areas. Neither has made a
 mistake, and this is not a rare event.
 
+::: {.panel-tabset group="language"}
+
+#### R
+
 ```{r versions}
 sf::sf_extSoftVersion()[c("GEOS", "GDAL", "proj.4")]
 ```
+
+#### Python
+
+```{python versions-py}
+print({"GEOS": shapely.geos_version_string, "GDAL": pyogrio.__gdal_version_string__, "PROJ": pyproj.proj_version_str})
+```
+
+:::
 
 Almost every geographic information system in use, commercial or free, sits on
 the same three open source libraries. GEOS does the geometry, meaning
@@ -799,6 +1116,10 @@ criteria rather than in an email as requests.
 
 Everything above reduces to three rules. Geometry is computed on the globe, measurements are made on the ellipsoid and maps are drawn on the plane.
 
+::: {.panel-tabset group="language"}
+
+#### R
+
 ```{r three-surfaces}
 hull <- sf::st_convex_hull(sf::st_union(stems))
 
@@ -810,6 +1131,22 @@ data.frame(surface = c("sphere, radius 6371010 m", "ellipsoid, geodesic",
                        "plane, UTM zone 17N"),
            area_ha = round(c(sphere, ellips, hull_ha), 4))
 ```
+
+#### Python
+
+```{python three-surfaces-py}
+hull = stems.union_all().convex_hull
+
+sphere_ha = abs(sphere.geometry_area_perimeter(hull)[0]) / 1e4
+ellips_ha = abs(wgs84.geometry_area_perimeter(hull)[0]) / 1e4
+
+print(pd.DataFrame({
+    "surface": ["sphere, radius 6371010 m", "ellipsoid, geodesic", "plane, UTM zone 17N"],
+    "area_ha": np.round([sphere_ha, ellips_ha, hull_ha], 4),
+}).to_string(index=False))
+```
+
+:::
 
 ::: {#fig-hull}
 

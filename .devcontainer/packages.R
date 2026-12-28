@@ -4,6 +4,7 @@ if (identical(unname(getOption("repos")["CRAN"]), "@CRAN@")) options(repos = c(C
 # Every chapter renders from the committed data with these
 core <- c(
   "knitr", "rmarkdown", "quarto", "flextable",             # book build and tables
+  "reticulate",                                            # runs the Python tabs beside the R tabs
   "sf", "s2", "lwgeom", "terra", "stars",                  # vector, sphere, ellipsoid, raster and array
   "tmap", "leaflet", "ggplot2", "dplyr",                   # maps, graphics and data frames
   "spatstat.geom", "lidR", "RCSF", "ForestTools",          # stem patterns and airborne laser
