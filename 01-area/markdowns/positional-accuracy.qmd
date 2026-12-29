@@ -83,6 +83,7 @@ import geopandas as gpd
 import shapely
 import pyproj
 import pyogrio
+import matplotlib.pyplot as plt
 ```
 
 :::
@@ -233,6 +234,10 @@ None of the four calls raises a warning.
 
 ::: {#fig-planes}
 
+::: {.panel-tabset group="language"}
+
+#### R
+
 ```{r two-planes}
 #| fig-width: 5
 #| fig-height: 3.6
@@ -249,6 +254,28 @@ tmap::tm_shape(planes) +
     tmap::tm_borders(col = "plane", lwd = 2, col.scale = tmap::tm_scale_categorical(values = c("#1f78b4", "#e31a1c")),
         col.legend = tmap::tm_legend("Plane"))
 ```
+
+#### Python
+
+```{python two-planes-py}
+#| fig-width: 5
+#| fig-height: 3.6
+# Each outline is moved to its own centroid, so both planes share one origin and one scale
+def on_plane(x, crs):
+    g = x.to_crs(crs).geometry
+    centre = g.centroid.iloc[0]
+    return g.translate(-centre.x, -centre.y)
+
+fig, ax = plt.subplots(figsize=(5, 3.6), layout="constrained")
+ax = on_plane(ashe_wgs, 32617).boundary.plot(ax=ax, color="#1f78b4", linewidth=2, label="UTM zone 17N")
+ax = on_plane(ashe_wgs, 3857).boundary.plot(ax=ax, color="#e31a1c", linewidth=2, label="Web Mercator")
+ax.set_aspect("equal")
+ax.set_axis_off()
+legend = fig.legend(title="Plane", loc="outside right center", frameon=False)
+plt.show()
+```
+
+:::
 
 Ashe County on two planes at one scale. UTM, Universal Transverse Mercator.
 :::
@@ -507,6 +534,10 @@ print(pd.DataFrame({
 
 ::: {#fig-outlines}
 
+::: {.panel-tabset group="language"}
+
+#### R
+
 ```{r outline-map}
 #| fig-width: 5
 #| fig-height: 6
@@ -520,6 +551,26 @@ tmap::tm_shape(stems_utm) + tmap::tm_dots(fill = "grey60", size = 0.02) +
         col.scale = tmap::tm_scale_categorical(values = c("#1f78b4", "#e31a1c")), col.legend = tmap::tm_legend("Outline")) +
     tmap::tm_scalebar()
 ```
+
+#### Python
+
+```{python outline-map-py}
+#| fig-width: 5
+#| fig-height: 6
+bbox_outline = gpd.GeoSeries([shapely.box(*stems_utm.total_bounds)], crs=32617).boundary
+hull_outline = gpd.GeoSeries([stems_utm.union_all().convex_hull], crs=32617).boundary
+
+fig, ax = plt.subplots(figsize=(5, 6), layout="constrained")
+ax = stems_utm.plot(ax=ax, color="0.6", markersize=0.2)
+ax = bbox_outline.plot(ax=ax, color="#1f78b4", linewidth=2, label="bounding box")
+ax = hull_outline.plot(ax=ax, color="#e31a1c", linewidth=2, label="convex hull")
+ax.set_aspect("equal")
+ax.set_axis_off()
+legend = fig.legend(title="Outline", loc="outside right center", frameon=False)
+plt.show()
+```
+
+:::
 
 Bounding box and convex hull of the stems on the UTM zone 17N plane. UTM, Universal Transverse Mercator.
 :::
