@@ -224,26 +224,38 @@ pre code {
   display: none !important;
 }
 
-/* Tables sit left and fit their content. A wide table scrolls inside its own box. */
+/* Every table fills the text column. Columns size to their content, so short text takes a narrow column.
+   Three thin grey rules mark the top, the header and the bottom. */
+$table-font-size: 10px;
+$table-rule: 1px solid #bdbdbd;
+
 main table.table {
-  width: auto;
+  width: 100% !important;
+  table-layout: auto;
   margin-left: 0;
   margin-right: auto;
   text-align: left;
-  font-size: 9pt;
-  border-top: 1.5pt solid #666666;
-  border-bottom: 1.5pt solid #666666;
+  font-size: $table-font-size;
+  line-height: 1.35;
+  border-top: $table-rule;
+  border-bottom: $table-rule;
 }
 
 main table.table th,
 main table.table td {
-  padding: 2pt 5pt;
+  padding: 3pt 8pt 3pt 5pt;
   border-bottom-width: 0;
+  vertical-align: top;
 }
 
 main table.table thead th {
-  border-bottom: 1.5pt solid #666666;
+  border-bottom: $table-rule;
   font-weight: 400;
+}
+
+/* Package and function names inside a table are set at the size of the table text */
+main table.table code {
+  font-size: 1em;
 }
 
 /* A table caption sits left, above its table */
@@ -253,10 +265,8 @@ main figure.quarto-float-tbl figcaption.quarto-float-caption-top {
   text-align: left;
 }
 
-.tabwid {
+/* A table printed by a code chunk is drawn by flextable inside an isolated box that this file cannot reach.
+   Its size, spacing and width are set to match in archive/style/_tables.qmd. */
+.flextable-shadow-host {
   overflow-x: auto;
-}
-
-.tabwid table span {
-  font-family: inherit !important;
 }

@@ -15,12 +15,15 @@ libraries GDAL, GEOS, PROJ, S2 and liblwgeom
 [@gdal2026; @geos2023; @proj2026; @postgis2021]. This book could not have been
 written without the people who wrote and maintain all of them.
 
-::: {#tbl-milestones}
+::: {#tbl-milestones tbl-colwidths="[18,42,40]"}
 
-| 2001 to 2005 | 2009 | 2016 to 2018 | 2019 to 2022 | 2023 |
-|---|---|---|---|---|
-| PostGIS, ISO 19125-1, `gstat` kriging, `sp` classes | liblwgeom made an independent library | `sf` feature table, `lwgeom` geodetic measures, `stars` array | `gdalcubes` data cube, `terra` raster, sphere by default in `sf`, `sits` image cube | `rgdal`, `rgeos` and `maptools` retired |
-| @postgis2021; @iso2004sfa; @pebesma2004gstat; @pebesma2005sp | @postgis2021 | @pebesma2018sf; @pebesma2026lwgeom; @pebesma2023sds | @appel2019gdalcubes; @hijmans2026terra; @dunnington2026s2; @simoes2021sits | @rspatial2023evolution |
+| Period | Milestones | Source |
+|:---|:---|:---|
+| 2001 to 2005 | PostGIS, ISO 19125-1, `gstat` kriging, `sp` classes | @postgis2021; @iso2004sfa; @pebesma2004gstat; @pebesma2005sp |
+| 2009 | liblwgeom made an independent library | @postgis2021 |
+| 2016 to 2018 | `sf` feature table, `lwgeom` geodetic measures, `stars` array | @pebesma2018sf; @pebesma2026lwgeom; @pebesma2023sds |
+| 2019 to 2022 | `gdalcubes` data cube, `terra` raster, sphere by default in `sf`, `sits` image cube | @appel2019gdalcubes; @hijmans2026terra; @dunnington2026s2; @simoes2021sits |
+| 2023 | `rgdal`, `rgeos` and `maptools` retired | @rspatial2023evolution |
 
 Milestones of open source spatial software. ISO, International Organization for Standardization.
 
@@ -36,7 +39,7 @@ cubes with `gdalcubes`, and `sits` classifies the image time series they hold
 ::: {#tbl-packages}
 
 | Step | Package | Object | Source |
-|---|---|---|---|
+|:---|:---|:---|:---|
 | Boundaries and area | `sf`, `s2`, `lwgeom` | `sf` table | @pebesma2018sf; @dunnington2026s2; @pebesma2026lwgeom |
 | Stem patterns | `spatstat` | `ppp` point pattern | @baddeley2015spatstat |
 | Image cubes | `gdalcubes`, `sits`, `stars` | regular cube, `stars` array | @appel2019gdalcubes; @simoes2021sits; @pebesma2023sds |

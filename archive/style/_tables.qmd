@@ -11,12 +11,21 @@ book_table <- function(x, ...) {
     side <- ifelse(grepl(":$", rows[[2]]), "right", "left")
     ft <- flextable::set_header_labels(flextable::flextable(body), values = stats::setNames(as.list(rows[[1]]), names(body)))
     ft <- flextable::align(flextable::align(ft, j = which(side == "right"), align = "right", part = "all"), j = which(side == "left"), align = "left", part = "all")
-    # The table stays in the page, not in flextable's isolated box, so the book stylesheet reaches it
-    ft <- flextable::set_table_properties(ft, layout = "autofit", align = "left", opts_html = list(extra_class = "no-shadow-dom"))
+    # On the website flextable moves each table into an isolated box that the book stylesheet cannot reach,
+    # so the size, spacing, thin rules and full width set for tables in archive/style/styles.scss are repeated here
+    web <- paste(".tabwid table{width:100% !important;font-size:10px;}",
+                 ".tabwid table span{font-family:inherit !important;font-size:inherit !important;}",
+                 ".tabwid table p{line-height:1.35 !important;padding:3pt 8pt 3pt 5pt !important;}",
+                 ".tabwid table th,.tabwid table td{vertical-align:top !important;border-width:0 !important;}",
+                 ".tabwid table thead tr:first-child th{border-top:1px solid #bdbdbd !important;}",
+                 ".tabwid table thead tr:last-child th{border-bottom:1px solid #bdbdbd !important;}",
+                 ".tabwid table tbody tr:last-child td{border-bottom:1px solid #bdbdbd !important;}")
+    ft <- flextable::set_table_properties(ft, layout = "autofit", align = "left", opts_html = list(extra_css = web))
     out <- knitr::knit_print(ft, ...)
     caption <- sub("^Table: ", "", grep("^Table: ", k, value = TRUE))
     if (length(caption)) out <- knitr::asis_output(paste0("\n\n::: {.table-caption custom-style=\"Table Caption\"}\n", caption[1], "\n:::\n\n", out), meta = attr(out, "knit_meta"))
     out
 }
-knitr::opts_chunk$set(render = function(x, ...) if (inherits(x, "knitr_kable") || is.data.frame(x)) book_table(x, ...) else knitr::knit_print(x, ...))
+# On the website a table prints as plain console output, as in Spatial Data Science. The Word file keeps the drawn table.
+knitr::opts_chunk$set(render = function(x, ...) if (!knitr::is_html_output() && (inherits(x, "knitr_kable") || is.data.frame(x))) book_table(x, ...) else knitr::knit_print(x, ...))
 ```

@@ -50,16 +50,18 @@ execute:
   freeze: auto
 
 format:
+  # The website takes the format settings of Spatial Data Science, https://github.com/edzer/sdsr/blob/main/_quarto.yml
   html:
     toc: true
     toc-depth: 3
-    theme:
-      - default
-      - archive/style/styles.scss
+    number-depth: 2
+    theme: cosmo
     code-overflow: wrap
-    code-fold: true
+    code-fold: true      # the one setting kept from before, Spatial Data Science shows its code unfolded
     code-summary: "Code"
-    df-print: kable
+    code-tools: true
+    code-link: true
+    df-print: default
     tbl-colwidths: false
   docx:
     toc: true
@@ -74,6 +76,6 @@ knitr:
   opts_chunk:
     collapse: false    # console output prints below the folded code, so it shows without a click
     results: hold      # one code panel per chunk, with all of its output after it
-    comment: "#>"
+    comment: "#"
     dev: "png"
     dpi: 300
