@@ -32,7 +32,10 @@ table(eq$allometry_specificity)
 
 ```{r}
 knitr::kable(utils::head(eq[, c("equation_taxa", "equation_allometry",
-                         "dbh_min_cm", "dbh_max_cm", "sample_size")], 5))
+                         "dbh_min_cm", "dbh_max_cm", "sample_size")], 5),
+             # an html table on the website, so the * and ^ of each equation print as written
+             format = if (knitr::is_html_output()) "html" else "pipe",
+             table.attr = 'class="table"')
 ```
 
 Four questions decide it. Does the equation match the taxon, at species or at least genus level? Was it fitted in a comparable environment, since the same species allocates biomass differently in a dense stand than an open one? How many trees was it fitted on? Over what diameter range was it fitted? That fourth question is the one most often neglected.

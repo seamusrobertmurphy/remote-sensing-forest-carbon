@@ -17,9 +17,6 @@ project:
 
 book:
   title: "Remote Sensing of Forest Carbon Accounting"
-  author:
-    - name: Murphy, S
-      orcid: 0000-0002-1792-0351
   date: last-modified
   chapters:
     - index.qmd
