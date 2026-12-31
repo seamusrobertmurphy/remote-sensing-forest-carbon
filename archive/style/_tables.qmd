@@ -26,6 +26,11 @@ book_table <- function(x, ...) {
     if (length(caption)) out <- knitr::asis_output(paste0("\n\n::: {.table-caption custom-style=\"Table Caption\"}\n", caption[1], "\n:::\n\n", out), meta = attr(out, "knit_meta"))
     out
 }
-# On the website a table prints as plain console output, as in Spatial Data Science. The Word file keeps the drawn table.
-knitr::opts_chunk$set(render = function(x, ...) if (!knitr::is_html_output() && (inherits(x, "knitr_kable") || is.data.frame(x))) book_table(x, ...) else knitr::knit_print(x, ...))
+# On the website a data frame is drawn as a page table by knitr::kable, which archive/style/tables.scss styles.
+# An sf table keeps its console print, with its header. The Word file keeps the drawn flextable.
+knitr::opts_chunk$set(render = function(x, ...) {
+    if (!knitr::is_html_output() && (inherits(x, "knitr_kable") || is.data.frame(x))) return(book_table(x, ...))
+    if (knitr::is_html_output() && is.data.frame(x) && !inherits(x, "sf")) return(knitr::knit_print(knitr::kable(x), ...))
+    knitr::knit_print(x, ...)
+})
 ```

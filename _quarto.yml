@@ -55,7 +55,7 @@ format:
     toc: true
     toc-depth: 3
     number-depth: 2
-    theme: cosmo
+    theme: [cosmo, archive/style/tables.scss]   # the book table style is laid over the theme
     code-overflow: wrap
     code-fold: true      # the one setting kept from before, Spatial Data Science shows its code unfolded
     code-summary: "Code"

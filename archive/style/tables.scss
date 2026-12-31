@@ -1,0 +1,44 @@
+/*-- scss:defaults --*/
+// Book table style for the website. Table text is 14 pixels against 17 for the body.
+$table-font-size: 14px !default;
+$table-rule: 1px solid #bdbdbd !default;
+
+/*-- scss:rules --*/
+// Every table fills the text column and is set left, with left aligned cells.
+// Three thin grey rules mark the top, the header and the bottom.
+main table.table {
+  width: 100% !important;
+  table-layout: auto;
+  margin-left: 0;
+  margin-right: auto;
+  font-size: $table-font-size;
+  line-height: 1.35;
+  border-top: $table-rule;
+  border-bottom: $table-rule;
+  --bs-table-striped-bg: transparent;
+  --bs-table-hover-bg: transparent;
+}
+
+main table.table th,
+main table.table td {
+  padding: 3pt 8pt 3pt 0;
+  border-width: 0;
+  vertical-align: top;
+  text-align: left !important;
+}
+
+main table.table thead th {
+  border-bottom: $table-rule;
+  font-weight: 600;
+}
+
+// Package and function names inside a table are set just under the size of the table text
+main table.table code {
+  font-size: 0.9em;
+}
+
+// A table caption sits left, above its table
+main caption,
+main figcaption.quarto-float-tbl {
+  text-align: left !important;
+}
