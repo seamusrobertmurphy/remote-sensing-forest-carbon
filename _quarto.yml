@@ -1,5 +1,6 @@
 project:
   type: book
+  post-render: python3 single-html.py   # joins the pages into one HTML file beside the Word file
   render:
     - index.qmd
     - 01-area/markdowns/01-area.qmd

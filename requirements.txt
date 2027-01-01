@@ -6,3 +6,6 @@ pyogrio
 pandas
 numpy
 matplotlib
+# Packages single-html.py calls
+beautifulsoup4
+pillow

@@ -42,3 +42,18 @@ main caption,
 main figcaption.quarto-float-tbl {
   text-align: left !important;
 }
+
+// Code panels and the console text they print, 12 pixels against 17 for the body
+main div.sourceCode pre,
+main div.sourceCode pre code,
+main pre,
+main pre code {
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+// Package and function names inside a sentence
+main p code,
+main li code {
+  font-size: 0.8em;
+}

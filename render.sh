@@ -1,5 +1,5 @@
 #!/bin/sh
-# Render the whole book to _book/, then each chapter to a Word file at the top of its folder.
+# Render the whole book to _book/, as website pages, one Word file and one HTML file, then each chapter to a Word file at the top of its folder.
 set -e
 cd "$(dirname "$0")"
 # The freeze cache checks only each chapter's main file, so it misses edits to the

@@ -26,34 +26,10 @@ and maintain that software.
 ::: {#fig-stack}
 
 ```{r software-stack}
+#| echo: false
 #| fig-width: 13
 #| fig-height: 9.8
 #| dev: ragg_png
-# Copies of GDAL on the machine that built this book, read once from the programs that use them
-copies_file <- "../data/gdal_copies.csv"
-if (!file.exists(copies_file)) {
-  gdal_of <- function(lib) {
-    l <- system2("ldd", lib, stdout = TRUE)
-    p <- sub(".*=> (\\S+).*", "\\1", grep("libgdal\\.so", l, value = TRUE)[1])
-    sub("^libgdal\\.so\\.[0-9]+\\.", "", basename(normalizePath(p)))
-  }
-  py <- "import rasterio, pyogrio, json; print(json.dumps([rasterio.__gdal_version__, pyogrio.__gdal_version_string__]))"
-  gdal_py <- jsonlite::fromJSON(utils::tail(system2("python3", c("-P", "-c", shQuote(py)), stdout = TRUE), 1))
-  utils::write.csv(data.frame(
-    program = c("R", "QGIS", "PDAL", "Rasterio", "pyogrio"),
-    held    = c("for", "for", "for", "inside", "inside"),
-    gdal    = c(sf::sf_extSoftVersion()[["GDAL"]], gdal_of(Sys.glob("/usr/lib/libqgis_core.so.*")[1]),
-                gdal_of("/usr/lib/libpdalcpp.so.16"), gdal_py)),
-    copies_file, row.names = FALSE)
-}
-copies <- utils::read.csv(copies_file, colClasses = "character")
-v      <- unique(copies$gdal[order(numeric_version(copies$gdal))])
-part   <- vapply(v, function(g) paste(g, copies$held[copies$gdal == g][1],
-                                      paste(copies$program[copies$gdal == g], collapse = " and ")), "")
-gdal_note <- sprintf("This machine holds %s copies of GDAL, %s and %s.",
-                     c("one", "two", "three", "four", "five")[length(v)],
-                     paste(utils::head(part, -1), collapse = ", "), utils::tail(part, 1))
-
 # Columns, left to right.
 col <- list(desktop = c(3.3, 7.5), r = c(7.9, 14.1), python = c(14.5, 20.7), browser = c(21.1, 26.5))
 # Rows, bottom to top.
@@ -86,7 +62,7 @@ boxes <- rbind(
   # Does the work on this machine.
   band(c("S2", "GEOS", "PROJ", "GDAL", "liblwgeom", "PDAL"), "local", seq(4.9, 19.1, length.out = 6), 2.2, 2.1),
   # Does the work on a server.
-  band(c("Earth Engine", "STAC catalogues", "openEO"), c("server", "server", "absent"), c(11.0, 17.6, 23.8), 3.8, 10.25),
+  band(c("Earth Engine", "STAC catalogues", "openEO"), c("server", "server", "server"), c(11.0, 17.6, 23.8), 3.8, 10.25),
   # R.
   chips(c("s2", "lwgeom"), "local", col$r, y_wrap),
   chips(c("sf", "terra", "stars", "gdalcubes"), "local", col$r, y_data),
@@ -98,27 +74,26 @@ boxes <- rbind(
   chips(c("scikit-learn", "PyTorch"), "general", col$python, y_run),
   chips(c("earthengine-api", "pystac-client"), "server", col$python, y_ask),
   # Desktop programs stand on the libraries and hold all three rows.
-  tall(c("QGIS", "ArcGIS", "Collect\nEarth"), c("local", "absent", "absent"), col$desktop, y_wrap - 0.475, y_run + 0.475),
+  tall(c("QGIS", "ArcGIS", "Collect\nEarth"), c("local", "local", "local"), col$desktop, y_wrap - 0.475, y_run + 0.475),
   # Browser tools hang from the servers.
-  tall(c("Code\nEditor,\nJavaScript", "Collect\nEarth\nOnline", "SEPAL"), c("server", "absent", "absent"),
+  tall(c("Code\nEditor,\nJavaScript", "Collect\nEarth\nOnline", "SEPAL"), c("server", "server", "server"),
        col$browser, y_data - 0.475, y_ask + 0.475))
 
-kinds  <- c("local", "server", "general", "absent")
+kinds  <- c("local", "server", "general")
 labs   <- c("Works with the libraries on this machine", "Sends the work to a server",
-            "General package, not spatial", "Not used on this machine yet")
-border <- c(local = "#257de0", server = "#f47230", general = "#8c8c8c", absent = "#8c8c8c")
-tint   <- c(local = "#dbe9fb", server = "#fde4d7", general = "#eeeeee", absent = "#ffffff")
-dash   <- c(local = "solid", server = "solid", general = "solid", absent = "32")
+            "General package, not spatial")
+border <- c(local = "#257de0", server = "#f47230", general = "#8c8c8c")
+tint   <- c(local = "#dbe9fb", server = "#fde4d7", general = "#eeeeee")
 boxes$kind <- factor(boxes$kind, levels = kinds)
 
 panels <- data.frame(xmin = vapply(col, `[`, 1, 1), xmax = vapply(col, `[`, 1, 2), ymin = 3.3, ymax = 9.45)
 bands  <- data.frame(xmin = c(col$desktop[1], col$r[1]), xmax = c(col$python[2], col$browser[2]),
-                     ymin = c(0.55, 9.6), ymax = c(3.15, 11.35),
+                     ymin = c(1.4, 9.6), ymax = c(3.15, 11.35),
                      fill = c("#f2f7fe", "#fef5ef"), line = c("#9cc3f1", "#f9c1a3"))
 heads <- data.frame(x = vapply(col, mean, 1), label = c("Desktop programs", "R", "Python", "Browser"),
                     sub = c("point and click", "code", "code", "nothing to install"))
 rows <- data.frame(
-  y = c(1.85, y_wrap, y_data, y_run, y_ask, 10.5),
+  y = c(2.25, y_wrap, y_data, y_run, y_ask, 10.5),
   label = c("Does the work\non this machine", "Passes the call\nto a library", "Holds the data",
             "Runs the analysis", "Asks a server", "Does the work\non a server"))
 
@@ -129,11 +104,9 @@ p <- ggplot2::ggplot() +
                      ggplot2::aes(xmin = xmin, xmax = xmax, ymin = ymin, ymax = ymax)) +
   ggplot2::annotate("text", x = col$desktop[1] + 0.25, y = 2.88, hjust = 0, size = 3.2, colour = "#4d4d4d",
                     label = "Shared libraries, written in C and C++") +
-  ggplot2::annotate("text", x = col$desktop[1] + 0.25, y = 0.98, hjust = 0, size = 3.2, colour = "#191919",
-                    label = gdal_note) +
   ggplot2::annotate("text", x = col$r[1] + 0.25, y = 11.08, hjust = 0, size = 3.2, colour = "#4d4d4d",
                     label = "Servers on the internet") +
-  ggplot2::annotate("text", x = mean(col$browser), y = 1.85, size = 3.2, colour = "#4d4d4d", lineheight = 0.95,
+  ggplot2::annotate("text", x = mean(col$browser), y = 2.25, size = 3.2, colour = "#4d4d4d", lineheight = 0.95,
                     label = "Nothing is installed\non this machine") +
   ggplot2::annotate("text", x = mean(col$desktop), y = 7.85, size = 3.0, colour = "#4d4d4d", lineheight = 0.95,
                     label = "One program does\nall three rows") +
@@ -141,7 +114,7 @@ p <- ggplot2::ggplot() +
                     label = "Runs in a browser") +
   ggplot2::geom_rect(data = boxes, linewidth = 0.75,
                      ggplot2::aes(xmin = xmin, xmax = xmax, ymin = ymin, ymax = ymax,
-                                  fill = kind, colour = kind, linetype = kind)) +
+                                  fill = kind, colour = kind)) +
   ggplot2::geom_text(data = boxes, colour = "#191919", lineheight = 0.92, size = boxes$size,
                      ggplot2::aes(x = (xmin + xmax) / 2, y = (ymin + ymax) / 2, label = label)) +
   ggplot2::geom_text(data = heads, size = 5, colour = "#191919", ggplot2::aes(x = x, y = 12.25, label = label)) +
@@ -150,9 +123,8 @@ p <- ggplot2::ggplot() +
                      ggplot2::aes(x = 0.15, y = y, label = label)) +
   ggplot2::scale_fill_manual(values = tint, breaks = kinds, labels = labs, name = NULL, drop = FALSE) +
   ggplot2::scale_colour_manual(values = border, breaks = kinds, labels = labs, name = NULL, drop = FALSE) +
-  ggplot2::scale_linetype_manual(values = dash, breaks = kinds, labels = labs, name = NULL, drop = FALSE) +
-  ggplot2::guides(fill = ggplot2::guide_legend(nrow = 2, byrow = TRUE)) +
-  ggplot2::coord_cartesian(xlim = c(0, 26.7), ylim = c(0.4, 12.6), expand = FALSE) +
+  ggplot2::guides(fill = ggplot2::guide_legend(nrow = 1)) +
+  ggplot2::coord_cartesian(xlim = c(0, 26.7), ylim = c(1.25, 12.6), expand = FALSE) +
   ggplot2::labs(caption = paste(
     "The work is done in the two bands. The rows between them are what a user installs.",
     "Blue works with the libraries on this machine, and orange sends the work to a server.")) +
