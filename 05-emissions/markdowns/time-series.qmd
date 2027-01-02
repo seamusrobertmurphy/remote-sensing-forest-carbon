@@ -215,6 +215,10 @@ cube <- terra::rast(lapply(years, function(y) {
 }))
 names(cube) <- paste0("y", years)
 terra::nlyr(cube)
+
+# the same annual cube, kept for the event detection of the risk chapter
+cube_file <- "../../07-risk/data/index_cube.tif"
+if (!file.exists(cube_file)) terra::writeRaster(cube, cube_file, datatype = "FLT8S")
 ```
 
 ### Temporal Reduction
@@ -244,18 +248,6 @@ terra::plot(slope, main = "Per-pixel trend (index / year)")
 
 Strong negative slopes mark sustained loss. This is the engine of trend-based monitoring: a whole landscape of time series reduced to one map of who is gaining and who is losing.
 
-### Event Detection
-
-A trend says a pixel declined; monitoring needs to know *when*. Differencing consecutive years isolates the step. The fire year is the layer where the largest drop occurs, and thresholding the year-on-year change delineates the burned area:
-
-```{r}
-d2021 <- cube[["y2021"]] - cube[["y2020"]]
-burned <- d2021 < -0.3
-cell_ha  <- prod(terra::res(r)) / 1e4
-burned_ha <- terra::global(burned, "sum", na.rm = TRUE)[1, 1] * cell_ha
-round(burned_ha, 2)                                # hectares burned in 2021
-```
-
 ### Tier 1 Emissions
 
 The capstone joins the whole book: a time series detects a fire, the burned area is measured, and IPCC Tier 1 methods turn that area into an emission. This chain runs from burn-area mapping through to emission factors, and the governing equation is the same one every fire inventory uses [@ipcc2006gl]:
@@ -270,6 +262,8 @@ emission factor is a common and silent error, and it inflates the answer by more
 than a factor of two:
 
 ```{r}
+d2021     <- cube[["y2021"]] - cube[["y2020"]]
+burned_ha <- terra::global(d2021 < -0.3, "sum", na.rm = TRUE)[1, 1] * prod(terra::res(r)) / 1e4
 A   <- burned_ha        # ha, from the time-series detection
 MB  <- 50.4             # t dry matter per ha, other forest temperate (Table 2.4)
 Cf  <- 0.47             # combustion factor, same row
@@ -293,10 +287,6 @@ round(stats::quantile(sim, c(0.025, 0.5, 0.975)), 0)      # CO2 tonnes: lower, m
 ```
 
 Note what that interval does and does not include. It propagates the uncertainty in the three emission factors while treating the burned area $A$ as known exactly, which it is not: it came from a threshold applied to a differenced cube, and both the threshold and the dates feeding it are choices. The area-adjusted accuracy of the uncertainty chapter is how that term is estimated properly, and a complete Tier 2 statement would carry it into this same simulation alongside the factors.
-
-### Natural Disturbance
-
-<!-- Placeholder. Separating natural from human-caused disturbance in a long emissions series, with the IPCC managed land proxy and the background level method. Code and wording to follow. -->
 
 ### Exercises
 
