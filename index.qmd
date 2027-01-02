@@ -31,7 +31,7 @@ Uncertainty statistics are the waypoints of this book. Each stage of an inventor
 ```{dot}
 //| label: fig-waypoints
 //| fig-cap: "Uncertainty waypoints by chapter."
-//| code-fold: true
+//| echo: false
 digraph waypoints {
   graph [rankdir=TB, nodesep=0.35, ranksep=0.7, bgcolor="transparent", fontname="Helvetica", pad=0.05];
   node  [shape=plain, fontname="Helvetica"];
