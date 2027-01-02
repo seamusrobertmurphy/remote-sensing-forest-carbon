@@ -55,7 +55,7 @@ The shapefile specification names the geometry file, its index and the attribute
 sf::sf_extSoftVersion()
 ```
 
-GDAL reads and writes files, PROJ converts coordinates, and GEOS, S2 and liblwgeom handle geometry on the plane, the sphere and the ellipsoid [@gdal2026; @geos2023; @proj2026; @postgis2021]. This book could not have been written without the people who wrote and maintain that software.
+GDAL reads and writes files, PROJ converts coordinates, and GEOS, S2 and liblwgeom handle geometry on the plane, the sphere and the ellipsoid [@gdal2026; @geos2023; @proj2026; @postgis2021].
 
 ```{r read-boundary}
 boundary <- sf::read_sf("../data/boundary.shp")

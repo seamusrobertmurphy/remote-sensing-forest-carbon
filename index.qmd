@@ -67,6 +67,122 @@ The chapters follow the order of the calculation. The area and mensuration chapt
 
 The book is written for operational use by practising foresters, inventory analysts and verifiers. Every method is demonstrated live in R and Python code printed beside its output.^[Three conventions hold in every chapter. Geographic coordinates are longitude then latitude, in decimal degrees on WGS 84 (EPSG:4326), unless a chunk names another reference system. The package `sf` measures projected coordinates on the plane and longitude and latitude on the sphere, and the ellipsoid is used only where a chunk says so. Dates follow ISO 8601, as in 2022-07-16, and catalogue dates are in Coordinated Universal Time (UTC).] Each chunk runs on sample data held in the book's GitHub repository, and a GitHub Codespaces configuration runs the same code in a browser.
 
+R, Python and Julia leave file reading, geometry and coordinate conversion to the same open source libraries, which a much larger community shares [@pebesma2025sdsl]. GDAL reads and writes files, PROJ converts coordinates, and GEOS, S2 and liblwgeom handle geometry on the plane, the sphere and the ellipsoid [@gdal2026; @geos2023; @proj2026; @postgis2021]. Each choice of surface and library sets the accuracy of an area, and @fig-stack shows where each tool does its work. This book could not have been written without the people who wrote and maintain that software.
+
+```{r}
+#| label: fig-stack
+#| fig-cap: "Spatial software by way of working and by where the work is done. This machine, the computer that built this book. STAC, SpatioTemporal Asset Catalog."
+#| echo: false
+#| fig-width: 13
+#| fig-height: 9.8
+#| dev: ragg_png
+# Columns, left to right.
+col <- list(desktop = c(3.3, 7.5), r = c(7.9, 14.1), python = c(14.5, 20.7), browser = c(21.1, 26.5))
+# Rows, bottom to top.
+y_wrap <- 4.1; y_data <- 5.5; y_run <- 6.9; y_ask <- 8.7
+
+chips <- function(labels, kinds, x, y, h = 0.95, gap = 0.15) {
+  n <- length(labels)
+  nch <- vapply(strsplit(labels, "\n"), function(s) max(nchar(s)), 1)
+  w <- pmax(0.19 * nch + 0.6, 1.0)
+  avail <- (x[2] - x[1]) - 0.3 - gap * (n - 1)
+  shrink <- min(1, avail / sum(w))
+  w <- w * shrink
+  start <- x[1] + ((x[2] - x[1]) - (sum(w) + gap * (n - 1))) / 2
+  xmin <- start + c(0, cumsum(w + gap))[seq_len(n)]
+  data.frame(label = labels, kind = kinds, xmin = xmin, xmax = xmin + w,
+             ymin = y - h / 2, ymax = y + h / 2, size = 3.9 * max(0.84, shrink))
+}
+tall <- function(labels, kinds, x, ymin, ymax, gap = 0.15) {
+  n <- length(labels)
+  w <- ((x[2] - x[1]) - 0.4 - gap * (n - 1)) / n
+  xmin <- x[1] + 0.2 + (seq_len(n) - 1) * (w + gap)
+  data.frame(label = labels, kind = kinds, xmin = xmin, xmax = xmin + w, ymin = ymin, ymax = ymax, size = 3.3)
+}
+band <- function(labels, kinds, centres, w, y, h = 0.95) {
+  data.frame(label = labels, kind = kinds, xmin = centres - w / 2, xmax = centres + w / 2,
+             ymin = y - h / 2, ymax = y + h / 2, size = 4.2)
+}
+
+boxes <- rbind(
+  # Does the work on this machine.
+  band(c("S2", "GEOS", "PROJ", "GDAL", "liblwgeom", "PDAL"), "local", seq(4.9, 19.1, length.out = 6), 2.2, 2.1),
+  # Does the work on a server.
+  band(c("Earth Engine", "STAC catalogues", "openEO"), c("server", "server", "server"), c(11.0, 17.6, 23.8), 3.8, 10.25),
+  # R.
+  chips(c("s2", "lwgeom"), "local", col$r, y_wrap),
+  chips(c("sf", "terra", "stars", "gdalcubes"), "local", col$r, y_data),
+  chips(c("sits", "lidR", "bfast", "caret"), c("local", "local", "general", "general"), col$r, y_run),
+  chips(c("rgee", "rstac"), "server", col$r, y_ask),
+  # Python.
+  chips(c("Shapely", "pyproj", "pyogrio", "Rasterio"), "local", col$python, y_wrap),
+  chips(c("NumPy", "pandas", "GeoPandas"), c("general", "general", "local"), col$python, y_data),
+  chips(c("scikit-learn", "PyTorch"), "general", col$python, y_run),
+  chips(c("earthengine-api", "pystac-client"), "server", col$python, y_ask),
+  # Desktop programs stand on the libraries and hold all three rows.
+  tall(c("QGIS", "ArcGIS", "Collect\nEarth"), c("local", "local", "local"), col$desktop, y_wrap - 0.475, y_run + 0.475),
+  # Browser tools hang from the servers.
+  tall(c("Code\nEditor,\nJavaScript", "Collect\nEarth\nOnline", "SEPAL"), c("server", "server", "server"),
+       col$browser, y_data - 0.475, y_ask + 0.475))
+
+kinds  <- c("local", "server", "general")
+labs   <- c("Works with the libraries on this machine", "Sends the work to a server",
+            "General package, not spatial")
+border <- c(local = "#257de0", server = "#f47230", general = "#8c8c8c")
+tint   <- c(local = "#dbe9fb", server = "#fde4d7", general = "#eeeeee")
+boxes$kind <- factor(boxes$kind, levels = kinds)
+
+panels <- data.frame(xmin = vapply(col, `[`, 1, 1), xmax = vapply(col, `[`, 1, 2), ymin = 3.3, ymax = 9.45)
+bands  <- data.frame(xmin = c(col$desktop[1], col$r[1]), xmax = c(col$python[2], col$browser[2]),
+                     ymin = c(1.4, 9.6), ymax = c(3.15, 11.35),
+                     fill = c("#f2f7fe", "#fef5ef"), line = c("#9cc3f1", "#f9c1a3"))
+heads <- data.frame(x = vapply(col, mean, 1), label = c("Desktop programs", "R", "Python", "Browser"),
+                    sub = c("point and click", "code", "code", "nothing to install"))
+rows <- data.frame(
+  y = c(2.25, y_wrap, y_data, y_run, y_ask, 10.5),
+  label = c("Does the work\non this machine", "Passes the call\nto a library", "Holds the data",
+            "Runs the analysis", "Asks a server", "Does the work\non a server"))
+
+p <- ggplot2::ggplot() +
+  ggplot2::geom_rect(data = panels, fill = "#f7f7f7", colour = "#d9d9d9", linewidth = 0.3,
+                     ggplot2::aes(xmin = xmin, xmax = xmax, ymin = ymin, ymax = ymax)) +
+  ggplot2::geom_rect(data = bands, linewidth = 0.4, fill = bands$fill, colour = bands$line,
+                     ggplot2::aes(xmin = xmin, xmax = xmax, ymin = ymin, ymax = ymax)) +
+  ggplot2::annotate("text", x = col$desktop[1] + 0.25, y = 2.88, hjust = 0, size = 3.2, colour = "#4d4d4d",
+                    label = "Shared libraries, written in C and C++") +
+  ggplot2::annotate("text", x = col$r[1] + 0.25, y = 11.08, hjust = 0, size = 3.2, colour = "#4d4d4d",
+                    label = "Servers on the internet") +
+  ggplot2::annotate("text", x = mean(col$browser), y = 2.25, size = 3.2, colour = "#4d4d4d", lineheight = 0.95,
+                    label = "Nothing is installed\non this machine") +
+  ggplot2::annotate("text", x = mean(col$desktop), y = 7.85, size = 3.0, colour = "#4d4d4d", lineheight = 0.95,
+                    label = "One program does\nall three rows") +
+  ggplot2::annotate("text", x = mean(col$browser), y = 4.1, size = 3.0, colour = "#4d4d4d", lineheight = 0.95,
+                    label = "Runs in a browser") +
+  ggplot2::geom_rect(data = boxes, linewidth = 0.75,
+                     ggplot2::aes(xmin = xmin, xmax = xmax, ymin = ymin, ymax = ymax,
+                                  fill = kind, colour = kind)) +
+  ggplot2::geom_text(data = boxes, colour = "#191919", lineheight = 0.92, size = boxes$size,
+                     ggplot2::aes(x = (xmin + xmax) / 2, y = (ymin + ymax) / 2, label = label)) +
+  ggplot2::geom_text(data = heads, size = 5, colour = "#191919", ggplot2::aes(x = x, y = 12.25, label = label)) +
+  ggplot2::geom_text(data = heads, size = 3.2, colour = "#4d4d4d", ggplot2::aes(x = x, y = 11.75, label = sub)) +
+  ggplot2::geom_text(data = rows, hjust = 0, size = 3.5, colour = "#4d4d4d", lineheight = 0.95,
+                     ggplot2::aes(x = 0.15, y = y, label = label)) +
+  ggplot2::scale_fill_manual(values = tint, breaks = kinds, labels = labs, name = NULL, drop = FALSE) +
+  ggplot2::scale_colour_manual(values = border, breaks = kinds, labels = labs, name = NULL, drop = FALSE) +
+  ggplot2::guides(fill = ggplot2::guide_legend(nrow = 1)) +
+  ggplot2::coord_cartesian(xlim = c(0, 26.7), ylim = c(1.25, 12.6), expand = FALSE) +
+  ggplot2::labs(caption = paste(
+    "The work is done in the two bands. The rows between them are what a user installs.",
+    "Blue works with the libraries on this machine, and orange sends the work to a server.")) +
+  ggplot2::theme_void(base_size = 11) +
+  ggplot2::theme(legend.position = "bottom", legend.text = ggplot2::element_text(size = 9.5),
+                 legend.key.size = grid::unit(5, "mm"),
+                 plot.caption = ggplot2::element_text(size = 8.5, colour = "#4d4d4d", hjust = 0),
+                 plot.margin = ggplot2::margin(8, 8, 8, 8),
+                 plot.background = ggplot2::element_rect(fill = "white", colour = NA))
+p
+```
+
 Two public datasets carry the main demonstrations and are mapped in @fig-case-maps. The first is the Soaproot Saddle site of the National Ecological Observatory Network (NEON) in the Sierra Nevada of California. It was measured in 2019 and burned by the Creek Fire in September 2020. It is worked as an improved forest management project with a wildfire reversal under the ACR methodology. The second is Rondonia, Brazil, with Sentinel-2 time series and labelled reference points for forest cleared and burned in 2022. It is worked as an avoided unplanned deforestation case under VM0048 and the ART Standard (V3.0). Many smaller public datasets support single examples. Both main cases start from a boundary and a set of coordinates, and the area chapter begins there.
 
 ```{r}
