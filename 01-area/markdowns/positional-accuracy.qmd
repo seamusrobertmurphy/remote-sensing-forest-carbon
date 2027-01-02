@@ -33,7 +33,9 @@ if (!file.exists("../data/boundary.shp")) {
 }
 ```
 
-This book follows best practice, so that estimates are, in the IPCC's words, "systematically neither over- nor underestimates so far as can be judged" [@ipcc2006gl, p. G.6]. Every carbon estimate is multiplied by an area, so the project boundary is checked first. Since 2004, the Simple Features standard, ISO 19125-1, has described boundaries, plots and streams as points joined by straight lines [@herring2011sfa; @iso2004sfa]. In 2016, the package `sf` brought that standard to R, keeping the reference system with the geometry [@pebesma2017user; @pebesma2018sf].
+This book follows best practice, so that estimates are, in the IPCC's words, "systematically neither over- nor underestimates so far as can be judged" [@ipcc2006gl, p. G.6]. Every carbon estimate is multiplied by an area, so the project boundary is checked first. Since 2004, the Simple Features standard, ISO 19125-1, has described boundaries, plots and streams as points joined by straight lines [@herring2011sfa; @iso2004sfa]. It holds a hole as an interior ring of its polygon and ties every geometry to a reference system [@herring2011sfa, pp. 6, 26]. The chapter works through four typical faults, a crossed outline, slivers, a hole and a lost reference system. Each is found with a check that rests on the standard, so a project that keeps to it catches these faults before an area is reported.
+
+A shapefile splits one layer across three or more files, with geometry in `.shp`, attributes in `.dbf` and the reference system in `.prj` [@esri2026shapefiles]. A layer exchanged without its `.prj` file arrives with no reference system, and the format "supports only a very limited encoding" of that system [@pebesma2023sds, chap. 7]. In R, the package `sf`, first released in 2016, holds the same layer as one data frame, with each feature's geometry in a list-column that carries the reference system [@pebesma2018sf, p. 440; @pebesma2017user]. In Python, GeoPandas does the same, with Shapely for geometry, pyogrio for files and pyproj for coordinates [@fleischmann2026geopandas; @gillies2026shapely]. `sf`, Shapely and QGIS all pass planar geometry to GEOS, which "implements the OGC Simple Features geometry model" of the Open Geospatial Consortium [@geos2023; @qgis2026geometry]. ArcGIS applies Esri's own validation by default, and its Check Geometry and Repair Geometry tools follow the standard only when the OGC method is chosen [@esri2026check; @esri2026repair]. The checks in this chapter are written in R and carry over to each of these tools.
 
 The chapter follows one project from its boundary file to its field plots. The data are open, from the Soaproot Saddle site of the National Ecological Observatory Network (NEON) in California, and typical geodata errors were added to the boundary. The boundary is read, checked and repaired first, and its area is then measured. Terrain and water are masked out of that area, and the chapter closes on the accuracy of the positions that a field crew records.
 
@@ -49,7 +51,7 @@ holds <- c(dbf = "Attribute table", prj = "Coordinate reference system", shp = "
 tab(data.frame(File = files, Holds = unname(holds[tools::file_ext(files)])))
 ```
 
-The shapefile specification names the geometry file, its index and the attribute table [@esri1998shapefile, p. 1]. It marks a polygon's hole only by vertex order, and it defines no file for the reference system [@esri1998shapefile, pp. 8, 9]. The reference system therefore travels in a separate `.prj` file. One call lists the libraries that `sf` will use to read these files.
+The shapefile specification names the geometry file, its index and the attribute table [@esri1998shapefile, p. 1]. It marks a polygon's hole only by vertex order [@esri1998shapefile, pp. 8, 9]. The reference system travels in a fourth file, `.prj` [@esri2026shapefiles]. One call lists the libraries that `sf` will use to read these files.
 
 ```{r engines}
 sf::sf_extSoftVersion()
@@ -76,7 +78,7 @@ boundary <- sf::read_sf("../data/boundary.shp")
 print(boundary)
 ```
 
-An `sf` object is a data frame with one row for each feature, and its `geometry` column is a list that holds the coordinates of each one [@pebesma2018sf, p. 440]. Everything in a forest carbon project is one of three shapes. A point is a single position, such as a plot centre or a corner post. A line is an ordered list of points, such as a road, a stream or a surveyed traverse. A polygon is a closed ring of points, with further rings inside it as holes, and a project boundary is a polygon or a multipolygon of several.
+Everything in a forest carbon project is one of three shapes. A point is a single position, such as a plot centre or a corner post. A line is an ordered list of points, such as a road, a stream or a surveyed traverse. A polygon is a closed ring of points, with further rings inside it as holes, and a project boundary is a polygon or a multipolygon of several.
 
 ```{r edge-rule}
 edge <- sf::st_sfc(sf::st_linestring(rbind(c(-126.0, 50), c(-124.6, 50))), crs = 4326)
