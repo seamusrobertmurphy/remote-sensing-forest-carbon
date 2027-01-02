@@ -1,0 +1,7 @@
+"tool","call","gdal","geos","proj","surface","hectares"
+"R, sf","sf::st_area()","3.8.4","3.12.1","9.4.0","UTM plane",570.212208297607
+"R, lwgeom","lwgeom::st_geod_area()","3.8.4","3.12.1","9.4.0","Ellipsoid",570.098864254402
+"Python, GeoPandas","GeoSeries.area","3.12.4","3.14.1","9.8.1","UTM plane",570.212208297606
+"Python, pyproj","Geod.geometry_area_perimeter()","3.12.4","3.14.1","9.8.1","Ellipsoid",570.098864254521
+"GDAL command line","ogrinfo, OGR_GEOM_AREA","3.11.4",NA,NA,"UTM plane",570.212208297607
+"QGIS 3.44.11","native:exportaddgeometrycolumns","3.8.4","3.12.2","9.4.1","UTM plane",570.212208297546
