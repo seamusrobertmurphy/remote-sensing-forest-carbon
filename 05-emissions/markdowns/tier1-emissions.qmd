@@ -1,6 +1,6 @@
 ## Tier 1 Emissions
 
-The capstone joins the whole book: a time series detects a fire, the burned area is measured, and IPCC Tier 1 methods turn that area into an emission. This chain runs from burn-area mapping through to emission factors, and the governing equation is the same one every fire inventory uses [@ipcc2006gl]:
+This section joins the whole book: a time series detects a fire, the burned area is measured, and IPCC Tier 1 methods turn that area into an emission. This chain runs from burn-area mapping through to emission factors, and the governing equation is the same one every fire inventory uses [@ipcc2006gl]:
 
 $$L_{fire} = A \times M_B \times C_f \times G_{ef} \times 10^{-3}$$
 
@@ -25,7 +25,7 @@ CO2_tonnes <- A * MB * Cf * Gef * 1e-3
 round(c(burned_ha = A, CO2_tonnes = CO2_tonnes), 1)
 ```
 
-That single number, tonnes of CO2 from the fire, is the end of the pipeline this course has built toward: geospatial data, cleaned and projected in the early chapters, turned into a detected, measured, and quantified emission with every step reproducible. In a real inventory each factor carries its own uncertainty, so the honest final move is to wrap this equation in the Monte Carlo of the previous chapter and report the emission with a confidence interval. The methods are all now in hand.
+That single number, tonnes of CO2 from the fire, is the end of the pipeline this book has built toward: geospatial data, cleaned and projected in the early chapters, turned into a detected, measured, and quantified emission with every step reproducible. In a real inventory each factor carries its own uncertainty, so the honest final move is to wrap this equation in the Monte Carlo of the uncertainty chapter and report the emission with a confidence interval. The methods are all now in hand.
 
 ```{r}
 set.seed(9)

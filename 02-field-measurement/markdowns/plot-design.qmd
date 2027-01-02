@@ -7,9 +7,8 @@ Drafted 8 September 2026 on the Smithsonian Conservation Biology Institute
 ForestGEO census, which is committed to this repository and needs no network.
 Every number in the prose below is computed by a chunk on this page. The chapter
 ends where the field measurement ends. Converting a diameter into mass belongs
-to the allometry chapter, scaling a plot mean to a landscape belongs to the
-chapter after it, and fitting a remotely sensed predictor to these plots belongs
-to the calibration chapter.
+to the allometry chapter, and fitting a remotely sensed predictor to these plots belongs
+to the same chapter.
 :::
 
 ```{r setup}
@@ -93,7 +92,7 @@ Basal area was used as the response throughout, being the cross-sectional area
 of the stems at breast height summed over a unit of ground. It was chosen
 because it is measured rather than modelled, so the sampling behaviour below is
 the sampling behaviour of the design and not of an allometric equation. The
-equation enters in the next chapter and it enters carrying its own error.
+equation enters in the allometry chapter and it enters carrying its own error.
 
 ### Sampling Frame
 
@@ -409,9 +408,9 @@ quadrat does not see the quadrat's value, and the correlation that actually
 governed the variance reduction was measured at
 `r sprintf("%.2f", S[1, "Map correlation at plot scale"])` where the quadrat
 figure was 0.90. A stratifier validated at one support does not carry that
-validation to another, which is the same argument the optical chapter made about
-a reflectance value and the laser chapter made about a height metric. The
-chapter on calibration returns to it, because a model fitted at plot support and
+validation to another, which is the same argument the reflectance section makes about
+a reflectance value and the airborne laser section makes about a height metric. The
+allometry chapter returns to it, because a model fitted at plot support and
 applied at pixel support fails in exactly this way.
 
 ### Plot Relocation
@@ -716,24 +715,3 @@ here.
    Repeat the forty-plot sampling using stem count per hectare as the response
    and explain, from the coefficient of variation of each, why the two need
    different sample sizes on the same ground.
-
-::: callout-note
-### Open decisions
-
-The plot sizes compared here were circular and fixed-area. Variable-radius
-sampling with an angle gauge, which selects trees with probability proportional
-to basal area and is the dominant field method in North American operational
-inventory, is not covered and would fit either this chapter or the one on
-scaling.
-
-The stratifier is synthetic, being true quadrat basal area with noise added.
-It is honest about being synthetic and it makes the argument cleanly, but a real
-canopy height model over these hectares would make the same argument without the
-caveat and would connect this chapter to the laser chapter directly. No lidar
-coverage of the Front Royal plot is committed to this repository.
-
-The 3 per cent growth increment is imposed rather than measured. The 2013 and
-2018 SCBI censuses exist and would supply a real increment on the same stems,
-which would remove the only simulated quantity in the chapter. Only the 2008
-census is committed.
-:::

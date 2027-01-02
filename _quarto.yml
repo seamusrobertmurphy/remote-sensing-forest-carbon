@@ -69,6 +69,7 @@ format:
     fig-height: 4.64
     df-print: kable
     tbl-colwidths: false
+    filters: [table-left.lua]   # sets the cells of numbered tables left, which Quarto centres by default
 
 engine: knitr
 

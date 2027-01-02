@@ -7,7 +7,7 @@ Every number in the prose is computed by a chunk on this page. The working
 example is `MixedConifer.laz`, which ships inside the `lidR` package, so this
 chapter needs no committed data and no network. Brief at
 `archive/training-rspatial/publishing/chapter-briefs/04-airborne-laser.md`. The chapter ends at the height
-metric, and plot-to-metric modelling belongs to the calibration chapter.
+metric, and plot-to-metric modelling belongs to the allometry chapter.
 
 The reader is the one the accepted proposal names. The main text is for graduate
 students in forestry, environmental science and remote sensing and for analysts
@@ -77,7 +77,7 @@ elevation holdings publish comparable statements.
 
 Three terms in that specification matter. Absolute means measured against surveyed control and not against the survey itself. In open terrain means the figure does not apply under canopy, where forestry works. The 95 per cent level means that one return in twenty is worse than the stated figure by an unstated amount.
 
-The previous chapters argued that a dataset should state its realisation, its
+The area chapter argued that a dataset should state its realisation, its
 epoch and its accuracy. A national lidar collection does. Almost nothing else a
 forest carbon project touches does, and that contrast is worth noticing before
 the complaining starts about how difficult lidar is.
@@ -468,30 +468,3 @@ classification is not a measurement.
    and propose a two-class split into ordinary and heterogeneous ground. State
    the threshold you chose, the fraction of the stand in each class, and how you
    would allocate a fixed budget of twenty plots between them.
-
-::: callout-note
-### Open decisions
-
-The attribution needs checking. Popescu and Wynne (2004) published
-species-specific window functions for pine and deciduous stands, and the linear
-form used throughout this chapter appears to originate in a package vignette
-rather than in that paper. Open the paper before print. If the attribution is
-wrong it should be corrected in both source repositories, and the correction is
-worth a sentence here, because a misattributed parameter is harder to audit than
-an uncalibrated one.
-
-A units check is outstanding. The Gisborne workflow converts a treetop count
-on a ten metre summary grid to stems per hectare by multiplying by ten, where
-ten metre cells would require one hundred. `ForestTools::sp_summarise` is no
-longer exported by the installed version, so this could not be settled by
-running it and is deliberately not stated in the chapter. If it holds it belongs
-in section 4.6, because that layer was compared against official stand
-attributes and passed.
-
-Data. The chapter currently runs entirely on `MixedConifer.laz` from `lidR`,
-which is public, tiny and needs no commit. That is a virtue for reproducibility
-and a limitation for the argument, since the stand is 0.8 hectares of one forest
-type. Committing a one hectare clip of a national programme tile would let
-section 4.2 read a real quality level off a real file rather than describing
-one.
-:::

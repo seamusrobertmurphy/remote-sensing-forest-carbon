@@ -8,7 +8,7 @@ laser scanning, the Smithsonian Conservation Biology Institute census under
 United States Geological Survey lidar, and the Quebec permanent sample plot
 network under the province's open lidar. Both are committed to this repository
 and need no network. Every number in the prose is computed by a chunk on this
-page. The chapter begins where the plot design chapter ended, with a plot network
+page. The chapter begins where the mensuration chapter ended, with a plot network
 already designed and measured, and it ends at a fitted model and the evidence that the
 model is worth trusting. Converting a diameter into mass belongs to the
 allometric equations section and the error budget belongs to the uncertainty chapter.
@@ -36,14 +36,14 @@ rmse <- function(observed, predicted) sqrt(mean((observed - predicted)^2))
 ### Input Data
 
 The Smithsonian Conservation Biology Institute plot in Front Royal, Virginia,
-carries the census the plot design chapter sampled, and the United States Geological
+carries the census the mensuration chapter sampled, and the United States Geological
 Survey flew lidar over the same ground for the VA_NShenandoah_1_2020 project.
 The flight ran on 9 and 10 December 2020, which the point cloud records in its
 own timestamps, and the forest is deciduous, so the laser met bare branches
 rather than leaves. The census nearest that flight was measured in 2018.
 
 Each of the census's own 20 by 20 metre quadrats is a field plot here, because
-that is the support the crew worked at and the support the plot design chapter
+that is the support the crew worked at and the support the mensuration chapter
 handed forward.
 For every quadrat the chapter has the basal area of the stems standing in it and
 five metrics summarising the laser returns above it.
