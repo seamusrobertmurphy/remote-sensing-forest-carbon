@@ -11,7 +11,7 @@ and need no network. Every number in the prose is computed by a chunk on this
 page. The chapter begins where the plot design chapter ended, with a plot network
 already designed and measured, and it ends at a fitted model and the evidence that the
 model is worth trusting. Converting a diameter into mass belongs to the
-allometry chapter and the error budget belongs to the chapter after it.
+allometric equations section and the error budget belongs to the uncertainty chapter.
 :::
 
 ```{r setup}

@@ -203,8 +203,8 @@ before any real change has occurred.
 A trend says a pixel declined; monitoring needs to know *when*. Differencing consecutive years isolates the step. The fire year is the layer where the largest drop occurs, and thresholding the year-on-year change delineates the burned area:
 
 ```{r}
-# annual index cube simulated in the emissions chapter, with a fire in 2021
-cube <- terra::rast("../data/index_cube.tif")
+# annual index cube simulated in the activity data chapter, with a fire in 2021
+cube <- terra::rast("../../03-classification/data/index_cube.tif")
 d2021 <- cube[["y2021"]] - cube[["y2020"]]
 burned <- d2021 < -0.3
 cell_ha  <- prod(terra::res(cube)) / 1e4

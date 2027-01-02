@@ -216,8 +216,8 @@ cube <- terra::rast(lapply(years, function(y) {
 names(cube) <- paste0("y", years)
 terra::nlyr(cube)
 
-# the same annual cube, kept for the event detection of the risk chapter
-cube_file <- "../../07-risk/data/index_cube.tif"
+# the same annual cube, kept for the fire emission and the event detection of later chapters
+cube_file <- "../data/index_cube.tif"
 if (!file.exists(cube_file)) terra::writeRaster(cube, cube_file, datatype = "FLT8S")
 ```
 
@@ -248,52 +248,10 @@ terra::plot(slope, main = "Per-pixel trend (index / year)")
 
 Strong negative slopes mark sustained loss. This is the engine of trend-based monitoring: a whole landscape of time series reduced to one map of who is gaining and who is losing.
 
-### Tier 1 Emissions
-
-The capstone joins the whole book: a time series detects a fire, the burned area is measured, and IPCC Tier 1 methods turn that area into an emission. This chain runs from burn-area mapping through to emission factors, and the governing equation is the same one every fire inventory uses [@ipcc2006gl]:
-
-$$L_{fire} = A \times M_B \times C_f \times G_{ef} \times 10^{-3}$$
-
-where $A$ is burned area, $M_B$ the fuel biomass available, $C_f$ the combustion factor, and $G_{ef}$ the emission factor for the gas. With the burned area from the cube and IPCC default factors for temperate forest:
-
-The plot is temperate forest, so every factor must be drawn from the temperate
-rows of the guidelines. Mixing a tropical fuel load with an extratropical
-emission factor is a common and silent error, and it inflates the answer by more
-than a factor of two:
-
-```{r}
-d2021     <- cube[["y2021"]] - cube[["y2020"]]
-burned_ha <- terra::global(d2021 < -0.3, "sum", na.rm = TRUE)[1, 1] * prod(terra::res(r)) / 1e4
-A   <- burned_ha        # ha, from the time-series detection
-MB  <- 50.4             # t dry matter per ha, other forest temperate (Table 2.4)
-Cf  <- 0.47             # combustion factor, same row
-Gef <- 1569             # g CO2 per kg dry matter, extratropical (Table 2.5)
-
-CO2_tonnes <- A * MB * Cf * Gef * 1e-3
-round(c(burned_ha = A, CO2_tonnes = CO2_tonnes), 1)
-```
-
-That single number, tonnes of CO2 from the fire, is the end of the pipeline this course has built toward: geospatial data, cleaned and projected in the early chapters, turned into a detected, measured, and quantified emission with every step reproducible. In a real inventory each factor carries its own uncertainty, so the honest final move is to wrap this equation in the Monte Carlo of the previous chapter and report the emission with a confidence interval. The methods are all now in hand.
-
-```{r}
-set.seed(9)
-sim <- replicate(2000, {
-  mb  <- stats::rnorm(1, 50.4, 30.8)      # Table 2.4 states the spread alongside the mean
-  cf  <- stats::rnorm(1, 0.47, 0.14)
-  gef <- stats::rnorm(1, 1569, 131)       # Table 2.5
-  A * max(mb, 0) * min(max(cf, 0), 1) * max(gef, 0) * 1e-3
-})
-round(stats::quantile(sim, c(0.025, 0.5, 0.975)), 0)      # CO2 tonnes: lower, median, upper
-```
-
-Note what that interval does and does not include. It propagates the uncertainty in the three emission factors while treating the burned area $A$ as known exactly, which it is not: it came from a threshold applied to a differenced cube, and both the threshold and the dates feeding it are choices. The area-adjusted accuracy of the uncertainty chapter is how that term is estimated properly, and a complete Tier 2 statement would carry it into this same simulation alongside the factors.
-
 ### Exercises
 
 1. Reduce the cube with `app()` to the maximum index per pixel instead of the mean. Where does the maximum surface differ most from the mean, and why there?
 2. Fit the per-pixel trend on the pre-fire years only (2016–2020). How does the burned block's slope compare with the full-record slope, and what does that say about mixing a step change into a linear trend?
-3. Recompute burned area with a −0.2 threshold on the 2021 difference. How does the emission estimate move, and which term in the IPCC equation is it multiplying?
-4. Run `stl()` on the burned pixel `p_in` rather than the undisturbed one. Which component absorbs the 2021 step, and what does that tell you about applying seasonal decomposition across a disturbance?
-5. Rebuild the annual cube using an annual mean over all twelve months instead of a summer median. How do the temporal SD map and the detected burned area change, and why does averaging across the season blur the event?
-6. Repeat the drifting-date experiment restricting the sampled months to June through September, as a cloud-screened archive in a seasonal climate might allow. How much of the variance inflation survives, and what does that imply about how tight a compositing window needs to be?
-7. *(Applied.)* Using the Monte Carlo output, report the median CO2 and its 95% interval, then state which of the three factors (fuel load, combustion factor, emission factor) you would most want to measure locally to narrow the interval.
+3. Run `stl()` on the burned pixel `p_in` rather than the undisturbed one. Which component absorbs the 2021 step, and what does that tell you about applying seasonal decomposition across a disturbance?
+4. Rebuild the annual cube using an annual mean over all twelve months instead of a summer median. How do the temporal SD map and the detected burned area change, and why does averaging across the season blur the event?
+5. Repeat the drifting-date experiment restricting the sampled months to June through September, as a cloud-screened archive in a seasonal climate might allow. How much of the variance inflation survives, and what does that imply about how tight a compositing window needs to be?

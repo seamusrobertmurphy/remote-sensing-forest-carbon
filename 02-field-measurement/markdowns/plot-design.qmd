@@ -594,11 +594,11 @@ A plot sample is biased when its plots fall in some classes more often than the 
 ```{r creek-plots}
 # Creek Fire dNBR from Sentinel-2 Level-2A, Microsoft Planetary Computer,
 # https://planetarycomputer.microsoft.com/dataset/sentinel-2-l2a
-# written by the creek-sits chunk of the classification chapter
+# written by the creek-sits chunk of the activity data chapter
 dnbr <- terra::rast("../../03-classification/data/creek_dnbr.tif") / 1000
 # MTBS annual burn severity mosaic 2020, USFS GTAC, through Google Earth Engine,
 # https://developers.google.com/earth-engine/datasets/catalog/USFS_GTAC_MTBS_annual_burn_severity_mosaics_v1
-# written by the creek-mtbs chunk of the classification chapter
+# written by the creek-mtbs chunk of the activity data chapter
 sev <- terra::rast("../../03-classification/data/creek_mtbs_2020.tif")
 cls <- c("Unburned to Low", "Low", "Moderate", "High")
 cells <- data.frame(cell = seq_len(terra::ncell(sev)),
@@ -625,7 +625,7 @@ chi <- lapply(draws, function(s) stats::chisq.test(table(s$sev), p = share,
 knitr::kable(counts, caption = "Plots per burn severity class, by draw.")
 ```
 
-The random draw matched the map, χ² = `r round(chi$Random$statistic, 3)`, *p* = `r round(chi$Random$p.value, 3)`. The access draw did not, χ² = `r round(chi$Access$statistic, 3)`, *p* = `r round(chi$Access$p.value, 3)`, because it put `r counts["Moderate", "Access"]` plots in moderate severity against `r counts["Moderate", "Random"]` in the random draw. Both *p* values were simulated from 2,000 replicates, because the expected count in the unburned to low class was below five. The same test applies to the reference points of the classification chapter, before any map is trained on them.
+The random draw matched the map, χ² = `r round(chi$Random$statistic, 3)`, *p* = `r round(chi$Random$p.value, 3)`. The access draw did not, χ² = `r round(chi$Access$statistic, 3)`, *p* = `r round(chi$Access$p.value, 3)`, because it put `r counts["Moderate", "Access"]` plots in moderate severity against `r counts["Moderate", "Random"]` in the random draw. Both *p* values were simulated from 2,000 replicates, because the expected count in the unburned to low class was below five. The same test applies to the reference points of the activity data chapter, before any map is trained on them.
 
 ### Sample Power
 
@@ -645,7 +645,7 @@ pw$n <- ceiling(((z_a + z_b) * pw$sd / pw$D)^2)
 knitr::kable(pw, digits = 3, caption = "Plots needed per burn severity class. dNBR, difference in normalised burn ratio; sd, standard deviation; D, detectable difference; n, plots needed.")
 ```
 
-The unburned to low class needed `r pw["Unburned to Low", "n"]` plots and the high severity class `r pw["High", "n"]`. The low end needed the most plots because its mean dNBR was smallest against its spread. The classification chapter found the same low end hardest to separate, so an equal number of plots per class would leave the hardest classes the least covered.
+The unburned to low class needed `r pw["Unburned to Low", "n"]` plots and the high severity class `r pw["High", "n"]`. The low end needed the most plots because its mean dNBR was smallest against its spread. The activity data chapter found the same low end hardest to separate, so an equal number of plots per class would leave the hardest classes the least covered.
 
 ### Conclusions
 

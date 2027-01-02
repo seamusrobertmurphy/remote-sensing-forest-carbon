@@ -8,8 +8,8 @@ project:
     - 03-classification/markdowns/03-classification.qmd
     - 04-biomass/markdowns/04-biomass.qmd
     - 05-emissions/markdowns/05-emissions.qmd
-    - 06-additionality/markdowns/06-additionality.qmd
-    - 07-risk/markdowns/07-risk.qmd
+    - 06-risk/markdowns/06-risk.qmd
+    - 07-additionality/markdowns/07-additionality.qmd
     - 08-uncertainty/markdowns/08-uncertainty.qmd
     - 09-safeguards/markdowns/09-safeguards.qmd
     - A1-primers/markdowns/A1-primers.qmd
@@ -26,8 +26,8 @@ book:
     - 03-classification/markdowns/03-classification.qmd
     - 04-biomass/markdowns/04-biomass.qmd
     - 05-emissions/markdowns/05-emissions.qmd
-    - 06-additionality/markdowns/06-additionality.qmd
-    - 07-risk/markdowns/07-risk.qmd
+    - 06-risk/markdowns/06-risk.qmd
+    - 07-additionality/markdowns/07-additionality.qmd
     - 08-uncertainty/markdowns/08-uncertainty.qmd
     - 09-safeguards/markdowns/09-safeguards.qmd
   appendices:

@@ -109,7 +109,7 @@ data.frame(uncertainty_pct = 100 * u,
 
 The incentive this creates runs the opposite way from the crediting deduction, and the two together are what make the system coherent. Sloppy historical work lowers the baseline, so it costs credits. Sloppy monitoring work raises the deduction, so it costs credits. There is no measurement corner a proponent can cut that pays.
 
-Note also which quantity is discounted. The uncertainty here is on the *activity data*, the hectares, which is the term the classification chapter was about. A jurisdiction whose historical map fails the accuracy thresholds does not merely have a caveat attached to its baseline; it has a materially lower one.
+Note also which quantity is discounted. The uncertainty here is on the *activity data*, the hectares, which is the term the activity data chapter was about. A jurisdiction whose historical map fails the accuracy thresholds does not merely have a caveat attached to its baseline; it has a materially lower one.
 
 ### Jurisdictional Allocation
 
@@ -180,7 +180,7 @@ One provision is worth emphasising because it contradicts a widespread
 assumption. Wall-to-wall mapping is not required to estimate the activity
 data. The estimate comes from a probability sample; maps may be used to stratify
 that sample and reduce the effort needed to hit precision targets, but the map is
-not the estimator. This is the same architecture the classification chapter
+not the estimator. This is the same architecture the activity data chapter
 described and the uncertainty chapter's area adjustment implements.
 
 Source note: the jurisdictional module consulted here is issued as a draft for

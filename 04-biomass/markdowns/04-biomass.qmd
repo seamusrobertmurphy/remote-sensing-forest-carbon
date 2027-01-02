@@ -1,5 +1,5 @@
 ---
-title: "Biomass"
+title: "Allometry"
 ---
 
 {{< include /archive/style/_tables.qmd >}}

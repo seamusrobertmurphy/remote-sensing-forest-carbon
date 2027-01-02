@@ -292,7 +292,7 @@ The same boundary was then measured in four tools on one computer (@tbl-tools). 
 ```{r}
 #| label: tbl-latitude
 #| tbl-cap: "Excess of the Web Mercator area over the ellipsoid area at the two case study sites."
-# the Rondonia window is the extent of the Sentinel-2 image used in the classification chapter
+# the Rondonia window is the extent of the Sentinel-2 image used in the activity data chapter
 window  <- terra::rast("../../03-classification/data/rondonia_s2_2022-07-16.tif", lyrs = 1)
 rondonia <- sf::st_transform(sf::st_as_sf(terra::as.polygons(terra::ext(window), crs = terra::crs(window))), 4326)
 excess  <- function(x) 100 * (as.numeric(sf::st_area(sf::st_transform(x, 3857))) / as.numeric(lwgeom::st_geod_area(x)) - 1)

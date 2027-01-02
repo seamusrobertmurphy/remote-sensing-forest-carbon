@@ -1,5 +1,5 @@
 ---
-title: "Classification"
+title: "Activity Data"
 ---
 
 {{< include /archive/style/_tables.qmd >}}
@@ -11,3 +11,5 @@ title: "Classification"
 {{< include activity-data.qmd >}}
 
 {{< include data-cubes.qmd >}}
+
+{{< include time-series.qmd >}}
