@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="generator" content="quarto-1.11.9">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-<title>4&nbsp; Biomass – Remote Sensing of Forest Carbon Accounting</title>
+<title>4&nbsp; Allometry – Remote Sensing of Forest Carbon Accounting</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -159,7 +159,7 @@ window.Quarto = {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../04-biomass/markdowns/04-biomass.html"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Biomass</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../04-biomass/markdowns/04-biomass.html"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Allometry</span></a></li></ol></nav>
         <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -189,7 +189,7 @@ window.Quarto = {
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../01-area/markdowns/01-area.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Area</span></span></a>
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Area and Geometry</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -201,13 +201,13 @@ window.Quarto = {
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../03-classification/markdowns/03-classification.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Classification</span></span></a>
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Activity Data</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../04-biomass/markdowns/04-biomass.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Biomass</span></span></a>
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Allometry</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -218,14 +218,14 @@ window.Quarto = {
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../06-additionality/markdowns/06-additionality.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Additionality</span></span></a>
+  <a href="../../06-risk/markdowns/06-risk.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Reversals and Leakage</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../07-risk/markdowns/07-risk.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Risk</span></span></a>
+  <a href="../../07-additionality/markdowns/07-additionality.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Additionality</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -275,7 +275,7 @@ window.Quarto = {
    
   <ul>
 <li>
-<a href="#allometry" id="toc-allometry" class="nav-link active" data-scroll-target="#allometry"><span class="header-section-number">4.1</span> Allometry</a>
+<a href="#allometric-equations" id="toc-allometric-equations" class="nav-link active" data-scroll-target="#allometric-equations"><span class="header-section-number">4.1</span> Allometric Equations</a>
   <ul class="collapse">
 <li><a href="#indirect-measurement" id="toc-indirect-measurement" class="nav-link" data-scroll-target="#indirect-measurement">Indirect Measurement</a></li>
   <li><a href="#equation-form" id="toc-equation-form" class="nav-link" data-scroll-target="#equation-form">Equation Form</a></li>
@@ -301,7 +301,7 @@ window.Quarto = {
 <!-- main -->
 <main class="content" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block default"><div class="quarto-title">
 <div class="quarto-title-block"><div><h1 class="title">
-<span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Biomass</span>
+<span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Allometry</span>
 </h1><button type="button" class="btn code-tools-button dropdown-toggle" id="quarto-code-tools-menu" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi"></i> Code</button><ul class="dropdown-menu dropdown-menu-end" aria-labelelledby="quarto-code-tools-menu"><li><a id="quarto-show-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Show All Code</a></li><li><a id="quarto-hide-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Hide All Code</a></li><li><hr class="dropdown-divider"></li><li><a id="quarto-view-source" class="dropdown-item" href="javascript:void(0)" role="button">View Source</a></li></ul></div></div>
 </div>
 
@@ -316,8 +316,8 @@ window.Quarto = {
   
 
 
-</header><section id="allometry" class="level2" data-number="4.1"><h2 data-number="4.1" class="anchored" data-anchor-id="allometry">
-<span class="header-section-number">4.1</span> Allometry</h2>
+</header><section id="allometric-equations" class="level2" data-number="4.1"><h2 data-number="4.1" class="anchored" data-anchor-id="allometric-equations">
+<span class="header-section-number">4.1</span> Allometric Equations</h2>
 <section id="indirect-measurement" class="level3"><h3 class="anchored" data-anchor-id="indirect-measurement">Indirect Measurement</h3>
 <p>Every carbon number in this book rests on a step that is easy to miss. Nobody weighs a standing tree. Field crews measure diameter, sometimes height, and a statistical model converts those measurements into biomass. That model is an allometric equation, and it was fitted somewhere else, on other trees, by someone who cut them down and weighed them.</p>
 <p>This is the largest single source of error in most forest carbon estimates, and it is the one least visible in a project report, because the equation appears as a line of code rather than a measurement with an error bar. A verifier who checks the field data and the arithmetic but never asks where the equation came from has checked the easy part.</p>
@@ -401,7 +401,7 @@ window.Quarto = {
 <div class="cell">
 <details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/summary.html">summary</a></span><span class="op">(</span><span class="va">eq</span><span class="op">$</span><span class="va">sample_size</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output cell-output-stdout">
-<pre><code>#    Min. 1st Qu.  Median    Mean 3rd Qu.    Max.    NA's 
+<pre><code>#    Min. 1st Qu.  Median    Mean 3rd Qu.    Max.     NAs 
 #    9.00   10.25   13.00   25.95   35.50  150.00       2</code></pre>
 </div>
 </div>
@@ -568,7 +568,7 @@ window.Quarto = {
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Drafted 20 September 2026 on two public pairings of field plots with airborne laser scanning, the Smithsonian Conservation Biology Institute census under United States Geological Survey lidar, and the Quebec permanent sample plot network under the province’s open lidar. Both are committed to this repository and need no network. Every number in the prose is computed by a chunk on this page. The chapter begins where the plot design chapter ended, with a plot network already designed and measured, and it ends at a fitted model and the evidence that the model is worth trusting. Converting a diameter into mass belongs to the allometry chapter and the error budget belongs to the chapter after it.</p>
+<p>Drafted 20 September 2026 on two public pairings of field plots with airborne laser scanning, the Smithsonian Conservation Biology Institute census under United States Geological Survey lidar, and the Quebec permanent sample plot network under the province’s open lidar. Both are committed to this repository and need no network. Every number in the prose is computed by a chunk on this page. The chapter begins where the plot design chapter ended, with a plot network already designed and measured, and it ends at a fitted model and the evidence that the model is worth trusting. Converting a diameter into mass belongs to the allometric equations section and the error budget belongs to the uncertainty chapter.</p>
 </div>
 </div>
 <div class="cell">
@@ -643,9 +643,9 @@ window.Quarto = {
 <span><span class="va">r2_lm</span> <span class="op">&lt;-</span> <span class="fl">1</span> <span class="op">-</span> <span class="va">rmse_lm</span><span class="op">^</span><span class="fl">2</span> <span class="op">/</span> <span class="fu">stats</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/r/stats/cor.html">var</a></span><span class="op">(</span><span class="va">scbi</span><span class="op">$</span><span class="va">ba_ha</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<p>The random forest scored on its own training data reported a root mean square error of 6.6 square metres per hectare. Held out of the fitting in ten random folds, the same model reported 14.68, so the in-sample figure flattered it by a factor of 2.2. The linear model reported 14.21 against a standard deviation of 14.34, which is what predicting the mean of the plots would have cost, so the explained variance was 0.017 for the linear model and -0.049 for the random forest.</p>
+<p>The random forest scored on its own training data reported a root mean square error of 6.56 square metres per hectare. Held out of the fitting in ten random folds, the same model reported 14.69, so the in-sample figure flattered it by a factor of 2.2. The linear model reported 14.21 against a standard deviation of 14.34, which is what predicting the mean of the plots would have cost, so the explained variance was 0.017 for the linear model and -0.05 for the random forest.</p>
 <p>Neither model has any skill, and the reason is in the flight date rather than in the fitting. A December flight over a deciduous forest measures branches, so canopy cover ran from 0.42 to 0.99 where a closed summer canopy would sit near one, and a height metric taken through leafless crowns carries little of the stem packing that basal area counts.</p>
-<p>The gap between 6.6 and 14.68 is the one a reader is most likely to reproduce by accident, because the commonest way to produce it is a single argument. Several widely used prediction functions take new data through an argument named <code>newdata</code>, and passing it as <code>data</code> instead leaves the argument unread, so the function returns the fitted values and the reported test error is a training error wearing the name of a test.</p>
+<p>The gap between 6.56 and 14.69 is the one a reader is most likely to reproduce by accident, because the commonest way to produce it is a single argument. Several widely used prediction functions take new data through an argument named <code>newdata</code>, and passing it as <code>data</code> instead leaves the argument unread, so the function returns the fitted values and the reported test error is a training error wearing the name of a test.</p>
 </section><section id="spatial-cross-validation" class="level3"><h3 class="anchored" data-anchor-id="spatial-cross-validation">Spatial Cross-Validation</h3>
 <p>Random folds scatter the held-out quadrats through the plot, so almost every test quadrat has a neighbour in the training set twenty metres away. Blocked folds hold out whole patches of ground instead, and nearest neighbour distance matching chooses folds so that the distances from test quadrat to training data resemble the distances a real prediction would face.</p>
 <div class="cell">
@@ -670,7 +670,7 @@ window.Quarto = {
 <span><span class="va">rmse_block</span> <span class="op">&lt;-</span> <span class="fu">rmse</span><span class="op">(</span><span class="va">scbi</span><span class="op">$</span><span class="va">ba_ha</span>, <span class="fu">cv_predict</span><span class="op">(</span><span class="va">block_id</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<p>Blocked folds returned a root mean square error of 14.75 square metres per hectare against the 14.68 the random folds returned, a difference of 0.4 per cent. The gap is small here, and that is the expected result rather than a reassuring one, because a model with no skill has no borrowed neighbourhood information to lose. The blocked estimate is the honest one in both cases, and the next section shows what the two disagree by when a model does have something to lose.</p>
+<p>Blocked folds returned a root mean square error of 14.68 square metres per hectare against the 14.69 the random folds returned, a difference of -0.1 per cent. The gap is small here, and that is the expected result rather than a reassuring one, because a model with no skill has no borrowed neighbourhood information to lose. The blocked estimate is the honest one in both cases, and the next section shows what the two disagree by when a model does have something to lose.</p>
 </section><section id="area-of-applicability" class="level3"><h3 class="anchored" data-anchor-id="area-of-applicability">Area of Applicability</h3>
 <p>A fitted model will return a number for every cell it is handed, including cells whose predictors sit outside anything it was trained on. The area of applicability marks the ground where the model’s cross-validated error still describes what it is doing, by measuring how far each cell sits from the training data in the space of the predictors, weighted by how much the model leans on each one.</p>
 <div class="cell">
@@ -721,7 +721,7 @@ window.Quarto = {
 <span><span class="va">forced</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html">min</a></span><span class="op">(</span><span class="va">n_seq</span><span class="op">[</span><span class="fl">20</span> <span class="op">*</span> <span class="fl">1.645</span> <span class="op">/</span> <span class="fu"><a href="https://rdrr.io/r/base/MathFun.html">sqrt</a></span><span class="op">(</span><span class="va">n_seq</span><span class="op">)</span> <span class="op">&lt;=</span> <span class="fl">10</span><span class="op">]</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<p>Measured on the blocked cross-validation, the first test returned 42.9 per cent against a limit of 20, so the model fails. The second returned 2.79 per cent against a limit of 10, so it passes comfortably, and it passes for a reason that has nothing to do with the model. Dividing by the square root of the plot count means that any model sitting just inside the first test satisfies the second as soon as there are 11 validation plots, since 20 per cent times 1.645 over the square root of 11 is 9.92 per cent. Above that count the two tests are not two tests. The first does all the work and the second records how many plots were installed.</p>
+<p>Measured on the blocked cross-validation, the first test returned 42.7 per cent against a limit of 20, so the model fails. The second returned 2.78 per cent against a limit of 10, so it passes comfortably, and it passes for a reason that has nothing to do with the model. Dividing by the square root of the plot count means that any model sitting just inside the first test satisfies the second as soon as there are 11 validation plots, since 20 per cent times 1.645 over the square root of 11 is 9.92 per cent. Above that count the two tests are not two tests. The first does all the work and the second records how many plots were installed.</p>
 </div>
 </div>
 
@@ -1262,8 +1262,8 @@ Chave, J., Réjou-Méchain, M., Búrquez, A., Chidumayo, E., Colgan, M. S., Deli
   </script><script type="application/javascript">
   window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
   </script><nav class="page-navigation" aria-label="Page"><div class="nav-page nav-page-previous">
-      <a href="../../03-classification/markdowns/03-classification.html" class="pagination-link" aria-label="Classification">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Classification</span></span>
+      <a href="../../03-classification/markdowns/03-classification.html" class="pagination-link" aria-label="Activity Data">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Activity Data</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
@@ -1273,7 +1273,7 @@ Chave, J., Réjou-Méchain, M., Búrquez, A., Chidumayo, E., Colgan, M. S., Deli
   </div>
 </nav><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb28" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
-<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "Biomass"</span></span>
+<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "Allometry"</span></span>
 <span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
 <span id="cb28-4"><a href="#cb28-4" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb28-5"><a href="#cb28-5" aria-hidden="true" tabindex="-1"></a>{{&lt; include /archive/style/_tables.qmd &gt;}}</span>

@@ -169,7 +169,7 @@ window.Quarto = {
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../01-area/markdowns/01-area.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Area</span></span></a>
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Area and Geometry</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -181,13 +181,13 @@ window.Quarto = {
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../03-classification/markdowns/03-classification.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Classification</span></span></a>
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Activity Data</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../04-biomass/markdowns/04-biomass.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Biomass</span></span></a>
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Allometry</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -198,14 +198,14 @@ window.Quarto = {
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../06-additionality/markdowns/06-additionality.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Additionality</span></span></a>
+  <a href="../../06-risk/markdowns/06-risk.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Reversals and Leakage</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../07-risk/markdowns/07-risk.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Risk</span></span></a>
+  <a href="../../07-additionality/markdowns/07-additionality.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Additionality</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -967,11 +967,11 @@ window.Quarto = {
 <div class="cell">
 <details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># Creek Fire dNBR from Sentinel-2 Level-2A, Microsoft Planetary Computer,</span></span>
 <span><span class="co"># https://planetarycomputer.microsoft.com/dataset/sentinel-2-l2a</span></span>
-<span><span class="co"># written by the creek-sits chunk of the classification chapter</span></span>
+<span><span class="co"># written by the creek-sits chunk of the activity data chapter</span></span>
 <span><span class="va">dnbr</span> <span class="op">&lt;-</span> <span class="fu">terra</span><span class="fu">::</span><span class="fu"><a href="https://rspatial.github.io/terra/reference/rast.html">rast</a></span><span class="op">(</span><span class="st">"../../03-classification/data/creek_dnbr.tif"</span><span class="op">)</span> <span class="op">/</span> <span class="fl">1000</span></span>
 <span><span class="co"># MTBS annual burn severity mosaic 2020, USFS GTAC, through Google Earth Engine,</span></span>
 <span><span class="co"># https://developers.google.com/earth-engine/datasets/catalog/USFS_GTAC_MTBS_annual_burn_severity_mosaics_v1</span></span>
-<span><span class="co"># written by the creek-mtbs chunk of the classification chapter</span></span>
+<span><span class="co"># written by the creek-mtbs chunk of the activity data chapter</span></span>
 <span><span class="va">sev</span> <span class="op">&lt;-</span> <span class="fu">terra</span><span class="fu">::</span><span class="fu"><a href="https://rspatial.github.io/terra/reference/rast.html">rast</a></span><span class="op">(</span><span class="st">"../../03-classification/data/creek_mtbs_2020.tif"</span><span class="op">)</span></span>
 <span><span class="va">cls</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"Unburned to Low"</span>, <span class="st">"Low"</span>, <span class="st">"Moderate"</span>, <span class="st">"High"</span><span class="op">)</span></span>
 <span><span class="va">cells</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html">data.frame</a></span><span class="op">(</span>cell <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html">seq_len</a></span><span class="op">(</span><span class="fu">terra</span><span class="fu">::</span><span class="fu"><a href="https://rspatial.github.io/terra/reference/dimensions.html">ncell</a></span><span class="op">(</span><span class="va">sev</span><span class="op">)</span><span class="op">)</span>,</span>
@@ -1029,7 +1029,7 @@ window.Quarto = {
 </table>
 </div>
 </div>
-<p>The random draw matched the map, χ² = 0.357, <em>p</em> = 0.948. The access draw did not, χ² = 13.646, <em>p</em> = 0.004, because it put 35 plots in moderate severity against 20 in the random draw. Both <em>p</em> values were simulated from 2,000 replicates, because the expected count in the unburned to low class was below five. The same test applies to the reference points of the classification chapter, before any map is trained on them.</p>
+<p>The random draw matched the map, χ² = 0.357, <em>p</em> = 0.948. The access draw did not, χ² = 13.646, <em>p</em> = 0.004, because it put 35 plots in moderate severity against 20 in the random draw. Both <em>p</em> values were simulated from 2,000 replicates, because the expected count in the unburned to low class was below five. The same test applies to the reference points of the activity data chapter, before any map is trained on them.</p>
 </section><section id="sample-power" class="level3"><h3 class="anchored" data-anchor-id="sample-power">Sample Power</h3>
 <p>The number of plots a class needs depends on how much the measured variable varies within it. The sample size for each class was</p>
 <p><span class="math display">\[n = \left(\frac{(z_{\alpha} + z_{\beta})\,\sigma}{D}\right)^2\]</span></p>
@@ -1085,7 +1085,7 @@ window.Quarto = {
 </table>
 </div>
 </div>
-<p>The unburned to low class needed 344 plots and the high severity class 13. The low end needed the most plots because its mean dNBR was smallest against its spread. The classification chapter found the same low end hardest to separate, so an equal number of plots per class would leave the hardest classes the least covered.</p>
+<p>The unburned to low class needed 344 plots and the high severity class 13. The low end needed the most plots because its mean dNBR was smallest against its spread. The activity data chapter found the same low end hardest to separate, so an equal number of plots per class would leave the hardest classes the least covered.</p>
 </section><section id="conclusions" class="level3"><h3 class="anchored" data-anchor-id="conclusions">Conclusions</h3>
 <p>The census at Front Royal was complete, so every design in this chapter could be marked against an answer rather than defended by an argument, and four results came out of that marking.</p>
 <p>A sample size computed from the standard formula targets the middle of a distribution of outcomes, so forty plots that return a median half-width of 10.1 per cent against a 10 per cent threshold passed 46 per cent of the time and 55 plots were needed before passing became reliable. Eligibility is a random variable and a project that budgets for the median has budgeted for a coin toss.</p>
@@ -1299,14 +1299,14 @@ class        : LAS (v1.2 format 1)
 </div>
 </div>
 <div class="cell-output cell-output-stdout">
-<pre><code># class       : SpatRaster 
+<pre><code># class       : SpatRaster
 # size        : 180, 180, 1  (nrow, ncol, nlyr)
 # resolution  : 0.5, 0.5  (x, y)
 # extent      : 481260, 481350, 3812921, 3813011  (xmin, xmax, ymin, ymax)
-# coord. ref. : NAD83 / UTM zone 12N (EPSG:26912) 
+# coord. ref. : NAD83 / UTM zone 12N (EPSG:26912)
 # source(s)   : memory
-# name        :     Z 
-# min value   :  0.00 
+# name        :     Z
+# min value   :     0
 # max value   : 32.07</code></pre>
 </div>
 </div>
@@ -1356,12 +1356,12 @@ class        : LAS (v1.2 format 1)
 <tr class="odd">
 <td style="text-align: right;">0.03</td>
 <td style="text-align: right;">0.3</td>
-<td style="text-align: right;">4373</td>
+<td style="text-align: right;">4374</td>
 </tr>
 <tr class="even">
 <td style="text-align: right;">0.05</td>
 <td style="text-align: right;">0.3</td>
-<td style="text-align: right;">3960</td>
+<td style="text-align: right;">3962</td>
 </tr>
 <tr class="odd">
 <td style="text-align: right;">0.07</td>
@@ -1376,7 +1376,7 @@ class        : LAS (v1.2 format 1)
 <tr class="odd">
 <td style="text-align: right;">0.03</td>
 <td style="text-align: right;">0.6</td>
-<td style="text-align: right;">4353</td>
+<td style="text-align: right;">4355</td>
 </tr>
 <tr class="even">
 <td style="text-align: right;">0.05</td>
@@ -1411,7 +1411,7 @@ class        : LAS (v1.2 format 1)
 <tr class="even">
 <td style="text-align: right;">0.10</td>
 <td style="text-align: right;">1.0</td>
-<td style="text-align: right;">574</td>
+<td style="text-align: right;">572</td>
 </tr>
 <tr class="odd">
 <td style="text-align: right;">0.03</td>
@@ -1426,7 +1426,7 @@ class        : LAS (v1.2 format 1)
 <tr class="odd">
 <td style="text-align: right;">0.07</td>
 <td style="text-align: right;">1.5</td>
-<td style="text-align: right;">487</td>
+<td style="text-align: right;">486</td>
 </tr>
 <tr class="even">
 <td style="text-align: right;">0.10</td>
@@ -1437,7 +1437,7 @@ class        : LAS (v1.2 format 1)
 </table>
 </div>
 </div>
-<p>Stem density ranges from 368 to 4,373 stems per hectare, a spread of 11.9-fold, on one cloud, with one canopy height model, and no field measurement involved anywhere. The choice of two coefficients moved the answer by more than an order of magnitude.</p>
+<p>Stem density ranges from 368 to 4,374 stems per hectare, a spread of 11.9-fold, on one cloud, with one canopy height model, and no field measurement involved anywhere. The choice of two coefficients moved the answer by more than an order of magnitude.</p>
 <p>That should be read alongside the allometry chapter, where five defensible published equations applied to the same eighty-four oaks returned totals spanning 4.75-fold. The window function is a larger lever than the allometric equation, and it receives a small fraction of the scrutiny.</p>
 <p>The simpler alternative of a fixed window is no safer.</p>
 <div class="cell">
@@ -2111,13 +2111,13 @@ class        : LAS (v1.2 format 1)
   </script><script type="application/javascript">
   window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
   </script><nav class="page-navigation" aria-label="Page"><div class="nav-page nav-page-previous">
-      <a href="../../01-area/markdowns/01-area.html" class="pagination-link" aria-label="Area">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Area</span></span>
+      <a href="../../01-area/markdowns/01-area.html" class="pagination-link" aria-label="Area and Geometry">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Area and Geometry</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../../03-classification/markdowns/03-classification.html" class="pagination-link" aria-label="Classification">
-        <span class="nav-page-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Classification</span></span> <i class="bi bi-arrow-right-short"></i>
+      <a href="../../03-classification/markdowns/03-classification.html" class="pagination-link" aria-label="Activity Data">
+        <span class="nav-page-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Activity Data</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
