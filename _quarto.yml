@@ -65,6 +65,8 @@ format:
     toc: true
     reference-doc: archive/style/reference.docx
     highlight-style: github
+    fig-width: 6.5       # the width of the Word text, so that lettering in a figure keeps its size
+    fig-height: 4.64
     df-print: kable
     tbl-colwidths: false
 

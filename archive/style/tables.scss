@@ -1,5 +1,5 @@
 /*-- scss:defaults --*/
-// Book table style for the website. Table text is 14 pixels against 17 for the body.
+// Book style for the website, for tables, images and code. Table text is 14 pixels against 17 for the body.
 $table-font-size: 14px !default;
 $table-rule: 1px solid #bdbdbd !default;
 
@@ -41,6 +41,17 @@ main table.table code {
 main caption,
 main figcaption.quarto-float-tbl {
   text-align: left !important;
+}
+
+// Every image fills the text column from edge to edge and keeps its shape.
+// An image that would stand taller than 1,100 pixels is held to that height and set in the middle.
+main img.figure-img,
+main img.img-fluid {
+  display: block;
+  width: 100% !important;
+  height: auto !important;
+  max-height: 1100px;
+  object-fit: contain;
 }
 
 // Code panels and the console text they print, 12 pixels against 17 for the body
