@@ -4,123 +4,126 @@
 
 A single forest carbon credit represents one tonne of carbon dioxide reduced or removed. No instrument measures that tonne, because it is the final term of a long calculation. Activity data from classified satellite imagery are multiplied by emission factors derived from field plots, airborne laser scanning and allometric models. The product is differenced against a modelled baseline or crediting level. Each term is an estimate with its own sampling, measurement and model error, and each passes that error to the next.
 
-That error is reported as a confidence interval around the estimate, and the true reduction may lie near its lower bound, where more tonnes are credited than were reduced. Carbon standards therefore deduct credits for uncertainty, and a wider interval brings a larger deduction. The improved forest management methodology of the American Carbon Registry (ACR) allows ±10% of the mean at 90% confidence and deducts only the excess, so 14% uncertainty costs 4% of credits [@acr2024ifm, pp. 71, 72]. VM0048, Verra's consolidated methodology for reducing deforestation, discounts carbon stock changes through its module VMD0055, which requires more sampling above 100% uncertainty [@verra2024vmd0055, p. 24]. The Carbon Fund of the Forest Carbon Partnership Facility (FCPF) sets aside nothing at 15% uncertainty or less, rising in steps to 15% of emission reductions above 100% [@fcpf2024buffer, pp. 6, 7]. The ART Standard (V3.0), The REDD+ Environmental Excellence Standard of the Architecture for REDD+ Transactions (ART), applies no threshold and deducts `r round(100 * 0.524417 / 1.645006, 1)`% of the half-width of the 90% confidence interval [@art2026trees, pp. 58, 59]. A half-width of 30% therefore costs `r round(0.524417 * 30 / 1.645006, 1)`% of emission reductions, and the participant recovers credits when uncertainty over the whole crediting period is lower [@art2026trees, p. 58].
+The bridge from field plots to lidar canopy height to a satellite time series is the method of this book. Field inventories and remote sensing "are most effective when used synergistically in an integrated manner" [@goetz2015, p. 8]. The same review concluded that technology transfer "has to occur hand-in-hand with capacity building efforts" (p. 19). This book is written in that spirit, with working code that a national forest inventory team can run on its own plots and imagery.
 
-A confidence interval does not account for a tonne lost after crediting, so a second deduction insures against reversals, whether caused by fire, storm, insects or a landowner's withdrawal. Each standard withholds a share of the credits it issues in a pooled buffer account, from which a reversal is covered. ACR projects must have measures in place, such as buffer contributions, "to compensate fully for any Reversal" [@acr2024ifm, p. 20]. ART cancels buffer credits equal to the reversed volume, and a participant whose contributions fall short must replenish the deficit [@art2026trees, pp. 55, 56]. Verra issues no further credits after an avoidable reversal "until the deficit is remedied" [@verra2025vcs, p. 21]. Together, the two deductions protect the participant, the registry and the wider offset market from credits for carbon that is no longer stored.
+Every estimate is reported with a confidence interval, and the true reduction may lie near its lower bound, where more tonnes are credited than were reduced. Carbon standards therefore deduct credits for uncertainty, and a wider interval brings a larger deduction. The improved forest management methodology of the American Carbon Registry (ACR) allows ±10% of the mean at 90% confidence and deducts only the excess, so 14% uncertainty costs 4% of credits [@acr2024ifm, pp. 71, 72]. VM0048, Verra's consolidated methodology for reducing deforestation, discounts carbon stock changes through its module VMD0055, which requires more sampling above 100% uncertainty [@verra2024vmd0055, p. 24]. The Carbon Fund of the Forest Carbon Partnership Facility (FCPF) sets aside nothing at 15% uncertainty or less, rising in steps to 15% of emission reductions above 100% [@fcpf2024buffer, pp. 6, 7]. The ART Standard (V3.0), The REDD+ Environmental Excellence Standard of the Architecture for REDD+ Transactions (ART), applies no threshold and deducts `r round(100 * 0.524417 / 1.645006, 1)`% of the half-width of the 90% confidence interval [@art2026trees, pp. 58, 59]. A half-width of 30% therefore costs `r round(0.524417 * 30 / 1.645006, 1)`% of emission reductions, and the participant recovers credits when uncertainty over the whole crediting period is lower [@art2026trees, p. 58].
 
-Under California's compliance offset programme, administered by the California Air Resources Board (CARB), a forest project lasts 100 years beyond its last credit [@carb2015forest, p. 7]. Over those decades, the owner's planning, fuel management and mitigation work can lower the risk of a reversal, and the owner's conduct decides who pays for one [@carb2015forest, p. 135]. An unintentional reversal is one "that is not the result of the forest owner's negligence, gross negligence, or willful intent, such as a reversal due to a pest or disease outbreak, catastrophic weather event, wildfire" [@carb2026regulation, p. 46]. An intentional reversal is one caused by that negligence or intent, or by "an overestimate of tree volume or biomass by an approved growth model" [@carb2026regulation, p. 22]. A bark beetle outbreak is therefore covered by the Forest Buffer Account unless the owner was negligent or the growth model overstated the stand. After an intentional reversal, "the forest owner must turn in valid compliance instruments" [@carb2026regulation, p. 358]. Preparation also lowers the buffer contribution, because fire risk reduction work confirmed by the fire protection agency cuts the wildfire component of the risk rating from 4% to 2% [@carb2015forest, p. 135]. Wildfires in the programme "depleted nearly one-fifth of the total buffer pool in less than a decade" [@badgley2022, p. 1]. ACR sets a project's wildfire risk, from 4% to 12%, by the national Wildfire Hazard Potential map [@acr2024risk, pp. 14, 15; @dillon2023whp]. California classifies its fire hazard severity zones by fuel loading, slope and fire weather [@caprc4202, sec. 4202].
+Deductions also insure against reversals, through buffer pool contribution rates and penalties. Each participant pays credits into the pool at a rate set by its risk [@acr2023standard, p. 31; @verra2025vcs, p. 20], up to 25% under the ART Standard (V3.0), or 30% for five years after a reversal [@art2026trees, pp. 55, 56]. ACR sets a project's wildfire risk, from 4% to 12%, by the national Wildfire Hazard Potential map [@acr2024risk, pp. 14, 15; @dillon2023whp]. The pool spares participants a large and sudden financial loss and keeps credits already sold valid. Its rates police the market over the long term, because a programme that lowers its risk keeps more of its credits. Under ACR, the pool covers an unintentional reversal, but an intentional one costs the project the full number of credits issued to date [@acr2023standard, p. 33].
 
-National greenhouse gas inventories must also decide whether a loss was natural or human-caused. In 2003, the Intergovernmental Panel on Climate Change (IPCC) adopted the managed land proxy, under which every flux on managed land is reported as anthropogenic [@ipcc2010revisiting, p. 24]. One severe fire season can therefore cause a reversal in a jurisdictional programme [@art2026trees, p. 55]. Global models count only direct human effects [@ipcc2024reconciling, p. 5], and @grassi2023 found a gap of 6.7 Gt CO~2~ yr^-1^ between inventories and models for 2000 to 2020 (p. 1094). The IPCC returned to the problem in 2006, 2013, 2019 and 2024 [@ipcc2006gl, p. 1.5; @ipcc2014kp, p. 2.31; @ipcc2019refinement, p. 2.68; @ipcc2024reconciling, p. 5], and its 2019 Refinement lets countries report natural disturbances separately. The ART Standard (V3.0) lets a participant exclude only events "beyond the control of and not materially influenced by a country" [@art2026trees, p. 43]. The reversals and leakage chapter closes with a demonstration of that separation.
+Under California's compliance offset programme, administered by the California Air Resources Board (CARB), a forest project lasts 100 years beyond its last credit [@carb2015forest, p. 7]. Over those decades, the owner's planning, fuel management and mitigation work can lower the risk of a reversal, and the owner's conduct decides who pays for one [@carb2015forest, p. 135]. An unintentional reversal is one "that is not the result of the forest owner's negligence, gross negligence, or willful intent, such as a reversal due to a pest or disease outbreak, catastrophic weather event, wildfire" [@carb2026regulation, p. 46]. An intentional reversal is one caused by that negligence or intent, or by "an overestimate of tree volume or biomass by an approved growth model" [@carb2026regulation, p. 22]. A bark beetle outbreak is therefore covered by the Forest Buffer Account unless the owner was negligent or the growth model overstated the stand. After an intentional reversal, "the forest owner must turn in valid compliance instruments" [@carb2026regulation, p. 358]. Fire risk reduction work confirmed by the fire protection agency cuts the wildfire component of the risk rating from 4% to 2% [@carb2015forest, p. 135]. Wildfires in the programme "depleted nearly one-fifth of the total buffer pool in less than a decade" [@badgley2022, p. 1]. California classifies its fire hazard severity zones by fuel loading, slope and fire weather [@caprc4202, sec. 4202].
 
-ACR, ART and Verra each set their own principles, because rules cannot cover every case. Verra's guide decisions "where requirements do not address specific project situations" [@verra2025vcs, p. 10]. ACR's are designed to give "a fair and true accounting" [@acr2023standard, p. 13], and ART's include "accounting for the uncertainty of data and the risks of leakage and reversals" [@art2026trees, p. 13]. @tbl-principles merges the accounting principles of all three with those of ISO 14064-3, the audit standard, into six requirements. The IPCC also defines completeness, consistency, accuracy and transparency for national inventories [@ipcc2006gl, pp. G.2, G.4, G.11].
+National greenhouse gas inventories must also decide whether a loss was natural or human-caused. In 2003, the Intergovernmental Panel on Climate Change (IPCC) adopted the managed land proxy, under which every flux on managed land is reported as anthropogenic [@ipcc2010revisiting, p. 24]. The ART Standard (V3.0) credits a country or province against its average emissions over five years, so one severe fire season can cause a reversal [@art2026trees, pp. 24, 33, 55]. Global models count only direct human effects [@ipcc2024reconciling, p. 5], and @grassi2023 found a gap of 6.7 Gt CO~2~ yr^-1^ between inventories and models for 2000 to 2020 (p. 1094). The IPCC returned to the problem in 2006, 2013, 2019 and 2024 [@ipcc2006gl, p. 1.5; @ipcc2014kp, p. 2.31; @ipcc2019refinement, p. 2.68; @ipcc2024reconciling, p. 5], and its 2019 Refinement lets countries report natural disturbances separately. The ART Standard (V3.0) lets a participant exclude only events "beyond the control of and not materially influenced by a country" [@art2026trees, p. 43]. The reversals and leakage chapter closes with a demonstration of that separation.
 
-::: {#tbl-principles tbl-align="left"}
+This book adopts the accounting and audit principles of ACR, ART and Verra to improve the accuracy, rigour and integrity of its emissions estimates.[^principles] It works through the calculation term by term in the order that a validation and verification body audits it, and follows the ACR methodology, VM0048 and the ART Standard (V3.0) [@acr2024ifm; @verra2024vm0048; @art2026trees]. Each chapter computes one estimate and its error in code on public data, and shows what the error statistic changes in practice. Every estimate is first made as accurate as the data allow, and conservative values then "address any residual uncertainty" [@verra2025vcs, pp. 10, 11].
 
-| **Requirement** | **ACR, ART and Verra** | **ISO 14064-3** |
-|:---|:---|:---|
-| Count every relevant source and sink | Relevance, completeness | |
-| Use the same method in every year | Consistency | |
-| Reduce bias and uncertainty | Accuracy | |
-| Show evidence that others can check | Transparency | Evidence-based approach, documentation, fair presentation |
-| Choose cautious values that do not overstate a reduction | Conservativeness | Conservativeness |
-| Keep the audit objective | | Impartiality |
+[^principles]: ACR, ART and Verra each set their own principles, because rules cannot cover every case. Verra's guide decisions "where requirements do not address specific project situations" [@verra2025vcs, p. 10]. ACR's are designed to give "a fair and true accounting" [@acr2023standard, p. 13], and ART's include "accounting for the uncertainty of data and the risks of leakage and reversals" [@art2026trees, p. 13]. The three share six accounting principles for greenhouse gases (GHG), given here in ACR's wording [@acr2023standard, p. 13; @art2026tvvs, p. 14; @verra2025vcs, p. 11].
 
-Greenhouse gas accounting principles. ACR [@acr2023standard, p. 13]; ART [@art2026tvvs, p. 14]; Verra [@verra2025vcs, p. 11]; ISO 14064-3, standard of the International Organization for Standardization [@iso2019ghg, p. 8].
+    | Principle | Audit considerations |
+    |:-----------------|:---------------------------------------------------|
+    | Relevance | Select the GHG sources, GHG sinks, GHG reservoirs, data, and methodologies appropriate to the needs of the intended user. |
+    | Completeness | Include all relevant GHG emissions and removals. |
+    | Consistency | Use consistent methodologies for meaningful comparisons of emissions over time. |
+    | Accuracy | Reduce bias and uncertainties as far as is practical. |
+    | Transparency | Disclose sufficient and appropriate GHG-related information to allow intended users to make decisions with reasonable confidence. |
+    | Conservativeness | Use conservative assumptions, values, and procedures to ensure that GHG emission reductions or removals are not overestimated. |
 
-:::
+    Their audits follow ISO 14064-3 of the International Organization for Standardization, which has five principles of its own [@iso2019ghg, p. 8; @acr2023standard, p. 57; @art2026tvvs, p. 14; @verra2025vcs, p. 79].
 
-This book adopts all six requirements to improve the accuracy, rigour and integrity of its emissions estimates. It works through the calculation term by term in the order that a validation and verification body audits it, and follows the ACR methodology, VM0048 and the ART Standard (V3.0) [@acr2024ifm; @verra2024vm0048; @art2026trees]. Each chapter computes one estimate and its error in code on public data, and shows what the error statistic changes in practice. Every estimate is first made as accurate as the data allow, and conservative values then "address any residual uncertainty" [@verra2025vcs, pp. 10, 11].
+    | Principle | Audit considerations |
+    |:-----------------|:---------------------------------------------------|
+    | Impartiality | The validation and verification body must be objective and free from bias or conflicts of interest. |
+    | Evidence-based approach | Conclusions must be based on verifiable evidence rather than assumptions. |
+    | Fair presentation | Claims must be reported clearly, including any discrepancies. |
+    | Documentation | All audit processes and outcomes must be thoroughly documented. |
+    | Conservativeness | Use conservative assumptions where uncertainties exist to avoid over-crediting. |
+
+    The IPCC also defines completeness, consistency, accuracy and transparency for national inventories [@ipcc2006gl, pp. G.2, G.4, G.11].
 
 ## Uncertainty Waypoints {.unnumbered}
 
-No instrument directly measures the credited tonne, so a forest carbon market depends on assurance that terms were estimated accurately, or within an accepted margin. A more accurate estimate serves every participant, because a narrower interval lowers the programme's deduction and gives the registry and the buyer a credit that represents a reduced tonne. Among 18 country programmes in the FCPF Carbon Fund, uncertainties in historical emissions "amounted to 10–30% in more than half of the countries" [@neeff2021, pp. 3, 9]. They came mainly from the estimates of forest area change and forest carbon density [@neeff2021, p. 16]. Within carbon density, the allometric model made up `r round(100 * 31 / 47)`% of the uncertainty in a single tree's biomass in Panama [@chave2004, p. 412]. In 1 ha plots near Kisangani, Democratic Republic of the Congo, the choice of model made up 76% of the total error [@picard2015, p. 811]. Across northern Colorado and southern Wyoming, allometry contributed 30–75% of biomass map uncertainty, and the remote sensing model contributed 25–70% [@vorster2020, p. 1]. Of 23 country reports, 91% quantified uncertainty in activity data and only 14% quantified it in biomass models [@butler2024, Table 1]. @fig-waypoints sets each source of error under its chapter.
+No instrument directly measures the credited tonne, so a forest carbon market depends on assurance that terms were estimated accurately, or within an accepted margin. More than half of the 18 country programmes in the FCPF Carbon Fund reported a margin of error of 10% to 30% on their baseline emissions [@neeff2021, pp. 3, 9]. The baseline is a programme's average yearly emissions over past years, and the margin is a percentage of that average at 90% confidence [@neeff2021, pp. 4, 9]. It came mainly from the estimates of forest area change and forest carbon density [@neeff2021, p. 16]. Within carbon density, the allometric model made up `r round(100 * 31 / 47)`% of the uncertainty in a single tree's biomass in Panama [@chave2004, p. 412]. In 1 ha plots near Kisangani, Democratic Republic of the Congo, the choice of model made up 76% of the total error [@picard2015, p. 811]. Across northern Colorado and southern Wyoming, allometry contributed 30–75% of biomass map uncertainty, and the remote sensing model contributed 25–70% [@vorster2020, p. 1]. Of 23 country reports, 91% quantified uncertainty in activity data and only 14% quantified it in biomass models [@butler2024, Table 1]. Where payments fall as uncertainty rises, "there is a perverse incentive for countries to omit or underestimate sources of uncertainty" (p. 8). @fig-waypoints sets each source of error under its chapter.
 
 ```{r}
 #| label: fig-waypoints
 #| fig-cap: "Sources of uncertainty by chapter. Percentage, share of 23 country reports that quantified the source [@butler2024, Table 1]. Layout after @kennedy2024 [Figure 3]."
 #| echo: false
-#| fig-width: 6.2
-#| fig-height: 8.35
-#| out-width: 5.6in
+#| fig-width: 7.4
+#| fig-height: 6.04
 #| dev: ragg_png
 # Share of 23 country reports to the UNFCCC that quantified each source, typed from
 # Butler et al. (2024), Table 1, column "Our assessment", https://doi.org/10.1186/s13021-024-00267-z
 # Layout after Kennedy et al. (2024), Figure 3, https://doi.org/10.1088/1748-9326/ad8be0
-W <- 6.2; H <- 8.35; m <- 0.10; g <- 0.07
-ink <- "#1F1F1F"; tint <- "#FFE9A6"; band <- "#E8E8E8"
-chip_col <- c(ad = "#BFE0C2", ef = "#F8D9B8", er = "#BCD4F2", un = "#D3C8EA")
+W <- 7.40; H <- 6.04; m <- 0.02; w <- 2.28
+x <- c(m, m + w + 0.10, W - m - w)
+ink <- "#1F1F1F"; tint <- "#FFE9A6"
+# One colour for each stage of the calculation, dark for the stage and light for its chapters.
+dark  <- c(area = "#2F7D4E", factor = "#B05C1E", reduction = "#3364AB")
+light <- c(area = "#BFE0C2", factor = "#F8D9B8", reduction = "#BCD4F2", uncertainty = "#D3C8EA")
 inch <- function(v) grid::unit(v, "in")
-txt <- function(label, x, y, size = 12, face = "plain")
-  grid::grid.text(label, inch(x), inch(H - y), gp = grid::gpar(fontsize = size, fontface = face, fontfamily = "Arial", lineheight = 0.92, col = ink))
-# A flat tile, for a band heading or a chapter name.
-flat <- function(x, y, w, h, label, fill, face = "plain") {
+txt <- function(label, x, y, size = 13.5, face = "plain", col = ink, just = "centre")
+  grid::grid.text(label, inch(x), inch(H - y), just = just, gp = grid::gpar(fontsize = size, fontface = face, fontfamily = "Arial", lineheight = 0.92, col = col))
+flat <- function(x, y, w, h, fill)
   grid::grid.rect(inch(x), inch(H - y), inch(w), inch(h), just = c("left", "top"), gp = grid::gpar(fill = fill, col = NA))
-  txt(label, x + w / 2, y + h / 2, 13, face)
-}
+stage <- function(x, y, w, label, s) { flat(x, y, w, 0.34, dark[s]); txt(label, x + w / 2, y + 0.17, 14, "bold", "white") }
+chapter <- function(x, y, label, s) { flat(x, y, w, 0.38, light[s]); txt(label, x + w / 2, y + 0.19, 13.5, "bold") }
 # A rounded box. status is "most" or "few" country reports, or "none" where the survey did not assess the source.
 rounded <- function(x, y, w, h, status)
   grid::grid.roundrect(inch(x), inch(H - y), inch(w), inch(h), just = c("left", "top"), r = inch(0.09),
                        gp = grid::gpar(fill = if (status == "none") "white" else tint, col = ink,
                                        lwd = if (status == "none") 1 else 2.6, lty = if (status == "few") "32" else "solid"))
-src <- function(x, y, w, h, label, status = "none", share = NULL) {
-  rounded(x, y, w, h, status)
-  if (is.null(share)) txt(label, x + w / 2, y + h / 2) else {
-    txt(label, x + (w - 0.78) / 2 + 0.04, y + h / 2)
-    txt(share, x + w - 0.44, y + h / 2 - 0.075, 14, "bold")
-    txt("of reports", x + w - 0.44, y + h / 2 + 0.115, 10)
+src <- function(x, y, label, status = "none", share = NULL, h = 0.50) {
+  rounded(x, y, w, h, status); mid <- y + h / 2
+  if (is.null(share)) txt(label, x + w / 2, mid) else {
+    txt(label, x + 0.73, mid)
+    txt(share, x + w - 0.45, mid - 0.08, 15, "bold")
+    txt("of reports", x + w - 0.45, mid + 0.115, 11)
   }
 }
-bh <- 0.34; ch <- 0.38; sh <- 0.48
-w2 <- (W - 2 * m - 0.12) / 2; x2 <- c(m, m + w2 + 0.12)
-w3 <- c(1.78, 2.20, 1.78); x3 <- m + c(0, 1.90, 4.22)
+to <- function(x0, y0, x1, y1)
+  grid::grid.segments(inch(x0), inch(H - y0), inch(x1), inch(H - y1), gp = grid::gpar(col = ink, fill = ink, lwd = 2.4),
+                      arrow = grid::arrow(length = inch(0.11), type = "closed"))
 grid::grid.newpage()
-y <- m
-# Area of forest change
-flat(m, y, W - 2 * m, bh, "Area of forest change", band); y <- y + bh + g
-flat(x2[1], y, w2, ch, "Area and Geometry", chip_col["ad"], "bold"); flat(x2[2], y, w2, ch, "Activity Data", chip_col["ad"], "bold"); y <- y + ch + g
-src(x2[1], y, w2, sh, "Boundary and\nplot position"); src(x2[2], y, w2, sh, "Classification error"); y <- y + sh + g
-src(x2[1], y, w2, sh, "Datum and projection"); src(x2[2], y, w2, sh, "Sampling error\nof area", "most", "91%"); y <- y + sh
-txt("\u00d7", W / 2, y + 0.13, 17); y <- y + 0.26
-# Emission factors
-flat(m, y, W - 2 * m, bh, "Emission factors", band); y <- y + bh + g
-flat(x2[1], y, w2, ch, "Mensuration", chip_col["ef"], "bold"); flat(x2[2], y, w2, ch, "Allometry", chip_col["ef"], "bold"); y <- y + ch + g
-src(x2[1], y, w2, sh, "Plot sampling error", "most", "87%"); src(x2[2], y, w2, sh, "Allometric\nbiomass model", "few", "14%"); y <- y + sh + g
-src(x2[1], y, w2, sh, "Tree measurement\nerror", "few", "4%"); src(x2[2], y, w2, sh, "Root-to-shoot ratio", "few", "13%"); y <- y + sh + g
-src(x2[2], y, w2, sh, "Remote sensing model"); y <- y + sh
-txt("\u2193", W / 2, y + 0.13, 15); y <- y + 0.26
-# Emission reduction
-flat(m, y, W - 2 * m, bh, "Emission reduction", band); y <- y + bh + g
-for (i in 1:3) flat(x3[i], y, w3[i], ch, c("Emissions", "Reversals and Leakage", "Additionality")[i], chip_col["er"], "bold")
-y <- y + ch + g
-for (i in 1:3) src(x3[i], y, w3[i], sh, c("Natural disturbance\nvariability", "Reversal", "Baseline model")[i])
-y <- y + sh
-txt("\u2193", W / 2, y + 0.13, 15); y <- y + 0.26
-# Uncertainty
-flat(x3[1], y, w3[1], sh, "Uncertainty", chip_col["un"], "bold")
-src(x3[2], y, w3[2] + 0.12 + w3[3], sh, "Every source propagated\nby Monte Carlo simulation"); y <- y + sh + 0.20
-# Key
-kh <- 0.98
-grid::grid.rect(inch(m), inch(H - y), inch(W - 2 * m), inch(kh), just = c("left", "top"), gp = grid::gpar(fill = NA, col = ink, lwd = 1.6))
-grid::grid.text("Key", inch(m + 0.17), inch(H - y - kh / 2), rot = 90, gp = grid::gpar(fontsize = 11, fontfamily = "Arial"))
-kw <- (W - 2 * m - 0.36 - 0.12 - 0.20) / 3; kx <- m + 0.36 + (0:2) * (kw + 0.10)
-key <- c("Quantified in most\ncountry reports", "Quantified in few\ncountry reports", "Not assessed\nin the survey")
+# Left, the area of forest change multiplied by the emission factors
+stage(x[1], 0.02, 2 * w + 0.10, "Area of forest change", "area")
+chapter(x[1], 0.42, "Area and Geometry", "area"); chapter(x[2], 0.42, "Activity Data", "area")
+src(x[1], 0.86, "Boundary and\nplot position");   src(x[2], 0.86, "Classification error")
+src(x[1], 1.42, "Datum and projection");          src(x[2], 1.42, "Sampling error\nof area", "most", "91%")
+txt("\u00d7", x[2] - 0.05, 2.07, 22, "bold")
+stage(x[1], 2.22, 2 * w + 0.10, "Emission factors", "factor")
+chapter(x[1], 2.62, "Mensuration", "factor");     chapter(x[2], 2.62, "Allometry", "factor")
+src(x[1], 3.06, "Plot sampling\nerror", "most", "87%", 0.78); src(x[1], 3.90, "Measurement\nerror", "few", "4%", 0.78)
+src(x[2], 3.06, "Allometric\nbiomass model", "few", "14%");   src(x[2], 3.62, "Root-to-shoot\nratio", "few", "13%")
+src(x[2], 4.18, "Remote sensing model")
+# Right, the emission reduction and its uncertainty
+to(x[2] + w + 0.06, 2.07, x[3] - 0.06, 2.07)
+stage(x[3], 0.02, w, "Emission reduction", "reduction")
+chapter(x[3], 0.42, "Emissions", "reduction");             src(x[3], 0.86, "Natural disturbance\nvariability")
+chapter(x[3], 1.46, "Reversals and Leakage", "reduction"); src(x[3], 1.90, "Reversal")
+chapter(x[3], 2.50, "Additionality", "reduction");         src(x[3], 2.94, "Baseline model")
+to(x[3] + w / 2, 3.48, x[3] + w / 2, 3.71)
+chapter(x[3], 3.74, "Uncertainty", "uncertainty");         src(x[3], 4.18, "Monte Carlo simulation\nof every source")
+# Key, the colours on the left and the percentages on the right
+ky <- 4.84; kh <- 1.18; kx <- x[2]; kw <- (W - m - 0.15 - kx - 0.20) / 3
+grid::grid.rect(inch(m), inch(H - ky), inch(W - 2 * m), inch(kh), just = c("left", "top"), gp = grid::gpar(fill = NA, col = ink, lwd = 1.6))
+txt("Colour", m + 0.15, ky + 0.19, 12.5, "bold", just = "left")
+txt("Stage of the calculation", m + 0.15, ky + 0.40, 12, just = "left")
+for (i in 1:4) flat(m + 0.15 + (i - 1) * 0.47, ky + 0.64, 0.41, 0.38, light[i])
+txt("Percentage", kx, ky + 0.19, 12.5, "bold", just = "left")
+txt("Butler et al. (2024), Table 1", W - m - 0.15, ky + 0.19, 12, just = "right")
+txt("Share of 23 country reports that quantified the source", kx, ky + 0.40, 12, just = "left")
 for (i in 1:3) {
-  rounded(kx[i], y + 0.14, kw, kh - 0.28, c("most", "few", "none")[i])
-  txt(key[i], kx[i] + kw / 2, y + kh / 2, 11)
+  rounded(kx + (i - 1) * (kw + 0.10), ky + 0.64, kw, 0.38, c("most", "few", "none")[i])
+  txt(c("Most reports", "Few reports", "Not assessed")[i], kx + (i - 1) * (kw + 0.10) + kw / 2, ky + 0.83, 12)
 }
 ```
 
+Inventory teams sometimes avoid uncertainty statistics, for fear of a wider error margin or a verifier's finding. This book takes the opposite approach and uses uncertainty as its calibration indicator. Every error term is quantified, including the model and allometric errors that the ART Standard (V3.0) leaves out of its deduction [@art2026trees, p. 58]. Each one is a waypoint that shows whether to correct a bias, redesign a sample, recalibrate a model or replace a method. Two such corrections are the error matrix for a mapped area [@olofsson2014gpg, p. 42] and model averaging for allometric models [@picard2015, p. 817].
+
 Most country programmes measured forest change "using sample-based methods", often stratified by a map [@neeff2021, p. 5]. Only a few "have had access to advanced remote sensing approaches for estimating carbon density through laser and radar" (p. 5). @goetz2015 had already argued that "capabilities exist now to meet operational needs for REDD+ measurement, reporting, and verification and reference levels" (p. 1). Their review found that calibrating aircraft measurements with field plots gave carbon stock maps "more accurate than those produced through stratification by forest type" (p. 6). The relationships between plots and lidar could then be "translated to imaging sensor data sets (whether optical or RaDAR) in order to map widely and consistently" (p. 8).
-
-That bridge, from field plots to lidar canopy height to a satellite time series, is the method of this book. Field inventories and remote sensing "are most effective when used synergistically in an integrated manner" [@goetz2015, p. 8]. The review concluded that technology transfer "has to occur hand-in-hand with capacity building efforts" (p. 19). This book is written in that spirit, with working code that a national forest inventory team can run on its own plots and imagery.
-
-Uncertainty statistics are typically unpopular with inventory teams, and sometimes avoided, for fear of wider error margins downstream or a verifier's finding on the calculation method. Where payments fall as uncertainty rises, "there is a perverse incentive for countries to omit or underestimate sources of uncertainty" [@butler2024, p. 8]. This book takes the opposite approach and uses uncertainty as its calibration indicator. Every error term is quantified, including the model and allometric errors that the ART Standard (V3.0) leaves out of its deduction [@art2026trees, p. 58]. Each estimate of error is a waypoint that determines whether a bias is corrected, a sample redesigned, a model recalibrated or a method replaced. The Kisangani model error "became negligible" once the models were weighted by Bayesian model averaging [@picard2015, p. 817]. In classification, the error matrix supports "estimating area based on the reference sample data" [@olofsson2014gpg, p. 42], so that a biased pixel count is replaced by an area estimate with its confidence interval.
 
 Data cubes are central to this book, and every satellite image example that follows is built with cube procedures. A data cube stores an image series on one grid, with dimensions "x (longitude or easting), y (latitude or northing), time, and bands" [@appel2019gdalcubes, p. 3]. This recent field of remote sensing combines geometry and statistics to control uncertainty across a whole time series. The geometry gives every cell a constant size and duration, so that each date is compared over the same ground. The statistics fill the gaps left by cloud [@simoes2021sits, p. 3], smooth the noise and track the error that remains at each date. The finished series is later used to separate natural disturbance from human activity.
 
 Monte Carlo simulation is the second method that runs through the book. It draws every input at random from its probability distribution and recomputes the estimate thousands of times, so that the spread of the results measures the uncertainty. The chapters apply it first to classifier training and rasters of activity data uncertainty, then to allometric models and their parameters, and then to emission factors. The uncertainty chapter runs it on the full calculation of emission reductions, for which the ART Standard (V3.0) requires "a simulation n of 10,000" [@art2026trees, p. 58].
-
-At jurisdictional scale, the ART Standard (V3.0) credits a country or province against its average emissions over five years [@art2026trees, pp. 24, 33]. Verra instead allocates a jurisdiction's baseline deforestation to each project by mapped risk [@verra2024vt0007, pp. 4, 5]. Reversal risk then sets the share of credits withheld in the buffer, which under ART is at most 25%, or 30% for five years after a reversal [@art2026trees, p. 56]. In the near term, the buffer spares participants a large and sudden financial loss and keeps credits already sold valid. In the long term, the contribution rate polices the market and makes it more resilient, because a programme that lowers its risk keeps more of its credits.
 
 ## Book Outline {.unnumbered}
 
@@ -244,7 +247,7 @@ p <- ggplot2::ggplot() +
 p
 ```
 
-Two public datasets carry the main demonstrations and are mapped in @fig-case-maps. The first is the Soaproot Saddle site of the National Ecological Observatory Network (NEON) in the Sierra Nevada of California. It was measured in 2019 and burned by the Creek Fire in September 2020. It is worked as an improved forest management project with a wildfire reversal under the ACR methodology. The second is Rondonia, Brazil, with Sentinel-2 time series and labelled reference points for forest cleared and burned in 2022. It is worked as an avoided unplanned deforestation case under VM0048 and the ART Standard (V3.0). Many smaller public datasets support single examples. Both main cases start from a boundary and a set of coordinates, and the area chapter begins there.
+Two public datasets carry the main demonstrations and are mapped in @fig-case-maps. The first is the Soaproot Saddle site of the National Ecological Observatory Network (NEON) in the Sierra Nevada of California. It was measured in 2019 and burned by the Creek Fire in September 2020. It is worked as an improved forest management project with a wildfire reversal under the ACR methodology. The second is Rondonia, Brazil, with Sentinel-2 time series and labelled reference points for forest cleared and burned in 2022. It is worked as an avoided unplanned deforestation case under the ART Standard (V3.0) and VM0048, which allocates a jurisdiction's baseline deforestation to each project by mapped risk [@verra2024vt0007, pp. 4, 5]. Many smaller public datasets support single examples. Both main cases start from a boundary and a set of coordinates, and the area chapter begins there.
 
 ```{r}
 #| label: case-maps
