@@ -234,8 +234,8 @@ gap <- function(d) paste(ha_fmt(abs(d)), "hectares", ifelse(d < 0, "less", "more
 ```{r}
 #| label: fig-planes
 #| fig-cap: "The boundary on the UTM plane, in yellow, and on the Web Mercator plane, in red, at one scale."
-#| fig-width: 6
-#| fig-height: 3.2
+#| fig-width: 6.5
+#| fig-height: 3.47
 # each outline is moved to its own centroid, so both planes share one origin and one scale
 centred <- function(x, crs) { g <- sf::st_geometry(sf::st_transform(x, crs)); g - sf::st_centroid(g) }
 graphics::par(mar = c(0, 0, 0, 0))
