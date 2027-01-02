@@ -181,6 +181,8 @@ Monte Carlo simulation replaces the algebra with brute force. Draw each uncertai
 input from its distribution, recompute the whole estimate, and repeat until the
 spread of results is itself stable. The spread is the answer.
 
+The method was developed at Los Alamos for a medium in which a nuclear particle is "capable of producing other nuclear particles" [@metropolis1949, p. 337]. It is "particularly appropriate to use when uncertainties are large, their distribution are non-Gaussian, and algorithms are complex functions" [@ipcc2019general, p. 3.17]. Forest landscapes under fire and insect outbreak meet those conditions.
+
 The method is not an approximation to quadrature; quadrature is an approximation
 to it. Where the two are both valid they agree, and it is worth seeing that
 before trusting either:

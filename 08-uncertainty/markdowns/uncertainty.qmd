@@ -420,6 +420,8 @@ round(uu[which(acr_ifm(uu) > art_trees(uu))[1]], 2)   # where ACR becomes the ha
 
 Below about fifteen per cent uncertainty ACR is the most forgiving of the three and ART the least; above it the ordering reverses and ACR becomes much the harshest. A project choosing a registry on the strength of its uncertainty deduction needs to know which side of that line it sits on, and a verifier reading a comparison written by a project developer should check which side the developer assumed.
 
+The ART Standard (V3.0) credits national governments and subnational governments one administrative level down, and each assesses a jurisdiction-specific reversal risk [@art2026trees, pp. 24, 55]. An emission reduction at that scale is the difference between a crediting level and the emissions of a reporting period, and both are estimated with error across the whole jurisdiction. @butler2024 noted that "when emission reductions are small, uncertainties can exceed 100% of the reductions" (p. 2). The FCPF Carbon Fund provides for that case, and applies a conservativeness factor of 15% where aggregate uncertainty exceeds 100% [@fcpf2024buffer, p. 7]. In fire-prone regions, one season can also raise reported emissions above the crediting level and count as a reversal [@art2026trees, p. 55]. A national programme can therefore lose issuance to the uncertainty deduction and to reversal compensation in the same reporting period.
+
 ::: {.verification}
 #### Rule Sources {.unnumbered .unlisted}
 
