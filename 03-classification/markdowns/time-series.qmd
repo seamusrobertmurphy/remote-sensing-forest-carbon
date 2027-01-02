@@ -1,12 +1,6 @@
 ## Time Series
 
-### Data Cubes
-
-Everything so far has been a snapshot. Monitoring is about change, and change lives in time, so the capstone data structure is the space-time cube: a stack of raster layers sharing one grid, indexed by date. A pixel is no longer a single value but a time series, and the questions become temporal, is this pixel trending down, when did it drop, how fast is it recovering.
-
-The word cube is meant literally. The data have three axes and you must hold all three in mind at once. Two are spatial, $x$ and $y$, the familiar grid of the earlier chapters. The third is time, $t$, and it is the one that changes how everything must be handled, because unlike $x$ and $y$ it is not sampled on a regular grid unless you force it to be. A satellite revisits on a fixed cycle but returns a usable observation only when the sky is clear, so the raw time axis is ragged. Operational cubes carry a fourth axis as well, the spectral band, which is why real archives are four-dimensional arrays and why the software built for them, `gdalcubes` and `sits` in R, is organised around regularising all four at once [@appel2019gdalcubes; @simoes2021sits].
-
-We build a monthly index cube over the plot spanning nine years. It carries three things a real optical record carries: a slow downward trend, an annual seasonal swing from leaf-on to leaf-off, and observation noise. A fire clears a block in mid-2021 and holds it low.
+The two dates of the Rondonia cube cannot show a trend, so this section uses a longer series. It simulates a monthly vegetation index over the Smithsonian Conservation Biology Institute plot in Virginia, from January 2016 to December 2024. The index carries a slow decline, an annual swing between leaf-on and leaf-off, random noise, and a fire in mid-2021 that clears one block. The true decline is known at every pixel, so each method below can be checked against it.
 
 ```{r}
 library(terra)
@@ -48,11 +42,12 @@ c(layers = terra::nlyr(mcube), cells = terra::ncell(mcube))
 
 ### Cube Geometry
 
-A cube can only be looked at one slice at a time, and there are two ways to cut it. Fix a date and you get the spatial plane: a map, every pixel at one instant, the view every earlier chapter of this book has used. Fix a pixel and you get the temporal plane: a profile, one location across every date, the view that makes change visible. Neither is complete. A map cannot tell you whether a low value is a burn scar or simply February, and a profile cannot tell you whether a decline is one pixel or the whole stand.
+@fig-cube-geometry shows the two ways to read a cube. A cut at one date gives the spatial plane, a map of every pixel. A cut through one pixel gives the temporal plane, a profile across every date. A map alone cannot show whether a low value is a burn scar or winter. A profile alone cannot show whether a decline covers one pixel or the whole stand.
 
 ```{r}
+#| label: fig-cube-geometry
 #| echo: false
-#| fig-cap: "Geometry of a space-time cube. Each horizontal sheet is one date. Cutting horizontally gives the spatial plane, a map; cutting vertically through a single pixel gives the temporal plane, a profile. The detail at right shows the fourth axis: every date is itself a stack of spectral bands."
+#| fig-cap: "Geometry of a data cube. Sheet, one date; column, one pixel through every date; detail, the spectral bands of one date."
 op <- graphics::par(mar = c(0, 0, 0, 0))
 w <- 10; d <- 6; sh <- 4.2; gap <- 2.3; n <- 5
 sheet <- function(x0, y0, ww, dd, ss, col, lwd = 1.4) {
@@ -119,7 +114,7 @@ graphics::segments(cx - 1.2, (n - 1) * gap + cy + 2.2, cx - 0.15,
 graphics::par(op)
 ```
 
-Cut the cube both ways on the same data. Three dates from 2019, an undisturbed year, show the spatial plane swinging with the season while the map itself barely changes:
+The chunk below draws the spatial plane on three dates of 2019, a year with no disturbance.
 
 ```{r}
 terra::plot(mcube[[c("2019-02", "2019-07", "2019-11")]],
@@ -127,7 +122,7 @@ terra::plot(mcube[[c("2019-02", "2019-07", "2019-11")]],
      main = c("February 2019", "July 2019", "November 2019"))
 ```
 
-The same three maps differ by more than half an index unit, and nothing on the ground has changed. Now the temporal plane, two pixels drawn across all 108 dates, one inside the burn box and one outside it:
+Mean index was `r round(terra::global(mcube[["2019-02"]], "mean")[1, 1], 2)` in February, `r round(terra::global(mcube[["2019-07"]], "mean")[1, 1], 2)` in July and `r round(terra::global(mcube[["2019-11"]], "mean")[1, 1], 2)` in November, with no change on the ground. The next chunk draws the temporal plane of two pixels across all `r length(dates)` dates, one inside the burned block of `r round(sum(burn) * prod(terra::res(r)) / 1e4, 2)` ha and one outside it.
 
 ```{r}
 inside  <- terra::cellFromXY(r, cbind(747775, 4309075))   # in the 2021 burn
@@ -144,11 +139,11 @@ graphics::legend("bottomleft", c("undisturbed", "burned 2021"),
        col = c("#2f5d4e", "#b5342e"), lwd = 1.6, bty = "n", cex = 0.85)
 ```
 
-The saw-tooth is the seasonal cycle, present in both pixels throughout. The step down in the red line during 2021 is the fire. Note how much larger the annual swing is than the trend it rides on: the disturbance is obvious because it is abrupt, but the slow decline underneath is nearly invisible against the seasonality.
+The annual swing appears in both pixels, and the step down in 2021 is the fire. The fire is clear because it is abrupt, while the slow decline is hard to see under the seasons.
 
 ### Seasonality and Noise
 
-That last observation is the central problem of the temporal plane, and it is worth quantifying rather than asserting. A time series of this shape is conventionally treated as three additive parts: a trend, the slow directional movement; a seasonal component, the oscillation that repeats each year; and a remainder, what is left when both have been removed. Seasonal-trend decomposition by loess separates them without assuming the seasonal shape is a fixed sine [@cleveland1990stl]. Base R implements it in `stl()`, which needs the profile declared as a regular series with twelve observations per cycle:
+Seasonal-trend decomposition by loess splits such a series into a trend, a seasonal part and a remainder, without assuming that the season follows a sine curve [@cleveland1990stl]. Base R runs it with `stl()`, once the series is declared with 12 observations a year.
 
 ```{r}
 s   <- stats::ts(p_out, start = c(2016, 1), frequency = 12)
@@ -156,7 +151,7 @@ dec <- stats::stl(s, s.window = "periodic")
 graphics::plot(dec, main = "Seasonal-trend decomposition, undisturbed pixel")
 ```
 
-The three panels beneath the data are the decomposition. Partitioning the variance among them says which one governs what an analyst sees:
+The next chunk gives each part's share of the variance.
 
 ```{r}
 v <- apply(dec$time.series, 2, stats::var)
@@ -164,15 +159,15 @@ round(100 * v / sum(v), 1)                 # per cent of variance
 round(c(remainder_sd = stats::sd(dec$time.series[, "remainder"])), 4)
 ```
 
-Seasonality accounts for almost all of the variance in the record. The trend, the thing carbon monitoring exists to measure, is a percent or two. The remainder is smaller still, and its standard deviation recovers the observation noise that was put into the simulation, which is the check that the decomposition is doing what it claims.
+The season held `r round(100 * v["seasonal"] / sum(v), 1)`% of the variance, the trend `r round(100 * v["trend"] / sum(v), 1)`% and the remainder `r round(100 * v["remainder"] / sum(v), 1)`%. The standard deviation of the remainder was `r round(stats::sd(dec$time.series[, "remainder"]), 4)`, below the 0.02 of noise put into the simulation, because the other two parts absorbed some of it.
 
-This is the distinction the whole chapter turns on. The seasonal component is nature's oscillation: deterministic, repeating, and therefore removable, either by decomposition or simply by always comparing like with like. The remainder is nature's randomness together with sensor error: irreducible, and the honest floor on how precisely any single observation can be known. Confusing the two is expensive. Seasonality mistaken for randomness inflates the error bars you report and costs credits to the uncertainty deduction. Seasonality mistaken for trend invents change that never happened.
+The season repeats, so it can be removed by decomposition or by comparing the same month of each year. The remainder is sensor error and natural randomness, and it limits how precisely one observation can be known. A season mistaken for noise widens the confidence interval and costs credits in the uncertainty deduction. A season mistaken for trend reports change that never happened.
 
 ### Sampling and Aliasing
 
-The practical consequence appears the moment you reduce a monthly record to an annual one, which every monitoring programme does. If each year is represented by an observation taken at the same point in the season, the seasonal component is a constant offset and cancels out of the comparison. If the dates drift, the seasonal component leaks into the difference between years and is indistinguishable from real change. Signal processing calls this aliasing. In forest monitoring it is the reason cloud cover biases change estimates, because the dates you can see are not a random sample of the dates you wanted [@hansen2013forest].
+A monitoring programme often reduces a monthly record to one value a year. When every year is sampled in the same month, the season is a constant and cancels out. When the month drifts, the season enters the difference between years and looks like real change, an effect called aliasing. Cloud is a common cause, because image collections "may contain cloudy and missing pixels" [@simoes2021sits, p. 3].
 
-Estimate the trend both ways on the same pixel. First from a consistent July observation each year, then from one observation per year taken at whatever month happened to be clear:
+The chunk below estimates the trend of the undisturbed pixel both ways, from every July and from `r format(2000, big.mark = ",")` draws of one random month a year.
 
 ```{r}
 yrs   <- 2016:2024
@@ -185,26 +180,24 @@ drift_slope <- replicate(2000, {
   stats::coef(stats::lm(p_out[idx] ~ yrs))[2]
 })
 
-round(c(true          = -0.008,
+round(c(true          = -decline[outside],
         fixed_july    = fixed_slope,
         drift_mean    = mean(drift_slope),
         drift_sd      = stats::sd(drift_slope)), 5)
 round(stats::quantile(drift_slope, c(0.025, 0.975)), 4)
 ```
 
-Consistent sampling recovers the true rate of decline closely. Drifting sampling recovers it on average, because the seasonal error is centred rather than systematic, but the spread around that average is several times the size of the trend being measured. The interval spans zero comfortably in both directions:
+The true decline was `r round(decline[outside], 4)` a year, and July sampling returned `r round(-fixed_slope, 4)`. Random months returned `r round(-mean(drift_slope), 4)` on average, but with a standard deviation `r round(stats::sd(drift_slope) / decline[outside], 1)` times the decline itself.
 
 ```{r}
 round(100 * mean(drift_slope > 0), 1)      # per cent of draws with the wrong sign
 ```
 
-More than a third of the time, an analyst sampling this way would report a pixel as greening when it is in fact declining. Nothing is wrong with the sensor, the algorithm, or the arithmetic. The error is entirely a consequence of sampling a periodic signal at inconsistent phase, and no amount of downstream statistics recovers what the sampling design threw away.
-
-This is where the chapter connects back to the previous one. The uncertainty chapter propagated error through an equation, taking the input distributions as given. Here the input distribution is itself a product of a design decision. Compositing to a fixed seasonal window before any comparison is not data cleaning, it is uncertainty reduction, and it is the cheapest available: it costs nothing but discipline and it removes a variance component that dwarfs the quantity being estimated.
+In `r round(100 * mean(drift_slope > 0), 1)`% of the draws, the declining pixel was reported as greening. The sensor, the algorithm and the arithmetic were the same in every draw, so the error came from the sampling dates alone. Compositing to one season before any comparison removes most of that error without new data. The uncertainty chapter takes the spread of each input as given, and a better sampling design narrows that spread before it enters the calculation.
 
 ### Annual Compositing
 
-So we reduce the monthly cube to one layer per year, taking a consistent mid-summer window rather than an annual mean, which would average leaf-on against leaf-off and discard the contrast that makes disturbance visible. This is the temporal normalisation step that operational cube software performs with cloud-ranked compositing:
+The monthly cube is reduced to one layer a year, the median of its June, July and August dates. An annual mean would average leaf-on with leaf-off and weaken the contrast that makes a disturbance visible. The Creek Fire case study composited real images to two-month steps with `sits::sits_regularize()`, which takes the least cloudy image first.
 
 ```{r}
 years <- 2016:2024
@@ -223,7 +216,7 @@ if (!file.exists(cube_file)) terra::writeRaster(cube, cube_file, datatype = "FLT
 
 ### Temporal Reduction
 
-A cube is reduced along time the way a single raster is summarised along space. `app()` applies a function to each pixel's time series. The mean over years is the baseline surface; the standard deviation flags where the record is unstable:
+The annual cube is then reduced along time. The mean of the nine years is the baseline surface, and the standard deviation (*SD*) marks the pixels whose record is unstable.
 
 ```{r}
 mean_ndvi <- terra::app(cube, mean)
@@ -231,11 +224,11 @@ sd_ndvi   <- terra::app(cube, stats::sd)
 terra::plot(c(mean_ndvi, sd_ndvi), main = c("Mean index", "Temporal SD"))
 ```
 
-High temporal SD is the signature of disturbance: stable forest barely varies year to year once the season is controlled, so the burned block lights up.
+*SD* averaged `r round(mean(terra::values(sd_ndvi)[burn]), 3)` in the burned block and `r round(mean(terra::values(sd_ndvi)[!burn]), 3)` outside it, because an undisturbed forest changes little between years once the season is controlled.
 
 ### Trend Estimation
 
-The direction and rate of change per pixel is the slope of index against year, a linear trend fitted independently at every location. `app()` carries the regression across the cube:
+A linear trend of the index on the year is fitted at every pixel, and its slope gives the direction and rate of change.
 
 ```{r}
 slope <- terra::app(cube, function(v) {
@@ -246,12 +239,12 @@ names(slope) <- "trend_per_year"
 terra::plot(slope, main = "Per-pixel trend (index / year)")
 ```
 
-Strong negative slopes mark sustained loss. This is the engine of trend-based monitoring: a whole landscape of time series reduced to one map of who is gaining and who is losing.
+The slope averaged `r round(mean(terra::values(slope)[burn]), 3)` a year in the burned block and `r round(mean(terra::values(slope)[!burn]), 3)` outside it. A single fire and a slow decline both give a negative slope, so this map shows where the index fell and not the cause.
 
 ### Exercises
 
 1. Reduce the cube with `app()` to the maximum index per pixel instead of the mean. Where does the maximum surface differ most from the mean, and why there?
 2. Fit the per-pixel trend on the pre-fire years only (2016–2020). How does the burned block's slope compare with the full-record slope, and what does that say about mixing a step change into a linear trend?
 3. Run `stl()` on the burned pixel `p_in` rather than the undisturbed one. Which component absorbs the 2021 step, and what does that tell you about applying seasonal decomposition across a disturbance?
-4. Rebuild the annual cube using an annual mean over all twelve months instead of a summer median. How do the temporal SD map and the detected burned area change, and why does averaging across the season blur the event?
+4. Rebuild the annual cube using an annual mean over all twelve months instead of a summer median. How does the temporal SD map change, and why does averaging across the season blur the fire?
 5. Repeat the drifting-date experiment restricting the sampled months to June through September, as a cloud-screened archive in a seasonal climate might allow. How much of the variance inflation survives, and what does that imply about how tight a compositing window needs to be?
