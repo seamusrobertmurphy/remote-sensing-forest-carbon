@@ -45,7 +45,7 @@ No instrument directly measures the credited tonne, so a forest carbon market de
 
 ```{r}
 #| label: fig-waypoints
-#| fig-cap: "Sources of uncertainty by chapter. Percentage, share of 23 country reports that quantified the source [@butler2024, Table 1]. Layout after @kennedy2024 [Figure 3]."
+#| fig-cap: "Sources of uncertainty by chapter. Percentage, share of 23 country reports that quantified the source [@butler2024, Table 1]. RMSE, root mean square error. Layout after @kennedy2024 [Figure 3]."
 #| echo: false
 #| fig-width: 7.4
 #| fig-height: 6.04
@@ -73,7 +73,10 @@ rounded <- function(x, y, w, h, status)
                                        lwd = if (status == "none") 1 else 2.6, lty = if (status == "few") "32" else "solid"))
 src <- function(x, y, label, status = "none", share = NULL, h = 0.50) {
   rounded(x, y, w, h, status); mid <- y + h / 2
-  if (is.null(share)) txt(label, x + w / 2, mid) else {
+  if (is.null(share)) {   # the error, then its measure in smaller type
+    two <- strsplit(label, "\n")[[1]]
+    txt(two[1], x + w / 2, mid - 0.09); txt(two[2], x + w / 2, mid + 0.12, 11)
+  } else {
     txt(label, x + 0.73, mid)
     txt(share, x + w - 0.45, mid - 0.08, 15, "bold")
     txt("of reports", x + w - 0.45, mid + 0.115, 11)
@@ -86,22 +89,22 @@ grid::grid.newpage()
 # Left, the area of forest change multiplied by the emission factors
 stage(x[1], 0.02, 2 * w + 0.10, "Area of forest change", "area")
 chapter(x[1], 0.42, "Area and Geometry", "area"); chapter(x[2], 0.42, "Activity Data", "area")
-src(x[1], 0.86, "Boundary and\nplot position");   src(x[2], 0.86, "Classification error")
-src(x[1], 1.42, "Datum and projection");          src(x[2], 1.42, "Sampling error\nof area", "most", "91%")
+src(x[1], 0.86, "Positional error\nRMSE, m");   src(x[2], 0.86, "Pixel uncertainty\nentropy, margin")
+src(x[1], 1.42, "Projection error\ndatum shift, m, and area, %");          src(x[2], 1.42, "Sampling error\nof area", "most", "91%")
 txt("\u00d7", x[2] - 0.05, 2.07, 22, "bold")
 stage(x[1], 2.22, 2 * w + 0.10, "Emission factors", "factor")
 chapter(x[1], 2.62, "Mensuration", "factor");     chapter(x[2], 2.62, "Allometry", "factor")
 src(x[1], 3.06, "Plot sampling\nerror", "most", "87%", 0.78); src(x[1], 3.90, "Measurement\nerror", "few", "4%", 0.78)
 src(x[2], 3.06, "Allometric\nbiomass model", "few", "14%");   src(x[2], 3.62, "Root-to-shoot\nratio", "few", "13%")
-src(x[2], 4.18, "Remote sensing model")
+src(x[2], 4.18, "Remote sensing model\ncross-validated RMSE, bias")
 # Right, the emission reduction and its uncertainty
 to(x[2] + w + 0.06, 2.07, x[3] - 0.06, 2.07)
 stage(x[3], 0.02, w, "Emission reduction", "reduction")
-chapter(x[3], 0.42, "Emissions", "reduction");             src(x[3], 0.86, "Natural disturbance\nvariability")
-chapter(x[3], 1.46, "Reversals and Leakage", "reduction"); src(x[3], 1.90, "Reversal")
-chapter(x[3], 2.50, "Additionality", "reduction");         src(x[3], 2.94, "Baseline model")
+chapter(x[3], 0.42, "Emissions", "reduction");             src(x[3], 0.86, "Emission variability\ninterval, year to year")
+chapter(x[3], 1.46, "Reversals and Leakage", "reduction"); src(x[3], 1.90, "Reversal risk\nrisk rating, %")
+chapter(x[3], 2.50, "Additionality", "reduction");         src(x[3], 2.94, "Baseline error\ninterval, %")
 to(x[3] + w / 2, 3.48, x[3] + w / 2, 3.71)
-chapter(x[3], 3.74, "Uncertainty", "uncertainty");         src(x[3], 4.18, "Monte Carlo simulation\nof every source")
+chapter(x[3], 3.74, "Uncertainty", "uncertainty");         src(x[3], 4.18, "Monte Carlo half-width\n90% interval, %")
 # Key, the colours on the left and the percentages on the right
 ky <- 4.84; kh <- 1.18; kx <- x[2]; kw <- (W - m - 0.15 - kx - 0.20) / 3
 grid::grid.rect(inch(m), inch(H - ky), inch(W - 2 * m), inch(kh), just = c("left", "top"), gp = grid::gpar(fill = NA, col = ink, lwd = 1.6))
@@ -121,15 +124,19 @@ Inventory teams sometimes avoid uncertainty statistics, for fear of a wider erro
 
 Most country programmes measured forest change "using sample-based methods", often stratified by a map [@neeff2021, p. 5]. Only a few "have had access to advanced remote sensing approaches for estimating carbon density through laser and radar" (p. 5). @goetz2015 had already argued that "capabilities exist now to meet operational needs for REDD+ measurement, reporting, and verification and reference levels" (p. 1). Their review found that calibrating aircraft measurements with field plots gave carbon stock maps "more accurate than those produced through stratification by forest type" (p. 6). The relationships between plots and lidar could then be "translated to imaging sensor data sets (whether optical or RaDAR) in order to map widely and consistently" (p. 8).
 
-The data cube is central to this book, and every satellite example is built from one. It is "a four-dimensional array with dimensions x (longitude or easting), y (latitude or northing), time, and bands" [@appel2019gdalcubes, p. 3]. Each cell covers the same ground for the same length of time, so that any two dates can be compared cell by cell. Statistical methods then fill the gaps left by cloud [@simoes2021sits, p. 3], smooth the noise and track the error that remains. The finished cube records what changed, when, and with what certainty, and later chapters use it to separate natural disturbance from human activity.
+The data cube is central to this book, and every satellite example is built from one. A time series of rasters forms a three-dimensional array, and "cube refers to arrays with any number of dimensions" [@pebesma2023sds, section 1.5]. A satellite cube is "a four-dimensional array with dimensions x (longitude or easting), y (latitude or northing), time, and bands" [@appel2019gdalcubes, p. 3]. In the package `sits`, every cell has "the same spatial resolution, the same temporal duration, and the same set of attributes" [@camara2026sits], so any two dates can be compared cell by cell. Statistical methods then fill the gaps left by cloud [@simoes2021sits, p. 3], smooth the noise and track the error that remains. The finished cube records what changed, when, and with what certainty, and later chapters use it to separate natural disturbance from human activity.
 
 ## Book Outline {.unnumbered}
 
 The chapters follow the order of the calculation. The area and mensuration chapters establish the location of the project and its plots and the accuracy of each. The activity data chapter measures the area of forest change, and the allometry chapter estimates the biomass on each hectare. The emissions, reversals and leakage, and additionality chapters build and test the baseline, and map where the stock is most exposed. The uncertainty chapter propagates every term by Monte Carlo simulation and applies each standard's deduction. The safeguards chapter closes on forest communities, and two appendices hold statistical primers and reproducibility notes. Registry clauses sit in marked verification blocks. Co-author contributions remain open and will be confirmed as the chapters develop.
 
-The book is written for operational use by practising foresters, inventory analysts and verifiers. Every method is demonstrated live in R and Python code printed beside its output.^[Three conventions hold in every chapter. Geographic coordinates are longitude then latitude, in decimal degrees on WGS 84 (EPSG:4326), unless a chunk names another reference system. The package `sf` measures projected coordinates on the plane and longitude and latitude on the sphere, and the ellipsoid is used only where a chunk says so. Dates follow ISO 8601, as in 2022-07-16, and catalogue dates are in Coordinated Universal Time (UTC).] Each chunk runs on sample data held in the book's GitHub repository, and a GitHub Codespaces configuration runs the same code in a browser.
+The book is written for operational use by practising foresters, inventory analysts and verifiers, and as a practical course for first-time coders and carbon analysts. Simple working examples guide the reader through each section, with interactive code and data exercises. Every method is demonstrated live in R and Python code printed beside its output.^[Three conventions hold in every chapter. Geographic coordinates are longitude then latitude, in decimal degrees on WGS 84 (EPSG:4326), unless a chunk names another reference system. The package `sf` measures projected coordinates on the plane and longitude and latitude on the sphere, and the ellipsoid is used only where a chunk says so. Dates follow ISO 8601, as in 2022-07-16, and catalogue dates are in Coordinated Universal Time (UTC).] The data are public, and @tbl-inputs links each dataset to its source, so that the reader can download it while working through a chapter.
 
-R, Python and Julia leave file reading, geometry and coordinate conversion to the same open source libraries, which a much larger community shares [@pebesma2025sdsl]. GDAL reads and writes files, PROJ converts coordinates, and GEOS, S2 and liblwgeom handle geometry on the plane, the sphere and the ellipsoid [@gdal2026; @geos2023; @proj2026; @postgis2021]. Each choice of surface and library sets the accuracy of an area, and @fig-stack shows where each tool does its work. This book could not have been written without the people who wrote and maintain that software.
+Limited resources restrict this first edition to three workflows, R, Python and ArcGIS. Where possible, the satellite examples also use Google Earth Engine, whose Code Editor runs JavaScript in a browser. A migration guide for QGIS will be added to the appendix. The ArcGIS scripts are being written as notebooks that can also run in QGIS through its Notebook plugin.
+
+## Book Inputs {.unnumbered}
+
+Most spatial packages in R and Python are thin layers over the shared libraries at the base of @fig-stack, which a much larger community maintains [@pebesma2025sdsl]. GDAL reads and writes files and is "a 'library of libraries'", typically linked to over 100 others, each for a file format, database, web service or compression method [@pebesma2023sds, section 1.7]. PROJ converts coordinates between reference systems, with grid files for the most accurate datum transformations. GEOS measures and compares shapes on the plane, S2 does the same on the sphere, and liblwgeom adds measurements on the ellipsoid [@gdal2026; @geos2023; @proj2026; @postgis2021]. Each choice of surface and library sets the accuracy of an area. This book could not have been written without the people who wrote and maintain that software.
 
 ```{r}
 #| label: fig-stack
@@ -187,17 +194,18 @@ boxes <- rbind(
   tall(c("Code\nEditor,\nJavaScript", "Collect\nEarth\nOnline", "SEPAL"), c("server", "server", "server"),
        col$browser, y_data - 0.475, y_ask + 0.475))
 
+# The colours of the figure on sources of uncertainty
 kinds  <- c("local", "server", "general")
 labs   <- c("Works with the libraries on this machine", "Sends the work to a server",
             "General package, not spatial")
-border <- c(local = "#257de0", server = "#f47230", general = "#8c8c8c")
-tint   <- c(local = "#dbe9fb", server = "#fde4d7", general = "#eeeeee")
+border <- c(local = "#3364AB", server = "#B05C1E", general = "#1F1F1F")
+tint   <- c(local = "#BCD4F2", server = "#F8D9B8", general = "#FFFFFF")
 boxes$kind <- factor(boxes$kind, levels = kinds)
 
 panels <- data.frame(xmin = vapply(col, `[`, 1, 1), xmax = vapply(col, `[`, 1, 2), ymin = 3.3, ymax = 9.45)
 bands  <- data.frame(xmin = c(col$desktop[1], col$r[1]), xmax = c(col$python[2], col$browser[2]),
                      ymin = c(1.4, 9.6), ymax = c(3.15, 11.35),
-                     fill = c("#f2f7fe", "#fef5ef"), line = c("#9cc3f1", "#f9c1a3"))
+                     fill = c("#EAF1FB", "#FDF1E4"), line = c("#3364AB", "#B05C1E"))
 heads <- data.frame(x = vapply(col, mean, 1), label = c("Desktop programs", "R", "Python", "Browser"),
                     sub = c("point and click", "code", "code", "nothing to install"))
 rows <- data.frame(
@@ -210,24 +218,24 @@ p <- ggplot2::ggplot() +
                      ggplot2::aes(xmin = xmin, xmax = xmax, ymin = ymin, ymax = ymax)) +
   ggplot2::geom_rect(data = bands, linewidth = 0.4, fill = bands$fill, colour = bands$line,
                      ggplot2::aes(xmin = xmin, xmax = xmax, ymin = ymin, ymax = ymax)) +
-  ggplot2::annotate("text", x = col$desktop[1] + 0.25, y = 2.88, hjust = 0, size = 3.2, colour = "#4d4d4d",
+  ggplot2::annotate("text", family = "Arial", x = col$desktop[1] + 0.25, y = 2.88, hjust = 0, size = 3.2, colour = "#1F1F1F",
                     label = "Shared libraries, written in C and C++") +
-  ggplot2::annotate("text", x = col$r[1] + 0.25, y = 11.08, hjust = 0, size = 3.2, colour = "#4d4d4d",
+  ggplot2::annotate("text", family = "Arial", x = col$r[1] + 0.25, y = 11.08, hjust = 0, size = 3.2, colour = "#1F1F1F",
                     label = "Servers on the internet") +
-  ggplot2::annotate("text", x = mean(col$browser), y = 2.25, size = 3.2, colour = "#4d4d4d", lineheight = 0.95,
+  ggplot2::annotate("text", family = "Arial", x = mean(col$browser), y = 2.25, size = 3.2, colour = "#1F1F1F", lineheight = 0.95,
                     label = "Nothing is installed\non this machine") +
-  ggplot2::annotate("text", x = mean(col$desktop), y = 7.85, size = 3.0, colour = "#4d4d4d", lineheight = 0.95,
+  ggplot2::annotate("text", family = "Arial", x = mean(col$desktop), y = 7.85, size = 3.0, colour = "#1F1F1F", lineheight = 0.95,
                     label = "One program does\nall three rows") +
-  ggplot2::annotate("text", x = mean(col$browser), y = 4.1, size = 3.0, colour = "#4d4d4d", lineheight = 0.95,
+  ggplot2::annotate("text", family = "Arial", x = mean(col$browser), y = 4.1, size = 3.0, colour = "#1F1F1F", lineheight = 0.95,
                     label = "Runs in a browser") +
   ggplot2::geom_rect(data = boxes, linewidth = 0.75,
                      ggplot2::aes(xmin = xmin, xmax = xmax, ymin = ymin, ymax = ymax,
                                   fill = kind, colour = kind)) +
-  ggplot2::geom_text(data = boxes, colour = "#191919", lineheight = 0.92, size = boxes$size,
+  ggplot2::geom_text(family = "Arial", data = boxes, colour = "#1F1F1F", lineheight = 0.92, size = boxes$size,
                      ggplot2::aes(x = (xmin + xmax) / 2, y = (ymin + ymax) / 2, label = label)) +
-  ggplot2::geom_text(data = heads, size = 5, colour = "#191919", ggplot2::aes(x = x, y = 12.25, label = label)) +
-  ggplot2::geom_text(data = heads, size = 3.2, colour = "#4d4d4d", ggplot2::aes(x = x, y = 11.75, label = sub)) +
-  ggplot2::geom_text(data = rows, hjust = 0, size = 3.5, colour = "#4d4d4d", lineheight = 0.95,
+  ggplot2::geom_text(family = "Arial", data = heads, size = 5, fontface = "bold", colour = "#1F1F1F", ggplot2::aes(x = x, y = 12.25, label = label)) +
+  ggplot2::geom_text(family = "Arial", data = heads, size = 3.2, colour = "#1F1F1F", ggplot2::aes(x = x, y = 11.75, label = sub)) +
+  ggplot2::geom_text(family = "Arial", data = rows, hjust = 0, size = 3.5, colour = "#1F1F1F", lineheight = 0.95,
                      ggplot2::aes(x = 0.15, y = y, label = label)) +
   ggplot2::scale_fill_manual(values = tint, breaks = kinds, labels = labs, name = NULL, drop = FALSE) +
   ggplot2::scale_colour_manual(values = border, breaks = kinds, labels = labs, name = NULL, drop = FALSE) +
@@ -236,16 +244,61 @@ p <- ggplot2::ggplot() +
   ggplot2::labs(caption = paste(
     "The work is done in the two bands. The rows between them are what a user installs.",
     "Blue works with the libraries on this machine, and orange sends the work to a server.")) +
-  ggplot2::theme_void(base_size = 11) +
+  ggplot2::theme_void(base_size = 11, base_family = "Arial") +
   ggplot2::theme(legend.position = "bottom", legend.text = ggplot2::element_text(size = 9.5),
                  legend.key.size = grid::unit(5, "mm"),
-                 plot.caption = ggplot2::element_text(size = 8.5, colour = "#4d4d4d", hjust = 0),
+                 plot.caption = ggplot2::element_text(size = 8.5, colour = "#1F1F1F", hjust = 0),
                  plot.margin = ggplot2::margin(8, 8, 8, 8),
                  plot.background = ggplot2::element_rect(fill = "white", colour = NA))
 p
 ```
 
+On Windows and macOS, the ready-built `sf` package carries its own copies of these libraries. On Linux, it uses the copies on the system. Two computers can therefore run different versions, and `sf::sf_extSoftVersion()` prints the versions in use.
+
+The code runs on any computer after five steps, all but the first inside RStudio.
+
+1. Install four free programs, [R](https://cran.r-project.org), [RStudio](https://posit.co/download/rstudio-desktop/), [Python](https://www.python.org/downloads/) and [Git](https://git-scm.com/downloads).
+2. Copy the book to the computer. In RStudio, choose File, New Project, Version Control, Git, paste the address below and press Create Project.
+
+    ```
+    https://github.com/seamusrobertmurphy/remote-sensing-forest-carbon.git
+    ```
+
+3. Install the R packages. Paste this line into the Console panel and press Enter.
+
+    ```r
+    source(".devcontainer/packages.R")
+    ```
+
+4. Install the Python packages. Paste this line into the Terminal panel, with `py` in place of `python3` on Windows.
+
+    ```bash
+    python3 -m pip install -r requirements.txt
+    ```
+
+5. Rebuild a page. Paste this line into the Terminal panel, or open any chapter file and press Render.
+
+    ```bash
+    quarto render index.qmd --to html
+    ```
+
 Two public datasets carry the main demonstrations and are mapped in @fig-case-maps. The first is the Soaproot Saddle site of the National Ecological Observatory Network (NEON) in the Sierra Nevada of California. It was measured in 2019 and burned by the Creek Fire in September 2020. It is worked as an improved forest management project with a wildfire reversal under the ACR methodology. The second is Rondonia, Brazil, with Sentinel-2 time series and labelled reference points for forest cleared and burned in 2022. It is worked as an avoided unplanned deforestation case under the ART Standard (V3.0) and VM0048, which allocates a jurisdiction's baseline deforestation to each project by mapped risk [@verra2024vt0007, pp. 4, 5]. Many smaller public datasets support single examples. Both main cases start from a boundary and a set of coordinates, and the area chapter begins there.
+
+::: {#tbl-inputs tbl-colwidths="[24,38,38]"}
+
+| Case | Input | Public source |
+|:-----|:------|:--------------|
+| Soaproot Saddle | Sampling boundary | [NEON field sampling boundaries](https://www.neonscience.org/sites/default/files/Field_Sampling_Boundaries_202503.zip) |
+| | Field plots and trees, 2019 | [NEON DP1.10098.001](https://data.neonscience.org/data-products/DP1.10098.001) |
+| | Elevation, 30 m | [Copernicus DEM GLO-30](https://doi.org/10.5270/ESA-c5d3d65) |
+| | Burn severity, 2020 | [MTBS, Earth Engine](https://developers.google.com/earth-engine/datasets/catalog/USFS_GTAC_MTBS_annual_burn_severity_mosaics_v1) |
+| | Sentinel-2 images | [Planetary Computer](https://planetarycomputer.microsoft.com/dataset/sentinel-2-l2a) |
+| Rondonia | Sentinel-2 images, land cover and reference points, 2022 | [`sitsdata`](https://github.com/e-sensing/sitsdata) |
+| | Sentinel-2 composite, 2022 | [Sentinel-2, Earth Engine](https://developers.google.com/earth-engine/datasets/catalog/COPERNICUS_S2_SR_HARMONIZED) |
+| Front Royal, Virginia | Mapped and measured trees | [SCBI ForestGEO](https://github.com/SCBI-ForestGEO/SCBI-ForestGEO-Data) |
+
+Public sources of the main input data. NEON, National Ecological Observatory Network; DEM, digital elevation model; MTBS, Monitoring Trends in Burn Severity; SCBI, Smithsonian Conservation Biology Institute.
+:::
 
 ```{r}
 #| label: case-maps
