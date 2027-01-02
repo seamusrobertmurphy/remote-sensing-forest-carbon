@@ -55,7 +55,21 @@ The shapefile specification names the geometry file, its index and the attribute
 sf::sf_extSoftVersion()
 ```
 
-GDAL reads and writes files, PROJ converts coordinates, and GEOS, S2 and liblwgeom handle geometry on the plane, the sphere and the ellipsoid [@gdal2026; @geos2023; @proj2026; @postgis2021].
+GDAL reads and writes files, PROJ converts coordinates, and GEOS, S2 and liblwgeom handle geometry on the plane, the sphere and the ellipsoid [@gdal2026; @geos2023; @proj2026; @postgis2021]. Each choice of surface and library sets the accuracy of an area, and @tbl-milestones dates the steps that led to them.
+
+::: {#tbl-milestones tbl-colwidths="[18,42,40]"}
+
+| Period | Milestones | Source |
+|:---|:---|:---|
+| 2001 to 2005 | PostGIS, ISO 19125-1, `gstat` kriging, `sp` classes | @postgis2021; @iso2004sfa; @pebesma2004gstat; @pebesma2005sp |
+| 2009 | liblwgeom made an independent library | @postgis2021 |
+| 2016 to 2018 | `sf` feature table, `lwgeom` geodetic measures, `stars` array | @pebesma2018sf; @pebesma2026lwgeom; @pebesma2023sds |
+| 2019 to 2022 | `gdalcubes` data cube, `terra` raster, sphere by default in `sf`, `sits` image cube | @appel2019gdalcubes; @hijmans2026terra; @dunnington2026s2; @simoes2021sits |
+| 2023 | `rgdal`, `rgeos` and `maptools` retired | @rspatial2023evolution |
+
+Milestones of open source spatial software. ISO, International Organization for Standardization.
+
+:::
 
 ```{r read-boundary}
 boundary <- sf::read_sf("../data/boundary.shp")
@@ -63,6 +77,19 @@ print(boundary)
 ```
 
 An `sf` object is a data frame with one row for each feature, and its `geometry` column is a list that holds the coordinates of each one [@pebesma2018sf, p. 440]. Everything in a forest carbon project is one of three shapes. A point is a single position, such as a plot centre or a corner post. A line is an ordered list of points, such as a road, a stream or a surveyed traverse. A polygon is a closed ring of points, with further rings inside it as holes, and a project boundary is a polygon or a multipolygon of several.
+
+```{r edge-rule}
+edge <- sf::st_sfc(sf::st_linestring(rbind(c(-126.0, 50), c(-124.6, 50))), crs = 4326)
+# the shortest path between the same two vertices, with a vertex every kilometre
+path    <- sf::st_coordinates(sf::st_cast(sf::st_segmentize(edge, dfMaxLength = 1000), "POINT"))
+mid     <- path[round(nrow(path) / 2), ]
+on_edge <- sf::st_sfc(sf::st_point(c(mid[["X"]], 50)), crs = 4326)
+on_path <- sf::st_sfc(sf::st_point(c(mid[["X"]], mid[["Y"]])), crs = 4326)
+edge_km <- as.numeric(sf::st_length(edge)) / 1000
+apart_m <- as.numeric(sf::st_distance(on_edge, on_path))
+```
+
+The standard joins two vertices with a straight line in the units of the coordinates, so an edge in longitude and latitude is straight on a grid of degrees and not over the ground. Between two corners `r round(edge_km)` kilometres apart on the parallel of 50 degrees north, that edge lay `r round(apart_m)` metres south of the shortest path at its midpoint. A long boundary edge given in degrees is therefore stated as planar or geodesic.
 
 ```{r crs}
 sf::st_crs(boundary)$epsg
@@ -155,6 +182,14 @@ if (!file.exists("../data/boundary_clean.gpkg")) sf::write_sf(project, "../data/
 ```
 
 PROJ listed `r nrow(routes)` transformations for this site. The `r sum(needs_grid)` most accurate need a grid file, which PROJ downloads only when its network access is switched on. The `r nrow(routes)` results lie up to `r sprintf("%.2f", max(apart))` metres apart, and PROJ applies the most accurate transformation it can reach and gives no warning. The transformation is therefore named in the call and recorded with the boundary.
+
+```{r ensemble}
+wkt      <- sf::st_crs(4326)$wkt
+members  <- regmatches(wkt, gregexpr('MEMBER\\["[^"]+"', wkt))[[1]]
+ensemble <- as.numeric(gsub("[^0-9.]", "", regmatches(wkt, regexpr("ENSEMBLEACCURACY\\[[0-9.]+\\]", wkt))))
+```
+
+The target datum carries its own uncertainty, because the EPSG registry defines WGS 84 (EPSG:4326) as an ensemble of `r length(members)` realisations with a stated accuracy of `r ensemble` metres. A position recorded only as WGS 84 is therefore uncertain by that amount before any receiver error is added.
 
 ```{r}
 #| label: fig-shift
@@ -268,6 +303,57 @@ tab(data.frame(Site = sites$Site, `Latitude, degrees` = sprintf("%.2f", sites$La
 
 The excess grows with distance from the equator (@tbl-latitude). It was `r sprintf("%.1f", sites$Excess[1])`% at Soaproot Saddle, near `r round(abs(sites$Latitude[1]))` degrees north, and `r sprintf("%.1f", sites$Excess[2])`% on the Rondonia window, near `r round(abs(sites$Latitude[2]))` degrees south.
 
+On a UTM plane, the error depends on the distance from the central meridian of the zone (@tbl-zone).
+
+```{r}
+#| label: tbl-zone
+#| tbl-cap: "Area on the UTM zone 11N plane of a block of 500 hectares on the ellipsoid, at the latitude of the project. UTM, Universal Transverse Mercator."
+on_ellipsoid_ha <- function(x) as.numeric(lwgeom::st_geod_area(x)) / 1e4
+square <- function(lon, lat, d) {            # a square of side d metres, placed by its south-west corner
+  dy <- d / 111320; dx <- d / (111320 * cos(lat * pi / 180))
+  sf::st_sfc(sf::st_polygon(list(rbind(c(lon, lat), c(lon + dx, lat), c(lon + dx, lat + dy), c(lon, lat + dy), c(lon, lat)))), crs = 4326)
+}
+block <- function(lon, lat, ha = 500) {      # the side is scaled until the block holds the stated area on the ellipsoid
+  d <- sqrt(ha * 1e4)
+  square(lon, lat, d * sqrt(ha / on_ellipsoid_ha(square(lon, lat, d))))
+}
+on_plane_ha     <- function(x, crs) as.numeric(sf::st_area(sf::st_transform(x, crs))) / 1e4
+site  <- sf::st_coordinates(sf::st_centroid(sf::st_geometry(lonlat)))[1, ]
+
+# zone 11N has its central meridian at 117 degrees west and its western edge at 120 degrees west
+sweep <- do.call(rbind, lapply(0:3, function(deg) {
+  b <- block(-117 - deg, site[["Y"]])
+  data.frame(deg = deg, ellipsoid = on_ellipsoid_ha(b), utm = on_plane_ha(b, 32611))
+}))
+sweep$error <- sweep$utm - sweep$ellipsoid
+tab(data.frame(`From central meridian, degrees` = sweep$deg, `UTM zone 11N, ha` = sprintf("%.2f", sweep$utm),
+               `Difference, ha` = sprintf("%+.2f", sweep$error),
+               `Difference, %` = sprintf("%+.3f", 100 * sweep$error / sweep$ellipsoid), check.names = FALSE), align = "rrrr")
+
+# the same block across the boundary of zones 10N and 11N, and on the equal-area California Albers plane
+straddle <- block(-120.03, site[["Y"]])
+straddle_ha <- c(ellipsoid = on_ellipsoid_ha(straddle), zone10 = on_plane_ha(straddle, 32610),
+                 zone11 = on_plane_ha(straddle, 32611), albers = on_plane_ha(straddle, 3310))
+from_meridian <- abs(site[["X"]] + 117)
+albers_m2 <- ceiling(abs(straddle_ha[["albers"]] - straddle_ha[["ellipsoid"]]) * 1e4)
+```
+
+A block of 500 hectares measured `r sprintf("%.2f", abs(sweep$error[1]))` hectares small on the central meridian and `r sprintf("%.2f", sweep$error[4])` hectares large at the edge of the zone, 3 degrees away. The project lies `r sprintf("%.1f", from_meridian)` degrees from the central meridian, so its UTM area was `r gap(d_area["utm_plane"])` than its ellipsoid area. Across the boundary of zones 10N and 11N, the two zones gave areas `r sprintf("%.2f", abs(straddle_ha[["zone10"]] - straddle_ha[["zone11"]]))` hectares apart, because the block lay 3 degrees from both central meridians. The equal-area California Albers plane (EPSG:3310) came within `r albers_m2` square `r ifelse(albers_m2 == 1, "metre", "metres")` of the ellipsoid. Geometry is therefore computed on the globe, measurements are made on the ellipsoid and maps are drawn on the plane.
+
+::: {.verification}
+#### Submission Requirements {.unnumbered .unlisted}
+
+Seven items record how a boundary and its area were produced, and they are delivered with the file.
+
+1. The realisation of the datum, such as WGS 84 (G1762) or NAD83(CSRS), and not the family name alone.
+2. The coordinate epoch, as a decimal year.
+3. The transformation used, by its EPSG code, with its published accuracy.
+4. The software versions, meaning PROJ, its EPSG database and any grid files.
+5. The edge rule, planar or geodesic.
+6. The measurement basis, meaning the method and the surface on which the area was computed.
+7. A checksum of the geometry.
+:::
+
 ## Terrain and Masks
 
 Land inside a boundary that cannot be credited is removed with masks before the area is used. Two masks that come from terrain are shown here, steep ground and streams, and both start from a digital elevation model (DEM). The Copernicus DEM gives elevation on a 30 metre grid [@esa2022copdem].
@@ -290,6 +376,22 @@ steep_limit <- 20   # degrees, an example threshold
 ```
 
 Inside the boundary, elevation ran from `r ha_fmt(min(inside$elevation, na.rm = TRUE), 0)` to `r ha_fmt(max(inside$elevation, na.rm = TRUE), 0)` metres. The median slope was `r sprintf("%.1f", stats::median(inside$slope, na.rm = TRUE))` degrees, and `r sprintf("%.1f", 100 * mean(inside$slope > steep_limit, na.rm = TRUE))`% of the cells were steeper than `r steep_limit` degrees.
+
+```{r geoid-gap}
+# Earth Gravitational Model 2008 geoid grid, us_nga_egm08_25.tif, which PROJ reads from https://cdn.proj.org
+if (!file.exists("../data/geoid_gap.csv")) {
+  invisible(sf::sf_proj_network(TRUE))
+  centre <- function(x) sf::st_coordinates(sf::st_centroid(sf::st_geometry(x)))[1, ]
+  at     <- rbind(centre(lonlat), centre(rondonia))
+  # a point on the ellipsoid (EPSG:4979) is given its height above the geoid (EPSG:9518)
+  height <- sf::sf_project(from = "EPSG:4979", to = "EPSG:9518", pts = cbind(at, 0))[, 3]
+  utils::write.csv(data.frame(site = sites$Site, longitude = round(at[, 1], 4), latitude = round(at[, 2], 4),
+                              ellipsoid_above_geoid_m = round(height, 2)), "../data/geoid_gap.csv", row.names = FALSE)
+}
+geoid <- utils::read.csv("../data/geoid_gap.csv")
+```
+
+The Copernicus DEM gives heights above a geoid, and its handbook states that "The vertical reference datum is the Earth Gravitational Model 2008 (EGM2008; EPSG 3855)" [@airbus2026copdem, p. 13]. A GNSS receiver measures height above the ellipsoid, and a geoid model converts that height to one above mean sea level [@crgb2008gps, p. 60]. The two surfaces are not parallel. At Soaproot Saddle, the WGS 84 ellipsoid lay `r sprintf("%.1f", abs(geoid$ellipsoid_above_geoid_m[1]))` metres `r ifelse(geoid$ellipsoid_above_geoid_m[1] > 0, "above", "below")` the geoid, and on the Rondonia window `r sprintf("%.1f", abs(geoid$ellipsoid_above_geoid_m[2]))` metres `r ifelse(geoid$ellipsoid_above_geoid_m[2] > 0, "above", "below")` it. A receiver height and a DEM height are therefore compared only after both are on the same vertical datum.
 
 A stream network is drawn by following each cell downhill and counting the cells that drain through it. A raw DEM holds sinks, cells lower than all their neighbours, and the flow stops at each one. Breaching and filling the sinks is called hydrological conditioning [@lindsay2016breaching]. The command line tool `lidar`, a Rust port of the package of @wu2021lidar, conditioned this DEM, and @tbl-sinks compares the two.
 
@@ -505,3 +607,12 @@ tab(data.frame(Point = c(visits$Point, "Survey, RMSE"), `Error, m` = sprintf("%.
 ```
 
 The measured error is reported with the plots and the boundary, in place of the figure on the receiver's screen. The mensuration chapter takes these plots forward and measures what a relocation error costs a remeasured plot.
+
+## Exercises
+
+1. Read a copy of `boundary.shp` without its `.prj` file, assign EPSG:26911 in place of EPSG:26711, and report how far the boundary moves.
+2. Run the three repair calls on `boundary.shp`, and report the area and mean width of each part.
+3. Measure the repaired boundary on the sphere, the ellipsoid, the UTM plane and the Web Mercator plane, and state the tool and its library versions beside each area.
+4. Build a line between two vertices 200 kilometres apart at 60 degrees north, and report how far its straight edge lies from the shortest path at the midpoint.
+5. Raise the slope limit to 30 degrees and the stream distance to 50 metres, and report the area that remains.
+6. From `soaproot_points.csv`, compute the root mean square error of the plot sides for each receiver, and compare it with the error that the software stated.
