@@ -46,6 +46,7 @@ The boundary of the example project was delivered as a shapefile, which is four 
 ```{r}
 #| label: tbl-files
 #| tbl-cap: "Files of the delivered boundary."
+#| echo: false
 files <- list.files("../data", pattern = "^boundary\\.")
 holds <- c(dbf = "Attribute table", prj = "Coordinate reference system", shp = "Geometry", shx = "Index of the geometry")
 tab(data.frame(File = files, Holds = unname(holds[tools::file_ext(files)])))
@@ -79,19 +80,6 @@ print(boundary)
 ```
 
 Everything in a forest carbon project is one of three shapes. A point is a single position, such as a plot centre or a corner post. A line is an ordered list of points, such as a road, a stream or a surveyed traverse. A polygon is a closed ring of points, with further rings inside it as holes, and a project boundary is a polygon or a multipolygon of several.
-
-```{r edge-rule}
-edge <- sf::st_sfc(sf::st_linestring(rbind(c(-126.0, 50), c(-124.6, 50))), crs = 4326)
-# the shortest path between the same two vertices, with a vertex every kilometre
-path    <- sf::st_coordinates(sf::st_cast(sf::st_segmentize(edge, dfMaxLength = 1000), "POINT"))
-mid     <- path[round(nrow(path) / 2), ]
-on_edge <- sf::st_sfc(sf::st_point(c(mid[["X"]], 50)), crs = 4326)
-on_path <- sf::st_sfc(sf::st_point(c(mid[["X"]], mid[["Y"]])), crs = 4326)
-edge_km <- as.numeric(sf::st_length(edge)) / 1000
-apart_m <- as.numeric(sf::st_distance(on_edge, on_path))
-```
-
-The standard joins two vertices with a straight line in the units of the coordinates, so an edge in longitude and latitude is straight on a grid of degrees and not over the ground. Between two corners `r round(edge_km)` kilometres apart on the parallel of 50 degrees north, that edge lay `r round(apart_m)` metres south of the shortest path at its midpoint. A long boundary edge given in degrees is therefore stated as planar or geodesic.
 
 ```{r crs}
 sf::st_crs(boundary)$epsg
@@ -408,10 +396,10 @@ if (!file.exists("../data/soaproot_dem_conditioned.tif")) {
 }
 conditioned <- terra::rast("../data/soaproot_dem_conditioned.tif")
 drain_cells <- 500                                     # 500 cells of 30 m are 45 hectares
-flow  <- function(x) terra::flowAccumulation(terra::terrain(x, "flowdir"))
 sinks <- function(x) sum(terra::values(terra::pitfinder(terra::terrain(x, "flowdir"))) > 0, na.rm = TRUE)
 set.seed(1)                                            # terra breaks ties in flow direction at random
-acc   <- list(raw = flow(dem), conditioned = flow(conditioned))
+dirs  <- lapply(list(raw = dem, conditioned = conditioned), terra::terrain, "flowdir")
+acc   <- lapply(dirs, terra::flowAccumulation)
 cells <- sapply(acc, function(a) sum(terra::values(a) >= drain_cells, na.rm = TRUE))
 tab(data.frame(Measure = c("Sinks", "Stream cells", "Largest drainage area, ha"),
                `Raw DEM` = ha_fmt(c(sinks(dem), cells["raw"], max(terra::values(acc$raw), na.rm = TRUE) * 0.09), 0),
@@ -428,7 +416,12 @@ geod_ha <- function(x) as.numeric(sum(lwgeom::st_geod_area(sf::st_transform(x, 4
 as_mask <- function(r) sf::st_union(sf::st_as_sf(terra::as.polygons(r)))
 site    <- sf::st_union(project)
 steep   <- sf::st_intersection(as_mask(terra::ifel(slope > steep_limit, 1, NA)), site)
-streams <- as_mask(terra::ifel(acc$conditioned >= drain_cells, 1, NA))
+# a stream line joins the centre of each stream cell to the centre of the cell it drains to
+# terra codes a flow direction as 1, 2, 4 and so on to 128, clockwise from east, and as 0 where a cell drains nowhere
+from    <- which(terra::values(acc$conditioned) >= drain_cells)
+step    <- cbind(c(0, 1, 1, 0, -1, -1, -1, 0, 1), c(0, 0, -1, -1, -1, 0, 1, 1, 1))[match(terra::values(dirs$conditioned)[from], c(0, 2^(0:7))), ]
+ends    <- cbind(terra::xyFromCell(dem, from), terra::xyFromCell(dem, from) + terra::res(dem)[1] * step)
+streams <- sf::st_sfc(sf::st_multilinestring(lapply(seq_along(from), function(i) matrix(ends[i, ], 2, byrow = TRUE))), crs = sf::st_crs(project))
 water   <- sf::st_intersection(sf::st_buffer(streams, 30), site)
 masked  <- sf::st_union(c(steep, water))
 eligible <- sf::st_difference(site, masked)
