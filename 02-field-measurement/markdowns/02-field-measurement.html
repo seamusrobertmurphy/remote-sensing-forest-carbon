@@ -320,7 +320,7 @@ window.Quarto = {
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Drafted 8 September 2026 on the Smithsonian Conservation Biology Institute ForestGEO census, which is committed to this repository and needs no network. Every number in the prose below is computed by a chunk on this page. The chapter ends where the field measurement ends. Converting a diameter into mass belongs to the allometry chapter, scaling a plot mean to a landscape belongs to the chapter after it, and fitting a remotely sensed predictor to these plots belongs to the calibration chapter.</p>
+<p>Drafted 8 September 2026 on the Smithsonian Conservation Biology Institute ForestGEO census, which is committed to this repository and needs no network. Every number in the prose below is computed by a chunk on this page. The chapter ends where the field measurement ends. Converting a diameter into mass belongs to the allometry chapter, and fitting a remotely sensed predictor to these plots belongs to the same chapter.</p>
 </div>
 </div>
 <div class="cell">
@@ -385,7 +385,7 @@ window.Quarto = {
 </div>
 </div>
 <p>Stems under 10 centimetres were 77.9 per cent of everything standing in the plot and carried 3.5 per cent of its basal area. Spicebush, <em>Lindera benzoin</em> (L.) Blume, an understorey shrub, was 36.0 per cent of the stems on its own and 0.4 per cent of the basal area. A crew that measures to 1 centimetre spends most of its day on wood that will not appear in the answer, which is why the rest of this chapter works on the 8,515 stems of 10 centimetres and above, and why the cost of that decision is measured later rather than assumed.</p>
-<p>Basal area was used as the response throughout, being the cross-sectional area of the stems at breast height summed over a unit of ground. It was chosen because it is measured rather than modelled, so the sampling behaviour below is the sampling behaviour of the design and not of an allometric equation. The equation enters in the next chapter and it enters carrying its own error.</p>
+<p>Basal area was used as the response throughout, being the cross-sectional area of the stems at breast height summed over a unit of ground. It was chosen because it is measured rather than modelled, so the sampling behaviour below is the sampling behaviour of the design and not of an allometric equation. The equation enters in the allometry chapter and it enters carrying its own error.</p>
 </section><section id="sampling-frame" class="level3"><h3 class="anchored" data-anchor-id="sampling-frame">Sampling Frame</h3>
 <p>A fixed-area plot is a circle of stated size centred on a located point, and every stem whose centre falls inside it is measured. The plots used here were 400 square metres, which is a radius of 11.28 metres and a common size in temperate carbon inventory work.</p>
 <div class="cell">
@@ -734,7 +734,7 @@ window.Quarto = {
 </div>
 <p>The payoff was real and it scaled with the quality of the map. With the best stratifier, thirty-nine plots split evenly across three strata passed the 10 per cent test in 80 per cent of draws against 46 per cent for forty randomly placed plots. With the weakest, the pass rate was 55 per cent. Stratification bought between roughly ten and thirty percentage points of pass rate for no extra fieldwork at all, and the entire difference between those two outcomes was the quality of a map made before anyone went to the field.</p>
 <p>The intervals were honest while it happened. Nominal 90 per cent coverage came out between 88.6 and 90.3 per cent, so the narrower interval was narrower because the design was better and not because the estimator was flattering itself.</p>
-<p>One number in that table deserves attention because it is the trap in this method. The map’s correlation with basal area was set at the 20 metre quadrat scale, but a 400 square metre plot placed somewhere inside a 400 square metre quadrat does not see the quadrat’s value, and the correlation that actually governed the variance reduction was measured at 0.48 where the quadrat figure was 0.90. A stratifier validated at one support does not carry that validation to another, which is the same argument the optical chapter made about a reflectance value and the laser chapter made about a height metric. The chapter on calibration returns to it, because a model fitted at plot support and applied at pixel support fails in exactly this way.</p>
+<p>One number in that table deserves attention because it is the trap in this method. The map’s correlation with basal area was set at the 20 metre quadrat scale, but a 400 square metre plot placed somewhere inside a 400 square metre quadrat does not see the quadrat’s value, and the correlation that actually governed the variance reduction was measured at 0.48 where the quadrat figure was 0.90. A stratifier validated at one support does not carry that validation to another, which is the same argument the reflectance section makes about a reflectance value and the airborne laser section makes about a height metric. The allometry chapter returns to it, because a model fitted at plot support and applied at pixel support fails in exactly this way.</p>
 </section><section id="plot-relocation" class="level3"><h3 class="anchored" data-anchor-id="plot-relocation">Plot Relocation</h3>
 <p>Field crews are told that plot centres must be located accurately, and the reason usually given is that an inaccurate centre moves which trees fall inside the plot. That reason was tested here by displacing every plot centre by a Gaussian error before the plot was measured.</p>
 <div class="cell">
@@ -1100,23 +1100,7 @@ window.Quarto = {
 <li><p>The map used for stratification was built from true quadrat basal area plus noise. Replace it with a stratifier that is spatially smooth but only weakly related to basal area, and show that a map can be visually convincing and worth nothing as a stratifier.</p></li>
 <li><p>The remeasurement demonstration imposed uniform 3 per cent growth on every stem. Impose instead a growth increment that depends on diameter, and report whether relocation error then biases the growth estimate as well as inflating its variance.</p></li>
 <li><p>Basal area was used throughout because it is measured rather than modelled. Repeat the forty-plot sampling using stem count per hectare as the response and explain, from the coefficient of variation of each, why the two need different sample sizes on the same ground.</p></li>
-</ol>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Open decisions
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>The plot sizes compared here were circular and fixed-area. Variable-radius sampling with an angle gauge, which selects trees with probability proportional to basal area and is the dominant field method in North American operational inventory, is not covered and would fit either this chapter or the one on scaling.</p>
-<p>The stratifier is synthetic, being true quadrat basal area with noise added. It is honest about being synthetic and it makes the argument cleanly, but a real canopy height model over these hectares would make the same argument without the caveat and would connect this chapter to the laser chapter directly. No lidar coverage of the Front Royal plot is committed to this repository.</p>
-<p>The 3 per cent growth increment is imposed rather than measured. The 2013 and 2018 SCBI censuses exist and would supply a real increment on the same stems, which would remove the only simulated quantity in the chapter. Only the 2008 census is committed.</p>
-</div>
-</div>
-</section></section><section id="airborne-laser" class="level2" data-number="2.2"><h2 data-number="2.2" class="anchored" data-anchor-id="airborne-laser">
+</ol></section></section><section id="airborne-laser" class="level2" data-number="2.2"><h2 data-number="2.2" class="anchored" data-anchor-id="airborne-laser">
 <span class="header-section-number">2.2</span> Airborne Laser</h2>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -1128,7 +1112,7 @@ window.Quarto = {
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Every number in the prose is computed by a chunk on this page. The working example is <code>MixedConifer.laz</code>, which ships inside the <code>lidR</code> package, so this chapter needs no committed data and no network. Brief at <code>archive/training-rspatial/publishing/chapter-briefs/04-airborne-laser.md</code>. The chapter ends at the height metric, and plot-to-metric modelling belongs to the calibration chapter.</p>
+<p>Every number in the prose is computed by a chunk on this page. The working example is <code>MixedConifer.laz</code>, which ships inside the <code>lidR</code> package, so this chapter needs no committed data and no network. Brief at <code>archive/training-rspatial/publishing/chapter-briefs/04-airborne-laser.md</code>. The chapter ends at the height metric, and plot-to-metric modelling belongs to the allometry chapter.</p>
 <p>The reader is the one the accepted proposal names. The main text is for graduate students in forestry, environmental science and remote sensing and for analysts arriving from a neighbouring field, and it assumes introductory statistics and no prior geographic information systems. Registry material sits in tinted verification tracks, and a reader who skips every one of them still gets a complete chapter.</p>
 </div>
 </div>
@@ -1165,7 +1149,7 @@ class        : LAS (v1.2 format 1)
 <p>Before any processing, ask what the product claims about itself. This is the first dataset in this book that can answer.</p>
 <p>Airborne lidar delivered through a national programme carries a stated quality level. The United States 3D Elevation Program grades its collections, and its Quality Level 1 specification requires an absolute vertical accuracy of 9.8 centimetres or better at 95 per cent confidence in open terrain, at a nominal point density of at least eight returns per square metre. Canada’s High Resolution Digital Elevation Model programme and New Zealand’s national elevation holdings publish comparable statements.</p>
 <p>Three terms in that specification matter. Absolute means measured against surveyed control and not against the survey itself. In open terrain means the figure does not apply under canopy, where forestry works. The 95 per cent level means that one return in twenty is worse than the stated figure by an unstated amount.</p>
-<p>The previous chapters argued that a dataset should state its realisation, its epoch and its accuracy. A national lidar collection does. Almost nothing else a forest carbon project touches does, and that contrast is worth noticing before the complaining starts about how difficult lidar is.</p>
+<p>The area chapter argued that a dataset should state its realisation, its epoch and its accuracy. A national lidar collection does. Almost nothing else a forest carbon project touches does, and that contrast is worth noticing before the complaining starts about how difficult lidar is.</p>
 <p>Now turn the same question on the file this chapter actually runs on, because a chapter that tells you to interrogate a product and then does not interrogate its own is worth nothing.</p>
 <div class="cell">
 <details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">h</span> <span class="op">&lt;-</span> <span class="va">las</span><span class="op">@</span><span class="va">header</span></span>
@@ -1566,21 +1550,6 @@ class        : LAS (v1.2 format 1)
 <li>
 <em>(Applied.)</em> Take the height standard deviation surface from the last section and propose a two-class split into ordinary and heterogeneous ground. State the threshold you chose, the fraction of the stand in each class, and how you would allocate a fixed budget of twenty plots between them.</li>
 </ol>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Open decisions
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>The attribution needs checking. Popescu and Wynne (2004) published species-specific window functions for pine and deciduous stands, and the linear form used throughout this chapter appears to originate in a package vignette rather than in that paper. Open the paper before print. If the attribution is wrong it should be corrected in both source repositories, and the correction is worth a sentence here, because a misattributed parameter is harder to audit than an uncalibrated one.</p>
-<p>A units check is outstanding. The Gisborne workflow converts a treetop count on a ten metre summary grid to stems per hectare by multiplying by ten, where ten metre cells would require one hundred. <code>ForestTools::sp_summarise</code> is no longer exported by the installed version, so this could not be settled by running it and is deliberately not stated in the chapter. If it holds it belongs in section 4.6, because that layer was compared against official stand attributes and passed.</p>
-<p>Data. The chapter currently runs entirely on <code>MixedConifer.laz</code> from <code>lidR</code>, which is public, tiny and needs no commit. That is a virtue for reproducibility and a limitation for the argument, since the stand is 0.8 hectares of one forest type. Committing a one hectare clip of a national programme tile would let section 4.2 read a real quality level off a real file rather than describing one.</p>
-</div>
-</div>
 
 
 <!-- -->
